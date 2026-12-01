@@ -1,441 +1,3297 @@
 /*
- * 连载教材内容放在这个文件。每课有基本音、沪语拼读、日语词和练习。
- * 沪语例字是市区常见读音的近音提示，不是标准沪语正字注音。
+ * 阿拉の日本語 / 课文数据
+ * 发音校订版：以市区中派为查音基准，指定词境和读法，不同代际有差异。
+ * shReading 为沪语原音与参考调；accent 为日语东京式下降点（0 表示无下降点）。
+ * 方言字音、词调仅依据所列词典；未将近音假名当作音标，也未假定所有词组机械变调。
  */
 window.ALA_TEXTBOOK = {
-  coursePlan: [
-    { id: '01', title: '五十音图（一）', subtitle: 'あ行・か行', available: true },
-    { id: '02', title: '五十音图（二）', subtitle: 'さ行・た行', available: true },
-    { id: '03', title: '五十音图（三）', subtitle: 'な行・は行', available: true },
-    { id: '04', title: '五十音图（四）', subtitle: 'ま行・や行・ら行・わ行・ん', available: true },
-    { id: '05', title: '清音变浊音', subtitle: '浊音・半浊音', available: false },
-    { id: '06', title: '小っ和一根横线', subtitle: '促音・长音・拨音的节拍', available: false },
-    { id: '07', title: '小ゃ、小ゅ、小ょ', subtitle: '拗音', available: false }
+  "coursePlan": [
+    {
+      "id": "01",
+      "title": "五十音图（一）",
+      "subtitle": "あ行・か行",
+      "available": true
+    },
+    {
+      "id": "02",
+      "title": "五十音图（二）",
+      "subtitle": "さ行・た行",
+      "available": true
+    },
+    {
+      "id": "03",
+      "title": "五十音图（三）",
+      "subtitle": "な行・は行",
+      "available": true
+    },
+    {
+      "id": "04",
+      "title": "五十音图（四）",
+      "subtitle": "ま行・や行・ら行・わ行・ん",
+      "available": true
+    },
+    {
+      "id": "05",
+      "title": "清音变浊音",
+      "subtitle": "浊音・半浊音",
+      "available": false
+    },
+    {
+      "id": "06",
+      "title": "小っ和一根横线",
+      "subtitle": "促音・长音・拨音的节拍",
+      "available": false
+    },
+    {
+      "id": "07",
+      "title": "小ゃ、小ゅ、小ょ",
+      "subtitle": "拗音",
+      "available": false
+    }
   ],
-  lessons: {
-    '01': {
-      title: '五十音图（一）', subtitle: 'あ行・か行', headline: '阿、衣、乌、爱、哦。',
-      chartHint: '「き」是重点：沪语找不到合适的直接同音字，不要硬套。',
-      lead: '侬好！第一课先学十个假名。不要看见五十音图就想一口气背下来：先从最熟悉的上海闲话入手，弄懂这十个声音，便可以读几个真正的日语单词了。',
-      rows: [
+  "lessons": {
+    "01": {
+      "title": "五十音图（一）",
+      "subtitle": "あ行・か行",
+      "headline": "五个元音，先从上海闲话找感觉。",
+      "chartHint": "不强行给き找同音字；お借瓜的韵母。例字取指定沪语读法。",
+      "lead": "侬好！第一课先学十个假名。不要看见五十音图就想一口气背下来：先从最熟悉的上海闲话入手，弄懂这十个声音，便可以读几个真正的日语单词了。",
+      "rows": [
         {
-          id: 'a-row', name: 'あ行', latin: 'a / i / u / e / o', heading: '先把五个元音念清楚',
-          intro: '这五个音是日语的基础。以后大多数假名，都可以看作是在它们前面加上一个辅音。嘴巴的形状比沪语汉字的声调更重要：先不带入沪语的声调，一音一音念。',
-          sounds: [
-            { hira: 'あ', kata: 'ア', romaji: 'a', example: '啊', phrase: '阿姨的「阿」', status: '音很近', kind: 'close', description: '像平日招呼阿姨时第一个「阿」的声音。嘴巴自然张开，不必特别用力，把 a 念得清清楚楚。日语的「あ」是一拍，短短念一下即可。', tip: '别拿「阿拉」的「阿」当完全同音：阿拉在沪语里常有短促的入声收尾，日语「あ」不需要喉咙在末尾突然收住。' },
-            { hira: 'い', kata: 'イ', romaji: 'i', example: '衣', phrase: '衣裳的「衣」', status: '音很近', kind: 'close', description: '把衣裳的「衣」读一遍，便有了日语「い」的感觉。舌头稍微抬高，嘴唇自然向两边放开，像在轻轻微笑。', tip: '不是英语字母 I 的发音。不要念成两个元音，只念一个干净的 i。' },
-            { hira: 'う', kata: 'ウ', romaji: 'u', example: '乌', phrase: '乌龟的「乌」', status: '稍改口型', kind: 'adjust', description: '可以先从沪语「乌」的声音出发。不过念日语「う」时，嘴唇放松一些，通常不需要像普通话的 u 那样往前噘得很圆。', tip: '听起来和沪语「乌」很接近，但并非完全一个声音。别读得像英语的字母 U（you）。' },
-            { hira: 'え', kata: 'エ', romaji: 'e', example: '爱', phrase: '爱惜的「爱」', status: '音很近', kind: 'close', description: '上海闲话的「爱」是不是听起来像 e？这正好可以帮助记住日语「え」。嘴巴比念「い」时张开一点，保持一个稳定的元音。', tip: '一定要用上海话读「爱」！普通话 ài 有滑动的尾音，不能拿来念日语「え」。' },
-            { hira: 'お', kata: 'オ', romaji: 'o', example: '蛙', phrase: '青蛙的「蛙」；或「哦」的感叹声', status: '音很近', kind: 'close', description: '某些市区沪语口音里，「蛙」读起来接近日语 o。念「お」时嘴巴略圆，口腔比「う」更打开一点。', tip: '有的沪语说话人会把 o 和 u 念得很接近。要是侬自己的「蛙」听起来像 u，就以日语示范为准，专门区别 お 和 う。' }
+          "id": "a-row",
+          "name": "あ行",
+          "latin": "a / i / u / e / o",
+          "heading": "先把五个元音念清楚",
+          "intro": "五个元音是后面学习的基础。先学嘴巴与舌头的形状，另外认一认沪语原字的单读调。日语元音不自带沪语声调。",
+          "sounds": [
+            {
+              "hira": "あ",
+              "kata": "ア",
+              "romaji": "a",
+              "example": "阿",
+              "phrase": "借阿的不带入声读法；也可自然发出「啊」的声音",
+              "status": "取舒声近音",
+              "kind": "close",
+              "description": "嘴巴自然张开，发一个清楚的 a。借沪语阿的舒声读法来记最方便。这里单学日语的一拍，不需要学着沪语字调把它特别念成高降。",
+              "tip": "「阿」还可读短促的 aq；阿姨等词中也有不同读法。「啊」作为感叹或语气词没有固定声调。不要拿阿姨整词当成日语「あい」。",
+              "ipaJa": "[a]",
+              "shReading": {
+                "term": "阿",
+                "spelling": "¹a",
+                "ipa": "a",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "这里只取没有喉塞尾的读法；另有 aq（阴入）等读法。",
+                "source": "https://en.wiktionary.org/wiki/%E9%98%BF"
+              },
+              "chartExample": "阿（a 读法）"
+            },
+            {
+              "hira": "い",
+              "kata": "イ",
+              "romaji": "i",
+              "example": "衣",
+              "phrase": "衣裳的「衣」",
+              "status": "近音",
+              "kind": "close",
+              "description": "借上海话衣的 i。舌头前面抬起来，嘴巴不必张得很大。日语只发一个稳定的 i，不读成英语 I 的 ai。",
+              "tip": "沪语衣单念有自己的高降调，日语い本身不规定词的高低音。",
+              "ipaJa": "[i]",
+              "shReading": {
+                "term": "衣",
+                "spelling": "¹i",
+                "ipa": "i",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E8%A1%A3"
+              }
+            },
+            {
+              "hira": "う",
+              "kata": "ウ",
+              "romaji": "u",
+              "example": "乌",
+              "phrase": "乌龟的「乌」",
+              "status": "改 u 口型",
+              "kind": "adjust",
+              "description": "先按沪语念乌。再把嘴唇往前噘的力气放掉，让唇形比较松、轻轻收拢。日语う不像典型沪语 u 那样圆而突出。",
+              "tip": "不是普通话或沪语 u 的完全同音，也不是英语 U（you）。别故意把嘴角拉得很扁。",
+              "ipaJa": "[ɯᵝ]",
+              "shReading": {
+                "term": "乌",
+                "spelling": "¹u",
+                "ipa": "u",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E7%83%8F"
+              }
+            },
+            {
+              "hira": "え",
+              "kata": "エ",
+              "romaji": "e",
+              "example": "爱",
+              "phrase": "爱惜的「爱」",
+              "status": "近音",
+              "kind": "close",
+              "description": "上海话的爱在市区常是一个 e 类元音，不是普通话 ài 的滑动音。念え时，口比い稍开一点，保持一个元音。",
+              "tip": "沪语不同口音的 e/ɛ 有差别，爱单念的升调也不必带进日语。",
+              "ipaJa": "[e̞]",
+              "shReading": {
+                "term": "爱",
+                "spelling": "⁵e",
+                "ipa": "e",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "实际元音可能稍开。",
+                "source": "https://en.wiktionary.org/wiki/%E6%84%9B"
+              }
+            },
+            {
+              "hira": "お",
+              "kata": "オ",
+              "romaji": "o",
+              "example": "瓜的韵母",
+              "phrase": "西瓜读 shi-ko，去掉瓜的 k",
+              "status": "只借韵母",
+              "kind": "adjust",
+              "description": "日语お是嘴唇略圆、口腔比う更打开的 o。可以念西瓜的瓜，留下 ko 的后半段 o，去掉前面的 k。",
+              "tip": "沪语「蛙」等字有不同读法，感叹词「哦」也随语气变化，所以不再把它们写作固定的お同音字。",
+              "ipaJa": "[o̞]",
+              "shReading": {
+                "term": "瓜",
+                "spelling": "¹ko",
+                "ipa": "ko",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "这里使用西瓜里的 ko 读法；字表也收 kua。",
+                "source": "https://en.wiktionary.org/wiki/%E7%93%9C"
+              },
+              "chartExample": "瓜去 k"
+            }
           ],
-          drill: { sequence: ['あ', 'い', 'う', 'え', 'お'], cue: '啊 · 衣 · 乌 · 爱 · 蛙', description: '慢慢念一遍，再稍微快一点。注意是五个独立的声音，每个各一拍。' }
+          "drill": {
+            "sequence": [
+              "あ",
+              "い",
+              "う",
+              "え",
+              "お"
+            ],
+            "cue": "阿（a） · 衣 · 乌（改口型） · 爱 · 瓜去 k",
+            "description": "慢慢念一遍，再稍微快一点。注意是五个独立的声音，每个各一拍。"
+          }
         },
         {
-          id: 'ka-row', name: 'か行', latin: 'ka / ki / ku / ke / ko', heading: '在元音前面加一个 k',
-          intro: '有了 あ・い・う・え・お，再把舌头后部轻轻碰到上面的软腭，然后放开，就能得到 k 加元音的五个声音。其中「き」最值得上海话学习者留心。',
-          sounds: [
-            { hira: 'か', kata: 'カ', romaji: 'ka', example: '加', phrase: '加减的「加」；价钿的「价」', status: '音很近', kind: 'close', description: '按沪语念「加」。上海话里这个声音是 ka，而不是普通话的 jiā。日语「か」也可以从这个声音出发，直接接上 あ行的 a。', tip: '日语的 k 不必刻意吹出很强的一口气，也不要念成浊音。尽量回到清清楚楚的 k+a。' },
-            { hira: 'き', kata: 'キ', romaji: 'ki', example: '没有直接同音字', phrase: '用「加」的起音 k + 「衣」的 i', status: '重点练习', kind: 'focus', description: '先念上海话「加」，保留 k 的舌背起音；再把后面的 a 换成「衣」的 i。两者合在同一拍，就得到 ki。舌背依旧参与起音，不能把它换成「鸡」的声音。', tip: '这里尤其重要：上海话「鸡」的声母是类似 j/ch 的塞擦音，反而更接近日语以后要学的「ち」，不是「き」。不要用「鸡」给 ki 硬注音。' },
-            { hira: 'く', kata: 'ク', romaji: 'ku', example: '哥', phrase: '哥哥的「哥」或「歌」', status: '稍改口型', kind: 'adjust', description: '沪语里的哥哥，听起来近似 ku-ku，用来记这个假名很方便。先学好「う」的口型，再在前面加一个 k，就是日语「く」。', tip: '别念普通话 gē，也别把嘴唇刻意噘得特别圆。口型跟本课的「う」一样。' },
-            { hira: 'け', kata: 'ケ', romaji: 'ke', example: '盖', phrase: '盖子的「盖」；拣（挑选）', status: '音很近', kind: 'close', description: '有的市区沪语口音里，「盖」和「拣」的韵母是 e 或接近 e。念日语「け」时，把 か 的 a 换成 え 的 e，就完成了。', tip: '沪语例字会因文白读与年龄有些不同。不要念成普通话 gài 或 jiǎn，也别在 ke 后面多加一个 i。' },
-            { hira: 'こ', kata: 'コ', romaji: 'ko', example: '瓜', phrase: '西瓜的「瓜」；挂衣裳的「挂」', status: '音很近', kind: 'close', description: '沪语「瓜」「挂」的一种常见读法就是 ko 附近的声音。把 か 的 a 换成 お 的 o，日语「こ」便出来了。', tip: '「こ」不是普通话的 guā、guà，也不是「く」。如果自己的沪语 o、u 不分，练习交替念 お・う、こ・く。' }
+          "id": "ka-row",
+          "name": "か行",
+          "latin": "ka / ki / ku / ke / ko",
+          "heading": "在元音前面加一个 k",
+          "intro": "有了 あ・い・う・え・お，再把舌头后部轻轻碰到上面的软腭，然后放开，就能得到 k 加元音的五个声音。其中「き」最值得上海话学习者留心。",
+          "sounds": [
+            {
+              "hira": "か",
+              "kata": "カ",
+              "romaji": "ka",
+              "example": "价",
+              "phrase": "问价钿的「价」（ka 读法）",
+              "status": "近音",
+              "kind": "close",
+              "description": "先念上海话价钿的价（ka）。用舌背短短挡住气，随即放开，接あ的元音，就是日语か的发音线索。",
+              "tip": "「加」确实有 ka，也有 cia 一类的读法，不能见到加就当成カ。「价」这里也限定价钿里的读法；它的语调不等于日语的か。",
+              "ipaJa": "[ka]",
+              "shReading": {
+                "term": "价",
+                "spelling": "⁵ka",
+                "ipa": "ka",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "取「价钿」里的 ka；另有 cia 读法。",
+                "source": "https://en.wiktionary.org/wiki/%E5%83%B9"
+              }
+            },
+            {
+              "hira": "き",
+              "kata": "キ",
+              "romaji": "ki",
+              "example": "单独练 ki",
+              "phrase": "保留か的舌背起音，接い",
+              "status": "单独练",
+              "kind": "focus",
+              "description": "先做 k 的动作，再接上 i。由于 i 的舌位较靠前，起音也会稍微变软，但依然是塞音 k，不是一个带长摩擦声的塞擦音。",
+              "tip": "上海话鸡是 ci（tɕi），更接近下一课的ち；它不是き。不要为了给每一格找汉字而硬把鸡配给き。",
+              "ipaJa": "[kʲi]",
+              "shReading": null
+            },
+            {
+              "hira": "く",
+              "kata": "ク",
+              "romaji": "ku",
+              "example": "哥",
+              "phrase": "哥哥的「哥」",
+              "status": "改 u 口型",
+              "kind": "adjust",
+              "description": "沪语哥是 ku；借它的 k 和 u 类元音，再调整嘴唇，用日语う的口型念く。",
+              "tip": "「哥哥」作为沪语整词有连读调，不等于日语的「くく」；く也没有固定的高低音。",
+              "ipaJa": "[kɯᵝ]",
+              "shReading": {
+                "term": "哥",
+                "spelling": "¹ku",
+                "ipa": "ku",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E5%93%A5"
+              }
+            },
+            {
+              "hira": "け",
+              "kata": "ケ",
+              "romaji": "ke",
+              "example": "盖",
+              "phrase": "盖子的「盖」",
+              "status": "近音",
+              "kind": "close",
+              "description": "借沪语盖的 ke 音。用か的起音加上え的元音，注意不拖出第二个元音。",
+              "tip": "市区有人的元音更开，接近 kɛ。这里是助记，日语け要与え的元音一致。",
+              "ipaJa": "[ke̞]",
+              "shReading": {
+                "term": "盖",
+                "spelling": "⁵ke",
+                "ipa": "ke",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "有些口音的 e 更接近 ɛ。",
+                "source": "https://en.wiktionary.org/wiki/%E8%93%8B"
+              }
+            },
+            {
+              "hira": "こ",
+              "kata": "コ",
+              "romaji": "ko",
+              "example": "瓜",
+              "phrase": "西瓜的「瓜」（ko 读法）",
+              "status": "近音",
+              "kind": "close",
+              "description": "沪语西瓜中的瓜可读 ko，保留这条熟悉的音，把 k 和上面学过的お连在一起。",
+              "tip": "不要按普通话 guā 念，也不要把こ和く混在一起。沪语瓜如果采用有介音的读法，就不能直接照搬。",
+              "ipaJa": "[ko̞]",
+              "shReading": {
+                "term": "瓜",
+                "spelling": "¹ko",
+                "ipa": "ko",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "这里使用西瓜里的 ko 读法；字表也收 kua。",
+                "source": "https://en.wiktionary.org/wiki/%E7%93%9C"
+              }
+            }
           ],
-          drill: { sequence: ['か', 'き', 'く', 'け', 'こ'], cue: '加 · k＋衣 · 哥 · 盖 · 瓜', description: '把每个元音前都加上同一个 k。特别留心き：只换元音，不换成鸡的声母。' }
+          "drill": {
+            "sequence": [
+              "か",
+              "き",
+              "く",
+              "け",
+              "こ"
+            ],
+            "cue": "价 · k＋い · 哥（改口型） · 盖 · 瓜",
+            "description": "把每个元音前都加上同一个 k。特别留心き：只换元音，不换成鸡的声母。"
+          }
         }
       ],
-      shanghai: [
-        { word: '阿姨', kana: 'アイ', meaning: '阿姨', note: '「阿」和「姨」两个音相近；「姨」的沪语声母仍有细微区别。' },
-        { word: '哥哥', kana: 'クク', meaning: '哥哥', note: '沪语两次 ku，日语假名可以近似写成两个 ク。' },
-        { word: '爱', kana: 'エ', meaning: '喜欢、爱', note: '一个单独的 e 音，不是普通话的 ai。' },
-        { word: '挂', kana: 'コ', meaning: '挂起来', note: '采用市区沪语的 ko 读法。' },
-        { word: '加', kana: 'カ', meaning: '加上', note: '熟悉的 ka 音。' },
-        { word: '盖', kana: 'ケ', meaning: '盖子、盖起来', note: '接近 ke，部分口音更像 kɛ。' }
+      "shanghai": [
+        {
+          "word": "阿",
+          "kana": "ア",
+          "meaning": "词头阿；a 的舒声读法",
+          "shReading": {
+            "term": "阿",
+            "spelling": "¹a",
+            "ipa": "a",
+            "tone": "53",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴平 · 高降",
+            "note": "这里只取没有喉塞尾的读法；另有 aq（阴入）等读法。",
+            "source": "https://en.wiktionary.org/wiki/%E9%98%BF"
+          },
+          "note": "另有 aq 入声等读法；原来用阿姨直接对应アイ不妥。"
+        },
+        {
+          "word": "哥哥",
+          "kana": "クク",
+          "meaning": "哥哥",
+          "shReading": {
+            "term": "哥哥",
+            "spelling": "¹ku-ku",
+            "ipa": "ku ku",
+            "tone": "55 · 21",
+            "toneLabel": "连读参考调",
+            "toneDetail": "前高平，后降",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E5%93%A5%E5%93%A5"
+          },
+          "note": "沪语词读高平接降调。日语くく用日语自己的重音、う口型。"
+        },
+        {
+          "word": "爱",
+          "kana": "エ",
+          "meaning": "爱、喜欢",
+          "shReading": {
+            "term": "爱",
+            "spelling": "⁵e",
+            "ipa": "e",
+            "tone": "34",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴去（含阴上） · 中升",
+            "note": "实际元音可能稍开。",
+            "source": "https://en.wiktionary.org/wiki/%E6%84%9B"
+          },
+          "note": "e 类元音，不读普通话 ài。"
+        },
+        {
+          "word": "挂",
+          "kana": "コ",
+          "meaning": "悬挂（ko 读法）",
+          "shReading": {
+            "term": "挂",
+            "spelling": "⁵ko",
+            "ipa": "ko",
+            "tone": "34",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴去（含阴上） · 中升",
+            "note": "这里只取 ko 读法。",
+            "source": "https://en.wiktionary.org/wiki/%E6%8E%9B"
+          },
+          "note": "只取 ko 的读法；注意沪语字调另有升降。"
+        },
+        {
+          "word": "价",
+          "kana": "カ",
+          "meaning": "价钿的价",
+          "shReading": {
+            "term": "价",
+            "spelling": "⁵ka",
+            "ipa": "ka",
+            "tone": "34",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴去（含阴上） · 中升",
+            "note": "取「价钿」里的 ka；另有 cia 读法。",
+            "source": "https://en.wiktionary.org/wiki/%E5%83%B9"
+          },
+          "note": "价钿整词的参考调是 33 · 44，不是把两个字拆开各念本调。"
+        },
+        {
+          "word": "盖",
+          "kana": "ケ",
+          "meaning": "盖子、盖上",
+          "shReading": {
+            "term": "盖",
+            "spelling": "⁵ke",
+            "ipa": "ke",
+            "tone": "34",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴去（含阴上） · 中升",
+            "note": "有些口音的 e 更接近 ɛ。",
+            "source": "https://en.wiktionary.org/wiki/%E8%93%8B"
+          },
+          "note": "沪语的 e/ɛ 与日语的え不必完全一样。"
+        }
       ],
-      japanese: [
-        { kana: 'あい', kanji: '愛', meaning: '爱', mnemonic: '阿姨（近音）' },
-        { kana: 'いえ', kanji: '家', meaning: '家', mnemonic: '衣＋爱' },
-        { kana: 'あお', kanji: '青', meaning: '蓝、青色', mnemonic: '啊＋蛙' },
-        { kana: 'かお', kanji: '顔', meaning: '脸', mnemonic: '加＋蛙' },
-        { kana: 'くく', kanji: '九九', meaning: '九九乘法表', mnemonic: '哥哥（近音）' },
-        { kana: 'こえ', kanji: '声', meaning: '声音', mnemonic: '瓜＋爱' },
-        { kana: 'いけ', kanji: '池', meaning: '池塘', mnemonic: '衣＋盖' },
-        { kana: 'えき', kanji: '駅', meaning: '车站', mnemonic: '爱＋ki（单独练）' }
+      "japanese": [
+        {
+          "kana": "あい",
+          "kanji": "愛",
+          "meaning": "爱",
+          "mnemonic": "阿(a)・衣",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://www.gavo.t.u-tokyo.ac.jp/~mine/OJAD/NHK_accent_dic.pdf#page=4",
+          "accentNote": "",
+          "speakText": "愛"
+        },
+        {
+          "kana": "いえ",
+          "kanji": "家",
+          "meaning": "家",
+          "mnemonic": "衣・爱",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E5%AE%B6",
+          "accentNote": "",
+          "speakText": "家"
+        },
+        {
+          "kana": "あお",
+          "kanji": "青",
+          "meaning": "蓝、青色",
+          "mnemonic": "阿(a)・瓜去k",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E9%9D%92",
+          "accentNote": "",
+          "speakText": "青"
+        },
+        {
+          "kana": "かお",
+          "kanji": "顔",
+          "meaning": "脸",
+          "mnemonic": "价(ka)・瓜去k",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E9%A1%94",
+          "accentNote": "",
+          "speakText": "顔"
+        },
+        {
+          "kana": "くく",
+          "kanji": "九九",
+          "meaning": "九九乘法表",
+          "mnemonic": "哥*・哥*",
+          "accent": [
+            1,
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E4%B9%9D%E4%B9%9D",
+          "accentNote": "辞书收两种调型。",
+          "speakText": "九九"
+        },
+        {
+          "kana": "こえ",
+          "kanji": "声",
+          "meaning": "声音",
+          "mnemonic": "瓜・爱",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E5%A3%B0",
+          "accentNote": "",
+          "speakText": "声"
+        },
+        {
+          "kana": "いけ",
+          "kanji": "池",
+          "meaning": "池塘",
+          "mnemonic": "衣・盖",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%B1%A0",
+          "accentNote": "",
+          "speakText": "池"
+        },
+        {
+          "kana": "えき",
+          "kanji": "駅",
+          "meaning": "车站",
+          "mnemonic": "爱・ki（单练）",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://www.irodori.jpf.go.jp/assets/data/wordlist_X.pdf#page=44",
+          "accentNote": "",
+          "speakText": "駅"
+        }
       ],
-      quiz: [
-        { prompt: '沪语「爱」最接近日语哪个假名？', options: ['あ', 'え', 'い', 'お'], answer: 'え', explanation: '沪语的「爱」近似 e，所以是 え／エ。' },
-        { prompt: '片假名「ク」与哪个平假名同音？', options: ['こ', 'け', 'く', 'か'], answer: 'く', explanation: 'く和ク读音相同，都是 ku。' },
-        { prompt: '下列哪一种办法最适合练习日语「き」？', options: ['把“鸡”直接念出来', 'k 的起音加上「衣」的 i', '把“哥”拖长'], answer: 'k 的起音加上「衣」的 i', explanation: '上海话「鸡」更像日语的ち；き是 k+i。' },
-        { prompt: '「哥哥」可以近似写成什么假名？', options: ['カカ', 'ケケ', 'ココ', 'クク'], answer: 'クク', explanation: '沪语「哥哥」的 ku-ku 接近日语 クク。' },
-        { prompt: '日语「かお（顔）」是什么意思？', options: ['脸', '声音', '家', '车站'], answer: '脸', explanation: 'かお是「脸」，可以用沪语的「加＋蛙」来帮助记忆其读音。' }
+      "quiz": [
+        {
+          "prompt": "沪语「爱」的元音最适合帮助记哪个日语假名？",
+          "options": [
+            "あ",
+            "え",
+            "い",
+            "お"
+          ],
+          "answer": "え",
+          "explanation": "上海话爱取 e 类元音，单字调 34 不带入日语。"
+        },
+        {
+          "prompt": "片假名「ク」与哪个平假名同音？",
+          "options": [
+            "こ",
+            "け",
+            "く",
+            "か"
+          ],
+          "answer": "く",
+          "explanation": "都是 ku；借沪语哥时，u 要换成日语う的口型。"
+        },
+        {
+          "prompt": "日语き怎样练？",
+          "options": [
+            "直接念沪语鸡",
+            "保留 k 的起音并接 i",
+            "把哥拖长"
+          ],
+          "answer": "保留 k 的起音并接 i",
+          "explanation": "沪语鸡的 ci 更近ち。き仍是 k＋i。"
+        },
+        {
+          "prompt": "「哥哥」的常见连读参考调是什么？",
+          "options": [
+            "53 · 53",
+            "55 · 21",
+            "34 · 34"
+          ],
+          "answer": "55 · 21",
+          "explanation": "沪语两个哥连成一个词时有变调，不是把两个单字调都念成 53。"
+        },
+        {
+          "prompt": "日语「かお（顔）」是什么意思？",
+          "options": [
+            "脸",
+            "声音",
+            "家",
+            "车站"
+          ],
+          "answer": "脸",
+          "explanation": "かお是脸，读⓪平板。"
+        },
+        {
+          "prompt": "顔（かお⓪）和家（いえ②）后接が时，哪里不同？",
+          "options": [
+            "顔が的が保持较高，家が的が下降",
+            "两者的が都下降",
+            "两者都把首拍念高"
+          ],
+          "answer": "顔が的が保持较高，家が的が下降",
+          "explanation": "⓪表示没有词的下降点；②表示第二拍之后下降。"
+        }
       ],
-      sources: [
-        { title: '吴语协会：上海话拼音方案（中派）', url: 'https://www.wu-chinese.com/romanization/shanghai.html', note: '了解不同声母、韵母，以及上海话内部口音差别。' },
-        { title: '吴语协会：新派上海话拼音方案', url: 'https://www.wu-chinese.com/romanization/new_shanghai.html', note: '了解新派市区音系。' },
-        { title: 'Yiya Chen & Carlos Gussenhoven (2015): Shanghai Chinese', url: 'https://doi.org/10.1017/S0025100315000043', note: '核对沪语辅音、元音与音节配合限制。' },
-        { title: 'TJF 日本語教育：発音指導の手引き', url: 'https://www.tjf.or.jp/wp/wp-content/uploads/2025/09/f015d602e8770c9fa5ec4186e93db30c.pdf', note: '参考日语五十音、拍与发音教学。' },
-        { title: '上海话音节对照表', url: 'https://eigo-tips.com/wp-content/uploads/2022/12/c925c109762e60256007f25d2cfc54e8.pdf', note: '核对常见沪语例字与音节。' }
+      "sources": [
+        {
+          "title": "吴语学堂（上海中派）：音系、拼音及调类",
+          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/wiki/%E9%9F%B3%E7%B3%BB%E5%8F%8A%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88#%E4%B8%8A%E6%B5%B7%E4%B8%AD%E6%B4%BE",
+          "note": "按一套市区中派记法列单字调；拼音数字 1、5、6、7、8 是调类编码。按惯例把短的阴入高调写作 55。"
+        },
+        {
+          "title": "吴语学堂：上海（中派）字词表",
+          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/blob/master/wugniu_zaonhe.dict.yaml",
+          "note": "与词条交叉核对指定字音及常见文白异读；字表本身不提供完整的连读调。"
+        },
+        {
+          "title": "吴语学堂：沪语查音",
+          "url": "https://www.wugniu.com/",
+          "note": "可查不同方言点的单字读音。"
+        },
+        {
+          "title": "Chen 与 Gussenhoven：Shanghai Chinese（2015）",
+          "url": "https://doi.org/10.1017/S0025100315000043",
+          "note": "中派实录音系与变调研究；声调的具体高度会因说话人、连读单位而变。"
+        },
+        {
+          "title": "吴语协会：中派、新派音系比较",
+          "url": "https://www.wu-chinese.com/romanization/shanghai.html",
+          "note": "不要让单个口音代表所有上海话。"
+        },
+        {
+          "title": "东京外国语大学：日语高低音基础",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-08-01.php",
+          "note": "高低音、下降点与平板／头高／中高／尾高，例词可对照练习。"
+        },
+        {
+          "title": "日本国际交流基金《いろどり》词汇表",
+          "url": "https://www.irodori.jpf.go.jp/resources.html",
+          "note": "入门词表具有标准语调型和官方配套音频；本教材只参考事实性读音与调型，不转载音频。"
+        },
+        {
+          "title": "东京外国语大学：元音",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-07-01.php",
+          "note": "う的唇形与常见圆唇 u 有不同。"
+        },
+        {
+          "title": "东京外国语大学：日语母音的无声化",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-03-01.php",
+          "note": "い、う的声带振动有时消失，书写、词义和拍子不因此改变。"
+        },
+        {
+          "title": "日语东京式调型参照：OJAD",
+          "url": "https://gavo.t.u-tokyo.ac.jp/ojad/",
+          "note": "用正式词典核对；词条旁另列相应查证链接。"
+        },
+        {
+          "title": "NHK 发音重音词典改版说明",
+          "url": "https://www.gavo.t.u-tokyo.ac.jp/~mine/OJAD/NHK_accent_dic.pdf#page=4",
+          "note": "例示「愛」的头高读音。"
+        }
+      ],
+      "introTitle": "侬先晓得三件事",
+      "introNotes": [
+        {
+          "title": "一、平假名和片假名",
+          "body": "あ和ア是一对字形，读同一个日语音。我们会用片假名给熟悉的沪语做近音提示，却不会把它当作完整的沪语拼音。"
+        },
+        {
+          "title": "二、一个基本假名，一拍",
+          "body": "先把每个音读清楚，别急着把几个音黏在一起。拍子是时间单位，不是普通话的几声。"
+        },
+        {
+          "title": "三、发音与高低音分开学",
+          "body": "沪语的字有单字调，词连起来又可能变调；日语则有词的高低音。例字的单字调写在发音卡里，真正的日语词另外画高低音图。别把一个沪语字的升降调带给一个日语假名。",
+          "wide": true
+        }
+      ],
+      "extraLookups": [
+        [
+          "阿哥",
+          "https://en.wiktionary.org/wiki/%E9%98%BF%E5%93%A5"
+        ],
+        [
+          "价钿",
+          "https://en.wiktionary.org/wiki/%E5%83%B9%E9%88%BF"
+        ],
+        [
+          "啊（语气词）",
+          "https://en.wiktionary.org/wiki/%E5%95%8A"
+        ],
+        [
+          "加（异读）",
+          "https://en.wiktionary.org/wiki/%E5%8A%A0"
+        ]
+      ]
+    },
+    "02": {
+      "title": "五十音图（二）",
+      "subtitle": "さ行・た行",
+      "headline": "啥、西、苏、三、沙。",
+      "lead": "上一课认得了あ行、か行。今天再收下十个假名，已经能念「寿司」「雨伞」「地下铁」了。有几个声音，上海人平常就讲得出来；另有几格，要稍微调整一下嘴巴和舌头。",
+      "introTitle": "侬先留意三件事",
+      "introNotes": [
+        {
+          "title": "一、先从さ行找熟悉的声音",
+          "body": "先念沪语啥和西，找 s 与舌面擦音的区别。之后只借起音和元音，不把每个沪语字的本调直接给日语。"
+        },
+        {
+          "title": "二、不要把每一格都念成同一个声母",
+          "body": "た行虽然写在一行里，ち是 chi，つ是 tsu，不能硬念成 ti、tu；さ行的し也是 shi。把它们当作值得单独记住的三个假名。"
+        },
+        {
+          "title": "三、上海话的入声留到促音课",
+          "body": "七、吃等沪语入声字有短收尾，而且起音也可能不同。日语的促音不是沪语入声本身；今天先用鸡练ち，第六课再讲小っ。",
+          "wide": true
+        }
+      ],
+      "chartHint": "し、ち、つ的辅音特别留心；沙、带取指定字音，す不能用「四、水、书、手」统一代替。",
+      "rows": [
+        {
+          "id": "sa-row",
+          "name": "さ行",
+          "latin": "sa / shi / su / se / so",
+          "heading": "像讲「啥」一样开始",
+          "intro": "先练 s 接元音。在し的位置，舌面更靠近上腭；这里借不分尖团口音的「西」。",
+          "sounds": [
+            {
+              "hira": "さ",
+              "kata": "サ",
+              "romaji": "sa",
+              "example": "啥",
+              "phrase": "问做啥的「啥」",
+              "kind": "close",
+              "status": "近音",
+              "description": "上海话啥的声母是 s，后面接 a，和日语さ很接近。舌头前面轻轻出气，别卷舌。",
+              "tip": "啥单念的参考调是阴去 34，放在问句里还会变。日语さ不继承这个升调。",
+              "ipaJa": "[sa]",
+              "shReading": {
+                "term": "啥",
+                "spelling": "⁵sa",
+                "ipa": "sa",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E5%95%A5"
+              }
+            },
+            {
+              "hira": "し",
+              "kata": "シ",
+              "romaji": "shi",
+              "example": "西",
+              "phrase": "西瓜的「西」",
+              "kind": "close",
+              "status": "近音",
+              "description": "常见不分尖团的市区口音里，西从舌面发出的声音很接近日语し。舌面靠近上腭，气从窄缝里出来，再接 i。",
+              "tip": "不要读成卷舌的普通话 shi。若侬自己的沪语西偏 si，需把舌面再抬近上腭，听日语し来校正。",
+              "ipaJa": "[ɕi]",
+              "shReading": {
+                "term": "西",
+                "spelling": "¹shi",
+                "ipa": "ɕi",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "取不分尖团的常见市区读法；部分口音另有差异。",
+                "source": "https://en.wiktionary.org/wiki/%E8%A5%BF"
+              }
+            },
+            {
+              "hira": "す",
+              "kata": "ス",
+              "romaji": "su",
+              "example": "苏",
+              "phrase": "苏州的「苏」",
+              "kind": "adjust",
+              "status": "改 u 口型",
+              "description": "从沪语苏的 su 找声音，接着把 u 换成日语う比较松的唇形。舌尖附近发 s，后接一个很短的う。",
+              "tip": "沪语水、四、书一类常有舌尖元音，例如水读 sy；手的韵母是 eu 一类。它们不能全部当作日语す，更不是统一的スー。",
+              "ipaJa": "[sɯᵝ]",
+              "shReading": {
+                "term": "苏",
+                "spelling": "¹su",
+                "ipa": "su",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E8%98%87"
+              }
+            },
+            {
+              "hira": "せ",
+              "kata": "セ",
+              "romaji": "se",
+              "example": "三",
+              "phrase": "数到第三个的「三」",
+              "kind": "adjust",
+              "status": "需调整",
+              "description": "沪语三是 se 一类的声音，有的人的元音更接近 ɛ。先念三，再把元音调整到第一课的え。",
+              "tip": "上海话三单字高降，日语せ是一拍，不自带这个调。不要为了发出某个固定的 e 而纠正家里的沪语。",
+              "ipaJa": "[se̞]",
+              "shReading": {
+                "term": "三",
+                "spelling": "¹se",
+                "ipa": "se",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "部分口音元音更开，接近 ɛ。",
+                "source": "https://en.wiktionary.org/wiki/%E4%B8%89"
+              }
+            },
+            {
+              "hira": "そ",
+              "kata": "ソ",
+              "romaji": "so",
+              "example": "沙",
+              "phrase": "沙子、沙发中的 so 读法",
+              "kind": "close",
+              "status": "近音",
+              "description": "只取沪语沙的 so 读法。用さ的 s 接上お，嘴唇略圆，口比す稍开。",
+              "tip": "沙另有 sa 读法；不能只看汉字猜声音。若侬的口音读 sa，就练 s＋お，不必改上海话。",
+              "ipaJa": "[so̞]",
+              "shReading": {
+                "term": "沙",
+                "spelling": "¹so",
+                "ipa": "so",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "限定「沙子」「沙发」的 so 读法；另有 sa。",
+                "source": "https://en.wiktionary.org/wiki/%E6%B2%99"
+              },
+              "chartExample": "沙（so）"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "さ",
+              "し",
+              "す",
+              "せ",
+              "そ"
+            ],
+            "cue": "啥 · 西 · 苏（改 u） · 三（调 e） · 沙（so）",
+            "description": "先照沪语例字找声音，然后再念日语。特别比较「す」和「そ」的口型。"
+          }
+        },
+        {
+          "id": "ta-row",
+          "name": "た行",
+          "latin": "ta / chi / tsu / te / to",
+          "heading": "「鸡」原来是ち的好帮手",
+          "intro": "这一行有点特别：た、て、と的开头接近 t；ち和つ的发音则发生了变化。对熟悉上海话的人来说，「鸡」和「做」都是特别好用的发音线索。",
+          "sounds": [
+            {
+              "hira": "た",
+              "kata": "タ",
+              "romaji": "ta",
+              "example": "带",
+              "phrase": "海带的「带」（ta 读法）",
+              "kind": "close",
+              "status": "近音",
+              "description": "上海话带可读 ta，海带的词条正好记录了这个读法。舌尖轻碰上牙后面，放开接 a。",
+              "tip": "带还有 te 的读法，因此这里限定 ta。别加上普通话 dài 的尾音。",
+              "ipaJa": "[ta]",
+              "shReading": {
+                "term": "带",
+                "spelling": "⁵ta",
+                "ipa": "ta",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "选「海带」里有资料支持的 ta 读法；字表另有 te。",
+                "source": "https://en.wiktionary.org/wiki/%E5%B8%B6"
+              },
+              "chartExample": "带（ta）"
+            },
+            {
+              "hira": "ち",
+              "kata": "チ",
+              "romaji": "chi",
+              "example": "鸡",
+              "phrase": "鸡的 ci 读法",
+              "kind": "close",
+              "status": "近音",
+              "description": "上海话鸡的起音由短暂阻塞和摩擦组成，与日语ち相近。和き比较，き是 k，ち的前面多了一点擦音。",
+              "tip": "七、吃还有送气、入声收尾等差别，不能照搬为普通的ち，也不把它们直接当成小っ。",
+              "ipaJa": "[tɕi]",
+              "shReading": {
+                "term": "鸡",
+                "spelling": "¹ci",
+                "ipa": "tɕi",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E9%9B%9E"
+              }
+            },
+            {
+              "hira": "つ",
+              "kata": "ツ",
+              "romaji": "tsu",
+              "example": "做",
+              "phrase": "做啥的「做」",
+              "kind": "adjust",
+              "status": "改 u 口型",
+              "description": "先念沪语做的 tsu；舌尖挡住气再放开，很快带出 s 的声音，最后改用日语う的口型。两个辅音动作连在一起，只算一拍。",
+              "tip": "つ不是两个音节 t-su，也不是普通话 tu；别把做的升调当作つ的固定音调。",
+              "ipaJa": "[tsɯᵝ]",
+              "shReading": {
+                "term": "做",
+                "spelling": "⁵tsu",
+                "ipa": "tsu",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E5%81%9A"
+              }
+            },
+            {
+              "hira": "て",
+              "kata": "テ",
+              "romaji": "te",
+              "example": "对",
+              "phrase": "说「对」时的 te",
+              "kind": "close",
+              "status": "近音",
+              "description": "借沪语对的 te。舌尖轻碰上牙后方，再接え。发到稳定的 e 就好。",
+              "tip": "沪语这一个字的声调与日语词无关，也不能按普通话 duì 念。",
+              "ipaJa": "[te̞]",
+              "shReading": {
+                "term": "对",
+                "spelling": "⁵te",
+                "ipa": "te",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E5%B0%8D"
+              }
+            },
+            {
+              "hira": "と",
+              "kata": "ト",
+              "romaji": "to",
+              "example": "到",
+              "phrase": "到地方的「到」只借近音",
+              "kind": "adjust",
+              "status": "元音要调整",
+              "description": "沪语到的 tau 实际是 [tɔ] 一类，并不是日语 to 的完全同音。可以先念到，再把元音稍微收小，换成第一课的お。",
+              "tip": "记住是 t＋お，不是 t＋う。「多」在常见沪语里反倒是 tu 一类，不可拿来直接配と。",
+              "ipaJa": "[to̞]",
+              "shReading": {
+                "term": "到",
+                "spelling": "⁵tau",
+                "ipa": "tɔ",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "韵母 ɔ 比日语 お 更开；不是完全同音。",
+                "source": "https://en.wiktionary.org/wiki/%E5%88%B0"
+              }
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "た",
+              "ち",
+              "つ",
+              "て",
+              "と"
+            ],
+            "cue": "带（ta） · 鸡 · 做（改 u） · 对 · 到（调 o）",
+            "description": "念一遍，再单独比较 き・ち 和 す・つ。动作不同，不能只看罗马字去猜。"
+          }
+        }
+      ],
+      "shanghai": [
+        {
+          "word": "西瓜",
+          "kana": "シコ",
+          "meaning": "西瓜",
+          "shReading": {
+            "term": "西瓜",
+            "spelling": "¹shi-ko",
+            "ipa": "ɕi ko",
+            "tone": "55 · 21",
+            "toneLabel": "连读参考调",
+            "toneDetail": "前高平，后降",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E8%A5%BF%E7%93%9C"
+          },
+          "note": "两个字不能分别照 53、53 念；连读有自己的调型。"
+        },
+        {
+          "word": "做啥",
+          "kana": "ツサ",
+          "meaning": "做什么；为什么",
+          "shReading": {
+            "term": "做啥",
+            "spelling": "⁵tsu-sa",
+            "ipa": "tsu sa",
+            "tone": "33 · 44",
+            "toneLabel": "连读参考调",
+            "toneDetail": "前中平，后较高平",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E5%81%9A%E5%95%A5"
+          },
+          "note": "词条所列一种连读，问句的语气还会改变音高；ツ要改 u 口型。"
+        },
+        {
+          "word": "三",
+          "kana": "セ",
+          "meaning": "数字三",
+          "shReading": {
+            "term": "三",
+            "spelling": "¹se",
+            "ipa": "se",
+            "tone": "53",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴平 · 高降",
+            "note": "部分口音元音更开，接近 ɛ。",
+            "source": "https://en.wiktionary.org/wiki/%E4%B8%89"
+          },
+          "note": "比日语せ稍开也是正常沪语口音。"
+        },
+        {
+          "word": "啥",
+          "kana": "サ",
+          "meaning": "什么",
+          "shReading": {
+            "term": "啥",
+            "spelling": "⁵sa",
+            "ipa": "sa",
+            "tone": "34",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴去（含阴上） · 中升",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E5%95%A5"
+          },
+          "note": "留意啥单字是阴去 34，并非普通话三声。"
+        },
+        {
+          "word": "鸡",
+          "kana": "チ",
+          "meaning": "鸡",
+          "shReading": {
+            "term": "鸡",
+            "spelling": "¹ci",
+            "ipa": "tɕi",
+            "tone": "53",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴平 · 高降",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E9%9B%9E"
+          },
+          "note": "沪语 ci 是较好的ち近音；不是き。"
+        },
+        {
+          "word": "带",
+          "kana": "タ",
+          "meaning": "海带的带（ta）",
+          "shReading": {
+            "term": "带",
+            "spelling": "⁵ta",
+            "ipa": "ta",
+            "tone": "34",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴去（含阴上） · 中升",
+            "note": "选「海带」里有资料支持的 ta 读法；字表另有 te。",
+            "source": "https://en.wiktionary.org/wiki/%E5%B8%B6"
+          },
+          "note": "有 ta / te 两种字音，本卡按海带取 ta。"
+        },
+        {
+          "word": "对",
+          "kana": "テ",
+          "meaning": "正确、对的",
+          "shReading": {
+            "term": "对",
+            "spelling": "⁵te",
+            "ipa": "te",
+            "tone": "34",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴去（含阴上） · 中升",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E5%B0%8D"
+          },
+          "note": "没有普通话 duì 的复合韵母。"
+        },
+        {
+          "word": "沙",
+          "kana": "ソ",
+          "meaning": "沙子、沙发的沙（so）",
+          "shReading": {
+            "term": "沙",
+            "spelling": "¹so",
+            "ipa": "so",
+            "tone": "53",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴平 · 高降",
+            "note": "限定「沙子」「沙发」的 so 读法；另有 sa。",
+            "source": "https://en.wiktionary.org/wiki/%E6%B2%99"
+          },
+          "note": "另有 sa 读法，取词境中 so 的那种。"
+        }
+      ],
+      "japanese": [
+        {
+          "kana": "かさ",
+          "kanji": "傘",
+          "meaning": "雨伞",
+          "mnemonic": "价(ka)・啥",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%95",
+          "accentNote": "",
+          "speakText": "傘"
+        },
+        {
+          "kana": "すし",
+          "kanji": "寿司",
+          "meaning": "寿司",
+          "mnemonic": "苏*・西",
+          "accent": [
+            2,
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E5%AF%BF%E5%8F%B8",
+          "accentNote": "常用②，日本国际交流基金教材标②；亦有①。",
+          "speakText": "寿司"
+        },
+        {
+          "kana": "さけ",
+          "kanji": "酒",
+          "meaning": "酒",
+          "mnemonic": "啥・盖",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%91",
+          "accentNote": "",
+          "speakText": "酒"
+        },
+        {
+          "kana": "した",
+          "kanji": "下",
+          "meaning": "下面",
+          "mnemonic": "西・带(ta)",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E4%B8%8B",
+          "accentNote": "这里为独立的「下面」；有修饰成分时也会用②。",
+          "speakText": "した"
+        },
+        {
+          "kana": "そと",
+          "kanji": "外",
+          "meaning": "外面",
+          "mnemonic": "沙(so)・到（调o）",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%9D%E3%81%A8",
+          "accentNote": "",
+          "speakText": "外"
+        },
+        {
+          "kana": "たこ",
+          "kanji": "蛸",
+          "meaning": "章鱼",
+          "mnemonic": "带(ta)・瓜",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%93",
+          "accentNote": "",
+          "speakText": "たこ"
+        },
+        {
+          "kana": "くつ",
+          "kanji": "靴",
+          "meaning": "鞋子",
+          "mnemonic": "哥*・做*",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E9%9D%B4",
+          "accentNote": "",
+          "speakText": "靴"
+        },
+        {
+          "kana": "つくえ",
+          "kanji": "机",
+          "meaning": "桌子",
+          "mnemonic": "做*・哥*・爱",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%9C%BA",
+          "accentNote": "",
+          "speakText": "机"
+        },
+        {
+          "kana": "あした",
+          "kanji": "明日",
+          "meaning": "明天",
+          "mnemonic": "阿(a)・西・带(ta)",
+          "accent": [
+            3,
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%98%8E%E6%97%A5",
+          "accentNote": "名词③；作时间副词常⓪。",
+          "speakText": "あした",
+          "accentLabels": [
+            "名词",
+            "时间副词"
+          ]
+        },
+        {
+          "kana": "ちかてつ",
+          "kanji": "地下鉄",
+          "meaning": "地铁",
+          "mnemonic": "鸡・价(ka)・对・做*",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://www.irodori.jpf.go.jp/assets/data/wordlist_X.pdf#page=44",
+          "accentNote": "",
+          "speakText": "地下鉄"
+        },
+        {
+          "kana": "せかい",
+          "kanji": "世界",
+          "meaning": "世界",
+          "mnemonic": "三・价(ka)・衣",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E4%B8%96%E7%95%8C",
+          "accentNote": "",
+          "speakText": "世界"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "沪语「啥」的起音和元音最接近哪个假名？",
+          "options": [
+            "さ",
+            "し",
+            "た",
+            "そ"
+          ],
+          "answer": "さ",
+          "explanation": "啥读 sa；单字调另算，不能带入日语。"
+        },
+        {
+          "prompt": "下面哪个更接近沪语鸡？",
+          "options": [
+            "き",
+            "ち",
+            "く",
+            "つ"
+          ],
+          "answer": "ち",
+          "explanation": "鸡为 ci；き用 k 起音。"
+        },
+        {
+          "prompt": "哪一个沪语例字更适合记日语す？",
+          "options": [
+            "四",
+            "苏",
+            "手",
+            "水"
+          ],
+          "answer": "苏",
+          "explanation": "沪语苏有 su；其他几个不是同一韵母。日语还需改 u 口型。"
+        },
+        {
+          "prompt": "日语つ应该怎样练？",
+          "options": [
+            "两个音节 t-su",
+            "借沪语做的起音，连着念并调整 u",
+            "用普通话土",
+            "和ち完全一样"
+          ],
+          "answer": "借沪语做的起音，连着念并调整 u",
+          "explanation": "つ是一拍的 ts＋日语う。"
+        },
+        {
+          "prompt": "「西瓜」在本教材采用的沪语连读调是？",
+          "options": [
+            "53 · 53",
+            "55 · 21",
+            "23 · 34"
+          ],
+          "answer": "55 · 21",
+          "explanation": "西、瓜不能孤立地照单读各念一个高降调；常见词调为 55 · 21。"
+        },
+        {
+          "prompt": "日语「つくえ（机）」是什么意思？",
+          "options": [
+            "桌子",
+            "地铁",
+            "雨伞",
+            "章鱼"
+          ],
+          "answer": "桌子",
+          "explanation": "意思是桌子，⓪型。つ的母音有时很轻，拍子仍在。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "吴语学堂（上海中派）：音系、拼音及调类",
+          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/wiki/%E9%9F%B3%E7%B3%BB%E5%8F%8A%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88#%E4%B8%8A%E6%B5%B7%E4%B8%AD%E6%B4%BE",
+          "note": "按一套市区中派记法列单字调；拼音数字 1、5、6、7、8 是调类编码。按惯例把短的阴入高调写作 55。"
+        },
+        {
+          "title": "吴语学堂：上海（中派）字词表",
+          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/blob/master/wugniu_zaonhe.dict.yaml",
+          "note": "与词条交叉核对指定字音及常见文白异读；字表本身不提供完整的连读调。"
+        },
+        {
+          "title": "吴语学堂：沪语查音",
+          "url": "https://www.wugniu.com/",
+          "note": "可查不同方言点的单字读音。"
+        },
+        {
+          "title": "Chen 与 Gussenhoven：Shanghai Chinese（2015）",
+          "url": "https://doi.org/10.1017/S0025100315000043",
+          "note": "中派实录音系与变调研究；声调的具体高度会因说话人、连读单位而变。"
+        },
+        {
+          "title": "吴语协会：中派、新派音系比较",
+          "url": "https://www.wu-chinese.com/romanization/shanghai.html",
+          "note": "不要让单个口音代表所有上海话。"
+        },
+        {
+          "title": "东京外国语大学：日语高低音基础",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-08-01.php",
+          "note": "高低音、下降点与平板／头高／中高／尾高，例词可对照练习。"
+        },
+        {
+          "title": "日本国际交流基金《いろどり》词汇表",
+          "url": "https://www.irodori.jpf.go.jp/resources.html",
+          "note": "入门词表具有标准语调型和官方配套音频；本教材只参考事实性读音与调型，不转载音频。"
+        },
+        {
+          "title": "东京外国语大学：元音",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-07-01.php",
+          "note": "う的唇形与常见圆唇 u 有不同。"
+        },
+        {
+          "title": "东京外国语大学：日语母音的无声化",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-03-01.php",
+          "note": "い、う的声带振动有时消失，书写、词义和拍子不因此改变。"
+        },
+        {
+          "title": "日语东京式调型参照：OJAD",
+          "url": "https://gavo.t.u-tokyo.ac.jp/ojad/",
+          "note": "用正式词典核对；词条旁另列相应查证链接。"
+        },
+        {
+          "title": "东京外国语大学：つ的发音",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-01-01.php",
+          "note": "区分 t 与 ts 的动作。"
+        },
+        {
+          "title": "东京外国语大学：し",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-04-01.php",
+          "note": "舌面擦音。"
+        }
+      ],
+      "extraLookups": [
+        [
+          "沙子",
+          "https://en.wiktionary.org/wiki/%E6%B2%99%E5%AD%90"
+        ],
+        [
+          "沙发",
+          "https://en.wiktionary.org/wiki/%E6%B2%99%E7%99%BC"
+        ],
+        [
+          "水",
+          "https://en.wiktionary.org/wiki/%E6%B0%B4"
+        ],
+        [
+          "手",
+          "https://en.wiktionary.org/wiki/%E6%89%8B"
+        ]
+      ]
+    },
+    "03": {
+      "title": "五十音图（三）",
+      "subtitle": "な行・は行",
+      "headline": "奶、年、糯、内、挪。",
+      "lead": "这一课再学十个假名。那几个带鼻音的な行，上海人会特别有亲切感；到了は行，「ひ」和「ふ」却有一点特别。侬只要跟着自己的嘴巴练两遍，就能读出猫、狗、花、船。",
+      "introTitle": "侬先留意三件事",
+      "introNotes": [
+        {
+          "title": "一、な行是带鼻音的起音",
+          "body": "沪语奶、年可以帮我们找到鼻音起头的感觉。这里鼻音在音节前，不是第四课的独立拨音ん。"
+        },
+        {
+          "title": "二、は行不都是一个h",
+          "body": "は、へ、ほ用比较轻的呼气声；ひ靠舌面，ふ用双唇。别用普通话或沪语的某个汉字硬套所有五格。"
+        },
+        {
+          "title": "三、先记本音，助词留到句子里",
+          "body": "日语は、へ单独读 ha、he；把它们当语法助词用时，分别读 wa、e。今天只学本来的发音，等学句子时再专门讲。",
+          "wide": true
+        }
+      ],
+      "chartHint": "留意ひ、ふ的不同动作；挪、花分别限定 no、ho 的读法。",
+      "rows": [
+        {
+          "id": "na-row",
+          "name": "な行",
+          "latin": "na / ni / nu / ne / no",
+          "heading": "想想侬平时讲的「奶」",
+          "intro": "这一组先用舌头把口腔前部轻轻封住，让气走鼻子，然后打开接元音。念に时，舌面位置会自然往上靠一点；上海话「年」正好提供了很好的线索。",
+          "sounds": [
+            {
+              "hira": "な",
+              "kata": "ナ",
+              "romaji": "na",
+              "example": "奶",
+              "phrase": "牛奶的「奶」（na 读法）",
+              "kind": "close",
+              "status": "近音",
+              "description": "这一个沪语读法很像 na。舌尖碰上牙后方让鼻音出来，然后打开接 a。不要拉出普通话 nǎi 的 i。",
+              "tip": "这里借单字音，不是把牛奶整词的连读调给日语な。",
+              "ipaJa": "[na]",
+              "shReading": {
+                "term": "奶",
+                "spelling": "⁶na",
+                "ipa": "na",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "取牛奶的奶；并不取其他文白读法。",
+                "source": "https://en.wiktionary.org/wiki/%E5%A5%B6"
+              }
+            },
+            {
+              "hira": "に",
+              "kata": "ニ",
+              "romaji": "ni",
+              "example": "年",
+              "phrase": "过年的「年」",
+              "kind": "close",
+              "status": "近音",
+              "description": "上海话年读 gni（舌面抬起的鼻音加 i），与日语に相当接近。舌前部靠上腭，鼻音起头后马上接 i。",
+              "tip": "沪语数字二也有 gni 读法，但并非所有词境都一样。に不是「人」那种带鼻尾的整个音节。",
+              "ipaJa": "[ɲi]",
+              "shReading": {
+                "term": "年",
+                "spelling": "⁶gni",
+                "ipa": "n̠ʲi",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E5%B9%B4"
+              }
+            },
+            {
+              "hira": "ぬ",
+              "kata": "ヌ",
+              "romaji": "nu",
+              "example": "糯",
+              "phrase": "糯米的「糯」",
+              "kind": "adjust",
+              "status": "改 u 口型",
+              "description": "糯米的糯读 nu；借到起音以后，把 u 换成日语う的口型。鼻音在开头，然后是元音。",
+              "tip": "日语ぬ不用滑到 o，也不需要拖成两拍。糯的声调类别由所引糯米词条确认，连读与单念不同。",
+              "ipaJa": "[nɯᵝ]",
+              "shReading": {
+                "term": "糯",
+                "spelling": "⁶nu",
+                "ipa": "nu",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "来自「糯米」词条的首字读法及声调类别。",
+                "source": "https://en.wiktionary.org/wiki/%E7%B3%AF%E7%B1%B3"
+              }
+            },
+            {
+              "hira": "ね",
+              "kata": "ネ",
+              "romaji": "ne",
+              "example": "内",
+              "phrase": "内里的「内」",
+              "kind": "close",
+              "status": "近音",
+              "description": "上海话内的 ne 是一个实用的记音线索。把な的 a 换成え的元音，n 的动作不变。",
+              "tip": "不要添上普通话 nèi 的滑音。若自己读的 e 较开，再按日语示范调整。",
+              "ipaJa": "[ne̞]",
+              "shReading": {
+                "term": "内",
+                "spelling": "⁶ne",
+                "ipa": "ne",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E5%85%A7"
+              }
+            },
+            {
+              "hira": "の",
+              "kata": "ノ",
+              "romaji": "no",
+              "example": "挪",
+              "phrase": "限定 no 读法，另有 na",
+              "kind": "adjust",
+              "status": "限定读法",
+              "description": "有的上海话说话人把挪念作 no，有的念 na。只借前一种；否则直接用 n＋お练日语の。",
+              "tip": "「侬」有鼻音韵尾，不等于の。不能为了记假名就把整个侬或挪的一种读法当作唯一正确的沪语。",
+              "ipaJa": "[no̞]",
+              "shReading": {
+                "term": "挪",
+                "spelling": "⁶no",
+                "ipa": "no",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "另一读法为 na。",
+                "source": "https://en.wiktionary.org/wiki/%E6%8C%AA"
+              },
+              "chartExample": "挪（no）"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "な",
+              "に",
+              "ぬ",
+              "ね",
+              "の"
+            ],
+            "cue": "奶 · 年 · 糯（改 u） · 内 · 挪（no 读法）",
+            "description": "让鼻音只在开头出现，然后接元音；暂时不念带鼻尾的整个侬。"
+          }
+        },
+        {
+          "id": "ha-row",
+          "name": "は行",
+          "latin": "ha / hi / fu / he / ho",
+          "heading": "有时用舌头，有时用嘴唇",
+          "intro": "这行的 h 不是在五个元音前完全一样的辅音。除了ひ、ふ，其他几格也要顾及沪语和日语声母位置的差别。",
+          "sounds": [
+            {
+              "hira": "は",
+              "kata": "ハ",
+              "romaji": "ha",
+              "example": "蟹",
+              "phrase": "大闸蟹的「蟹」",
+              "kind": "adjust",
+              "status": "需调整",
+              "description": "借沪语蟹的 ha 类音。日语は在这个地方像轻呼一口气再接 a，不要刻意发很强的喉间或软腭摩擦声。",
+              "tip": "上海话的 a 可能更靠后，h 的摩擦位置也有差异。は作为主题助词时才读 wa。",
+              "ipaJa": "[ha]",
+              "shReading": {
+                "term": "蟹",
+                "spelling": "⁵ha",
+                "ipa": "ha",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E8%9F%B9"
+              }
+            },
+            {
+              "hira": "ひ",
+              "kata": "ヒ",
+              "romaji": "hi",
+              "example": "单独练 hi",
+              "phrase": "舌面中前部靠近硬腭，轻轻擦气",
+              "kind": "focus",
+              "status": "单独练",
+              "description": "先准备念い，再在舌面与硬腭之间轻轻呼气，形成清擦音。声音不像し那样集中而尖，也不必使劲擦。",
+              "tip": "沪语盐读 yi（带浊气声），西是 ɕi，二者都不是 [ç]＋i。不要硬给日语ひ找上海话同音字。",
+              "ipaJa": "[çi]",
+              "shReading": null
+            },
+            {
+              "hira": "ふ",
+              "kata": "フ",
+              "romaji": "fu",
+              "example": "付",
+              "phrase": "付钞票的「付」只借近音",
+              "kind": "adjust",
+              "status": "双唇擦音",
+              "description": "借沪语付的声音找方向。常见市区 f 是唇齿摩擦，日语ふ却像轻轻吹蜡烛：上下唇留个窄缝，再接日语う。",
+              "tip": "上牙不要抵住下唇。部分老派沪语自己就有双唇擦音，但学日语仍要确认う的口型。",
+              "ipaJa": "[ɸɯᵝ]",
+              "shReading": {
+                "term": "付",
+                "spelling": "⁵fu",
+                "ipa": "fu",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E4%BB%98"
+              }
+            },
+            {
+              "hira": "へ",
+              "kata": "ヘ",
+              "romaji": "he",
+              "example": "海",
+              "phrase": "上海的「海」",
+              "kind": "adjust",
+              "status": "需调整",
+              "description": "海在市区话是 he 一类的读音。用轻轻呼气的 h 加上え，元音若偏开便收一点。",
+              "tip": "不读普通话 hǎi，也不把海的升调搬来。へ作方向助词时写へ、读え。",
+              "ipaJa": "[he̞]",
+              "shReading": {
+                "term": "海",
+                "spelling": "⁵he",
+                "ipa": "he",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E6%B5%B7"
+              }
+            },
+            {
+              "hira": "ほ",
+              "kata": "ホ",
+              "romaji": "ho",
+              "example": "花",
+              "phrase": "取 ho 的读法，不取 hua",
+              "kind": "adjust",
+              "status": "限定读法",
+              "description": "花有 ho 和 hua 一类读法，这里用 ho 来借音。日语ほ是轻轻的 h 接お；沪语某些口音的起音位置会更靠后。",
+              "tip": "「好」的 hau 是 hɔ，元音更开，不能说好、花、ほ三个完全一样。",
+              "ipaJa": "[ho̞]",
+              "shReading": {
+                "term": "花",
+                "spelling": "¹ho",
+                "ipa": "ho",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "另有 hua 读法。",
+                "source": "https://en.wiktionary.org/wiki/%E8%8A%B1"
+              },
+              "chartExample": "花（ho）"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "は",
+              "ひ",
+              "ふ",
+              "へ",
+              "ほ"
+            ],
+            "cue": "蟹（近音） · hi · 付（双唇） · 海 · 花（ho）",
+            "description": "轻轻呼气。注意ひ是舌面的细气声，ふ是双唇吹气，两者都不是只换元音那么简单。"
+          }
+        }
+      ],
+      "shanghai": [
+        {
+          "word": "海带",
+          "kana": "ヘタ",
+          "meaning": "海带",
+          "shReading": {
+            "term": "海带",
+            "spelling": "⁵he-ta",
+            "ipa": "he ta",
+            "tone": "33 · 44",
+            "toneLabel": "连读参考调",
+            "toneDetail": "前中平，后较高平",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E6%B5%B7%E5%B8%B6"
+          },
+          "note": "核对的是整个海带，不猜带的多音读法。"
+        },
+        {
+          "word": "年",
+          "kana": "ニ",
+          "meaning": "年、年份",
+          "shReading": {
+            "term": "年",
+            "spelling": "⁶gni",
+            "ipa": "n̠ʲi",
+            "tone": "23",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阳舒 · 低升",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E5%B9%B4"
+          },
+          "note": "gni 表示舌面鼻音，不是两个分开的 g 和 n。"
+        },
+        {
+          "word": "年糕",
+          "kana": "ニコ",
+          "meaning": "年糕",
+          "shReading": {
+            "term": "年糕",
+            "spelling": "⁶gni-kau",
+            "ipa": "n̠ʲi kɔ",
+            "tone": "22 · 44",
+            "toneLabel": "连读参考调",
+            "toneDetail": "前较低平，后较高平",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E5%B9%B4%E7%B3%95"
+          },
+          "note": "糕实际是 kɔ，比日语コ更开；片假名这里只近似。"
+        },
+        {
+          "word": "奶",
+          "kana": "ナ",
+          "meaning": "奶、牛奶的奶",
+          "shReading": {
+            "term": "奶",
+            "spelling": "⁶na",
+            "ipa": "na",
+            "tone": "23",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阳舒 · 低升",
+            "note": "取牛奶的奶；并不取其他文白读法。",
+            "source": "https://en.wiktionary.org/wiki/%E5%A5%B6"
+          },
+          "note": "不读普通话 nǎi。"
+        },
+        {
+          "word": "糯",
+          "kana": "ヌ",
+          "meaning": "糯米的糯",
+          "shReading": {
+            "term": "糯",
+            "spelling": "⁶nu",
+            "ipa": "nu",
+            "tone": "23",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阳舒 · 低升",
+            "note": "来自「糯米」词条的首字读法及声调类别。",
+            "source": "https://en.wiktionary.org/wiki/%E7%B3%AF%E7%B1%B3"
+          },
+          "note": "源词糯米的首字调类为阳舒；ヌ的う口型不同。"
+        },
+        {
+          "word": "蟹",
+          "kana": "ハ",
+          "meaning": "螃蟹",
+          "shReading": {
+            "term": "蟹",
+            "spelling": "⁵ha",
+            "ipa": "ha",
+            "tone": "34",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴去（含阴上） · 中升",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E8%9F%B9"
+          },
+          "note": "只借音，换为日语轻呼气的 h。"
+        },
+        {
+          "word": "花",
+          "kana": "ホ",
+          "meaning": "花（ho 读法）",
+          "shReading": {
+            "term": "花",
+            "spelling": "¹ho",
+            "ipa": "ho",
+            "tone": "53",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴平 · 高降",
+            "note": "另有 hua 读法。",
+            "source": "https://en.wiktionary.org/wiki/%E8%8A%B1"
+          },
+          "note": "另有 hua；不能把所有花字读法都归为ホ。"
+        },
+        {
+          "word": "好",
+          "kana": "ホ",
+          "meaning": "好、不错",
+          "shReading": {
+            "term": "好",
+            "spelling": "⁵hau",
+            "ipa": "hɔ",
+            "tone": "34",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴去（含阴上） · 中升",
+            "note": "只借相近的元音；不能直接当作日语 ほ。",
+            "source": "https://en.wiktionary.org/wiki/%E5%A5%BD"
+          },
+          "note": "这是 hɔ 的粗略近音，和日语ほ的元音不同。"
+        }
+      ],
+      "japanese": [
+        {
+          "kana": "はな",
+          "kanji": "花",
+          "meaning": "花",
+          "mnemonic": "蟹（轻h）・奶",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E8%8A%B1",
+          "accentNote": "",
+          "speakText": "花"
+        },
+        {
+          "kana": "ねこ",
+          "kanji": "猫",
+          "meaning": "猫",
+          "mnemonic": "内・瓜",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E7%8C%AB",
+          "accentNote": "",
+          "speakText": "猫"
+        },
+        {
+          "kana": "いぬ",
+          "kanji": "犬",
+          "meaning": "狗",
+          "mnemonic": "衣・糯*",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E7%8A%AC",
+          "accentNote": "",
+          "speakText": "犬"
+        },
+        {
+          "kana": "ほし",
+          "kanji": "星",
+          "meaning": "星星",
+          "mnemonic": "花(ho)・西",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%98%9F",
+          "accentNote": "",
+          "speakText": "星"
+        },
+        {
+          "kana": "ふね",
+          "kanji": "船",
+          "meaning": "船",
+          "mnemonic": "付（双唇）・内",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://www.irodori.jpf.go.jp/assets/data/wordlist_X.pdf#page=44",
+          "accentNote": "",
+          "speakText": "船"
+        },
+        {
+          "kana": "ふく",
+          "kanji": "服",
+          "meaning": "衣服",
+          "mnemonic": "付（双唇）・哥*",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%9C%8D",
+          "accentNote": "",
+          "speakText": "服"
+        },
+        {
+          "kana": "なつ",
+          "kanji": "夏",
+          "meaning": "夏天",
+          "mnemonic": "奶・做*",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%A4",
+          "accentNote": "",
+          "speakText": "夏"
+        },
+        {
+          "kana": "はし",
+          "kanji": "箸",
+          "meaning": "筷子",
+          "mnemonic": "蟹（轻h）・西",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E7%AE%B8",
+          "accentNote": "",
+          "speakText": "箸"
+        },
+        {
+          "kana": "ひと",
+          "kanji": "人",
+          "meaning": "人",
+          "mnemonic": "hi（单练）・到（调o）",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E4%BA%BA",
+          "accentNote": "这里指单独的「人」；前面有修饰语时亦可②。",
+          "speakText": "ひと"
+        },
+        {
+          "kana": "にし",
+          "kanji": "西",
+          "meaning": "西方",
+          "mnemonic": "年・西",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E8%A5%BF",
+          "accentNote": "",
+          "speakText": "西"
+        },
+        {
+          "kana": "はな",
+          "kanji": "鼻",
+          "meaning": "鼻子",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E9%BC%BB",
+          "accentNote": "",
+          "speakText": "鼻",
+          "mnemonic": "蟹（轻h）・奶"
+        },
+        {
+          "kana": "はし",
+          "kanji": "橋",
+          "meaning": "桥",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%A9%8B",
+          "accentNote": "",
+          "speakText": "橋",
+          "mnemonic": "蟹（轻h）・西"
+        },
+        {
+          "kana": "はし",
+          "kanji": "端",
+          "meaning": "端、边缘",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E7%AB%AF",
+          "accentNote": "",
+          "speakText": "端",
+          "mnemonic": "蟹（轻h）・西"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "沪语「年」的 gni 最接近哪个假名？",
+          "options": [
+            "な",
+            "ね",
+            "に",
+            "の"
+          ],
+          "answer": "に",
+          "explanation": "借舌面鼻音起头，再接 i。"
+        },
+        {
+          "prompt": "沪语「糯米」中的糯可以帮助记哪个假名？",
+          "options": [
+            "ぬ",
+            "ね",
+            "な",
+            "に"
+          ],
+          "answer": "ぬ",
+          "explanation": "沪语糯读 nu，日语还要调整う。"
+        },
+        {
+          "prompt": "日语ひ应怎样发？",
+          "options": [
+            "直接念沪语西",
+            "直接念沪语盐",
+            "舌面靠近硬腭，轻轻擦气接 i",
+            "把ふ拖长"
+          ],
+          "answer": "舌面靠近硬腭，轻轻擦气接 i",
+          "explanation": "这是 [çi]，不是盐的浊气声或西的 [ɕi]。"
+        },
+        {
+          "prompt": "日语ふ的气流从哪里挤出来？",
+          "options": [
+            "上下嘴唇之间",
+            "上牙与下唇之间",
+            "牙齿紧咬",
+            "只从鼻子里"
+          ],
+          "answer": "上下嘴唇之间",
+          "explanation": "日语是双唇擦音。"
+        },
+        {
+          "prompt": "沪语「海」最适合记哪个假名？",
+          "options": [
+            "は",
+            "ひ",
+            "へ",
+            "ほ"
+          ],
+          "answer": "へ",
+          "explanation": "海的 he 类音是线索。元音要按日语え来调整。"
+        },
+        {
+          "prompt": "以下哪个表示猫？",
+          "options": [
+            "いぬ",
+            "ねこ",
+            "ふね",
+            "はな"
+          ],
+          "answer": "ねこ",
+          "explanation": "ねこ（猫）读①头高。"
+        },
+        {
+          "prompt": "同样写作はし，哪个是先高后低？",
+          "options": [
+            "橋（桥）",
+            "箸（筷子）",
+            "端（边缘）"
+          ],
+          "answer": "箸（筷子）",
+          "explanation": "箸①、橋②、端⓪。后接が时，橋和端也能分出来。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "吴语学堂（上海中派）：音系、拼音及调类",
+          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/wiki/%E9%9F%B3%E7%B3%BB%E5%8F%8A%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88#%E4%B8%8A%E6%B5%B7%E4%B8%AD%E6%B4%BE",
+          "note": "按一套市区中派记法列单字调；拼音数字 1、5、6、7、8 是调类编码。按惯例把短的阴入高调写作 55。"
+        },
+        {
+          "title": "吴语学堂：上海（中派）字词表",
+          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/blob/master/wugniu_zaonhe.dict.yaml",
+          "note": "与词条交叉核对指定字音及常见文白异读；字表本身不提供完整的连读调。"
+        },
+        {
+          "title": "吴语学堂：沪语查音",
+          "url": "https://www.wugniu.com/",
+          "note": "可查不同方言点的单字读音。"
+        },
+        {
+          "title": "Chen 与 Gussenhoven：Shanghai Chinese（2015）",
+          "url": "https://doi.org/10.1017/S0025100315000043",
+          "note": "中派实录音系与变调研究；声调的具体高度会因说话人、连读单位而变。"
+        },
+        {
+          "title": "吴语协会：中派、新派音系比较",
+          "url": "https://www.wu-chinese.com/romanization/shanghai.html",
+          "note": "不要让单个口音代表所有上海话。"
+        },
+        {
+          "title": "东京外国语大学：日语高低音基础",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-08-01.php",
+          "note": "高低音、下降点与平板／头高／中高／尾高，例词可对照练习。"
+        },
+        {
+          "title": "日本国际交流基金《いろどり》词汇表",
+          "url": "https://www.irodori.jpf.go.jp/resources.html",
+          "note": "入门词表具有标准语调型和官方配套音频；本教材只参考事实性读音与调型，不转载音频。"
+        },
+        {
+          "title": "东京外国语大学：元音",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-07-01.php",
+          "note": "う的唇形与常见圆唇 u 有不同。"
+        },
+        {
+          "title": "东京外国语大学：日语母音的无声化",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-03-01.php",
+          "note": "い、う的声带振动有时消失，书写、词义和拍子不因此改变。"
+        },
+        {
+          "title": "日语东京式调型参照：OJAD",
+          "url": "https://gavo.t.u-tokyo.ac.jp/ojad/",
+          "note": "用正式词典核对；词条旁另列相应查证链接。"
+        },
+        {
+          "title": "东京外国语大学：は、ひ、ふ",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-06-01.php",
+          "note": "三种不同的辅音位置。"
+        }
+      ],
+      "extraLookups": [
+        [
+          "牛奶",
+          "https://en.wiktionary.org/wiki/%E7%89%9B%E5%A5%B6"
+        ],
+        [
+          "糯米",
+          "https://en.wiktionary.org/wiki/%E7%B3%AF%E7%B1%B3"
+        ],
+        [
+          "盐",
+          "https://en.wiktionary.org/wiki/%E9%B9%BD"
+        ],
+        [
+          "二",
+          "https://en.wiktionary.org/wiki/%E4%BA%8C"
+        ]
+      ]
+    },
+    "04": {
+      "title": "五十音图（四）",
+      "subtitle": "ま行・や行・ら行・わ行・ん",
+      "headline": "买、米、马路，还有会变的拨音ん。",
+      "lead": "走到这里，基本假名就快学齐了。这课稍长，可以分两次：先学ま、や行，再学ら、わ行和特殊的一拍ん。把它们放进词中练，顺便留意高低音。",
+      "introTitle": "这课分几小段来学",
+      "introNotes": [
+        {
+          "title": "一、ま行：嘴唇轻轻合起来",
+          "body": "买的 ma、米的 mi 都可以借来记音。马有 ma 和 mo 两种字音，只有指定「马路」里的 mo 才是本课的も例音。"
+        },
+        {
+          "title": "二、や行和わ行：空着的格子不是漏字",
+          "body": "现在的日语里や行只需要学や、ゆ、よ，わ行学わ、を。其余格子没有独立的新假名，不用拿片假名自己拼一个出来。"
+        },
+        {
+          "title": "三、ら行和ん：记住两个新动作",
+          "body": "沪语的 l 只能作为ら行的起点，日语常用轻弹舌尖。另一个ん绝不是固定的 n：嘴巴会预先准备后面那个音的位置，自己还占一拍。",
+          "wide": true
+        }
+      ],
+      "chartLead": "清音还剩十五格，另外认识一个独立的拨音ん。点各个假名看详细发音说明；空白格是现代五十音表本来就空着的。",
+      "chartHint": "ゆ单独练；ら行仅借沪语元音；ん是位置会变的特殊鼻音，不对应一个固定的沪语字或韵尾。",
+      "rows": [
+        {
+          "id": "ma-row",
+          "name": "ま行",
+          "latin": "ma / mi / mu / me / mo",
+          "heading": "买米的声音，侬一听就晓得",
+          "intro": "嘴唇合一下，鼻音 m 起来，再接五个元音。注意马有两种读法，本课选定马路里的 mo。",
+          "sounds": [
+            {
+              "hira": "ま",
+              "kata": "マ",
+              "romaji": "ma",
+              "example": "买",
+              "phrase": "买菜的「买」",
+              "kind": "close",
+              "status": "近音",
+              "description": "先借沪语买的 ma，双唇轻合发鼻音 m，再马上张开接 a。这个动作对上海人很熟悉。",
+              "tip": "马有 ma 和 mo 两种读法，不能断定所有「马」都是 mo。这里只用买来记ま、用马路里的马来记も。",
+              "ipaJa": "[ma]",
+              "shReading": {
+                "term": "买",
+                "spelling": "⁶ma",
+                "ipa": "ma",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E8%B2%B7"
+              }
+            },
+            {
+              "hira": "み",
+              "kata": "ミ",
+              "romaji": "mi",
+              "example": "米",
+              "phrase": "糯米的「米」",
+              "kind": "close",
+              "status": "近音",
+              "description": "双唇先合一下，再接 i。沪语米的声音就很有帮助。",
+              "tip": "米单字是阳舒低升；与别的字连读可能改变。日语み后面接不同词也有不同高低音。",
+              "ipaJa": "[mi]",
+              "shReading": {
+                "term": "米",
+                "spelling": "⁶mi",
+                "ipa": "mi",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E7%B1%B3"
+              }
+            },
+            {
+              "hira": "む",
+              "kata": "ム",
+              "romaji": "mu",
+              "example": "模",
+              "phrase": "模仿的「模」",
+              "kind": "adjust",
+              "status": "改 u 口型",
+              "description": "模仿的模读 mu，可以借它的声母和大致元音。闭嘴先发 m，再用日语う的唇形念む。",
+              "tip": "摸东西的摸常读 moq，有入声尾，不是む的普通同音字。",
+              "ipaJa": "[mɯᵝ]",
+              "shReading": {
+                "term": "模",
+                "spelling": "⁶mu",
+                "ipa": "mu",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "限定「模仿」的 mu 读法。",
+                "source": "https://en.wiktionary.org/wiki/%E6%A8%A1"
+              }
+            },
+            {
+              "hira": "め",
+              "kata": "メ",
+              "romaji": "me",
+              "example": "蛮",
+              "phrase": "「蛮好」里表示很、颇的蛮",
+              "kind": "adjust",
+              "status": "需调整",
+              "description": "借沪语这个程度副词的 me 类声音。双唇先合，再接え。若侬觉得蛮的元音比较开，就把日语的元音调整得与え一样。",
+              "tip": "「蛮」还有另一调类、部分口音有紧喉起音。表示「很」的读法常记作阴平；整个「蛮好」的调不等于两个单字调。",
+              "ipaJa": "[me̞]",
+              "shReading": {
+                "term": "蛮",
+                "spelling": "¹me",
+                "ipa": "me",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "这里指「很、颇」；另有阳舒读法和紧喉起音。",
+                "source": "https://en.wiktionary.org/wiki/%E8%A0%BB"
+              }
+            },
+            {
+              "hira": "も",
+              "kata": "モ",
+              "romaji": "mo",
+              "example": "马",
+              "phrase": "限定马路中的 mo",
+              "kind": "close",
+              "status": "近音",
+              "description": "「马路」在市区话常读 mo-lu，第一个声音可以来记も。同一个 m，加 a 是ま，加 o 是も。",
+              "tip": "字典也记有 ma 的读法，可能随词或口音变化。这里说的是「马路」这个词，不是给所有马字下定义。",
+              "ipaJa": "[mo̞]",
+              "shReading": {
+                "term": "马",
+                "spelling": "⁶mo",
+                "ipa": "mo",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "限定马路的 mo 读法；文读等还有 ma。",
+                "source": "https://en.wiktionary.org/wiki/%E9%A6%AC"
+              },
+              "chartExample": "马（mo）"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "ま",
+              "み",
+              "む",
+              "め",
+              "も"
+            ],
+            "cue": "买 · 米 · 模（改 u） · 蛮（很） · 马（mo）",
+            "description": "再念「ま・も、む・も」两组。口型一换，意思也可能跟着变。"
+          }
+        },
+        {
+          "id": "ya-row",
+          "name": "や行",
+          "latin": "ya / yu / yo",
+          "heading": "从「衣」的口型滑过去",
+          "intro": "や行只有三个需要新学的假名。舌头先靠近「い」的位置，再顺势滑到 a、u 或 o，动作连成一个音，不要把它们拆成两拍。",
+          "sounds": [
+            {
+              "hira": "や",
+              "kata": "ヤ",
+              "romaji": "ya",
+              "example": "鸦",
+              "phrase": "乌鸦的鸦（ia 读法）",
+              "kind": "adjust",
+              "status": "需调整",
+              "description": "沪语乌鸦的后一个音读 ia，给我们很好的滑音线索。日语や从接近い的舌位很快滑到 a。",
+              "tip": "ia 只占一个音节，这里转成日语的 ya 一拍。沪语鸦还有 o 读法，别硬套。「夜」的浊气声也跟日语や不同。",
+              "ipaJa": "[ja]",
+              "shReading": {
+                "term": "鸦",
+                "spelling": "¹ia",
+                "ipa": "ia",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "取乌鸦里的 ia；另记有 o 的读法。",
+                "source": "https://en.wiktionary.org/wiki/%E9%B4%89"
+              },
+              "chartExample": "鸦（ia）"
+            },
+            null,
+            {
+              "hira": "ゆ",
+              "kata": "ユ",
+              "romaji": "yu",
+              "example": "单独练 yu",
+              "phrase": "很短的 y 过渡＋う",
+              "kind": "focus",
+              "status": "单独练",
+              "description": "从い的舌位立刻滑到日语う，只用一个拍子完成。嘴唇不要突然噘成一个很圆的形状。",
+              "tip": "沪语雨是撮口元音 y 一类，有读 yeu（[ɦiɤ]）一类。二者都不是日语ゆ，更不能统一写作ユー来教学。",
+              "ipaJa": "[jɯᵝ]",
+              "shReading": null
+            },
+            null,
+            {
+              "hira": "よ",
+              "kata": "ヨ",
+              "romaji": "yo",
+              "example": "要",
+              "phrase": "想要的「要」",
+              "kind": "adjust",
+              "status": "元音要调整",
+              "description": "沪语的要读 iau，韵母接近 [iɔ]。日语よ同样有个很短的 y 过渡，但要落到标准的お，比沪语 ɔ 稍微收一点。",
+              "tip": "不要拖成两拍或长音；不读普通话 yào。",
+              "ipaJa": "[jo̞]",
+              "shReading": {
+                "term": "要",
+                "spelling": "⁵iau",
+                "ipa": "iɔ",
+                "tone": "34",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴去（含阴上） · 中升",
+                "note": "这里指「想要、需要」，不是其他词义；ɔ 比日语 お 开。",
+                "source": "https://en.wiktionary.org/wiki/%E8%A6%81"
+              }
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "や",
+              "ゆ",
+              "よ"
+            ],
+            "cue": "鸦（ia） · yu（单独练） · 要（改 o）",
+            "description": "只有三格。先慢慢滑过去，熟练后每个假名都收成一拍。"
+          }
+        },
+        {
+          "id": "ra-row",
+          "name": "ら行",
+          "latin": "ra / ri / ru / re / ro",
+          "heading": "沪语的 l，与日语的舌尖轻弹",
+          "intro": "有了拉、里、路、来、老这些熟悉的元音作线索，再学一个轻轻弹舌尖的动作。日语ら行的实际音也有变体，入门时先学常见弹音，不要一直贴着舌头发沪语 l。",
+          "sounds": [
+            {
+              "hira": "ら",
+              "kata": "ラ",
+              "romaji": "ra",
+              "example": "拉",
+              "phrase": "只借非入声的 la 读法",
+              "kind": "adjust",
+              "status": "轻弹舌尖",
+              "description": "先借上海话拉的 la 找元音。日语ら常用舌尖轻碰上牙后方一下就离开的弹音；和保持舌尖接触发 l 的方式有所不同。",
+              "tip": "沪语拉另有入声 laq；不能将它的短收尾加到日语ら。也不要卷成普通话 r。",
+              "ipaJa": "[ɾa]",
+              "shReading": {
+                "term": "拉",
+                "spelling": "¹la",
+                "ipa": "la",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "限定不带入声的 la；另有 laq（阳入），不能一概照搬。",
+                "source": "https://en.wiktionary.org/wiki/%E6%8B%89"
+              }
+            },
+            {
+              "hira": "り",
+              "kata": "リ",
+              "romaji": "ri",
+              "example": "里",
+              "phrase": "里向的「里」",
+              "kind": "adjust",
+              "status": "轻弹舌尖",
+              "description": "沪语里的 li 帮我们找到 i。练日语り时先轻轻弹一下舌尖，再接 i，舌面自然往上抬。",
+              "tip": "不必发英语的 r，也不要读成鼻音起头的に。",
+              "ipaJa": "[ɾʲi]",
+              "shReading": {
+                "term": "里",
+                "spelling": "⁶li",
+                "ipa": "li",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E9%87%8C"
+              }
+            },
+            {
+              "hira": "る",
+              "kata": "ル",
+              "romaji": "ru",
+              "example": "路",
+              "phrase": "马路的「路」",
+              "kind": "adjust",
+              "status": "舌尖、口型",
+              "description": "借沪语路的 lu，做两处调整：舌尖轻弹，元音换成嘴唇较松的日语う。",
+              "tip": "上海话路和日语る不是完全同音，既要顾着舌尖，也要顾着嘴唇。",
+              "ipaJa": "[ɾɯᵝ]",
+              "shReading": {
+                "term": "路",
+                "spelling": "⁶lu",
+                "ipa": "lu",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E8%B7%AF"
+              }
+            },
+            {
+              "hira": "れ",
+              "kata": "レ",
+              "romaji": "re",
+              "example": "来",
+              "phrase": "过来的「来」",
+              "kind": "adjust",
+              "status": "轻弹舌尖",
+              "description": "借沪语来的 le 找元音，再练日语的轻弹舌尖。声音落到え，不要拖出尾音。",
+              "tip": "沪语来有 e 或较开的 ɛ 类音，日语れ与え的元音要一致。",
+              "ipaJa": "[ɾe̞]",
+              "shReading": {
+                "term": "来",
+                "spelling": "⁶le",
+                "ipa": "le",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E4%BE%86"
+              }
+            },
+            {
+              "hira": "ろ",
+              "kata": "ロ",
+              "romaji": "ro",
+              "example": "老",
+              "phrase": "老朋友的「老」",
+              "kind": "adjust",
+              "status": "舌尖、元音",
+              "description": "沪语老常读 lau（[lɔ]）。日语ろ要将 l 的起音改成轻弹舌尖，并让元音从较开的 ɔ 换到标准お。",
+              "tip": "这格只借近音，两个部分都要调整；不把 lau 的拼音当作普通话 lao。",
+              "ipaJa": "[ɾo̞]",
+              "shReading": {
+                "term": "老",
+                "spelling": "⁶lau",
+                "ipa": "lɔ",
+                "tone": "23",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阳舒 · 低升",
+                "note": "",
+                "source": "https://en.wiktionary.org/wiki/%E8%80%81"
+              }
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "ら",
+              "り",
+              "る",
+              "れ",
+              "ろ"
+            ],
+            "cue": "拉（la） · 里 · 路 · 来 · 老（均需调整）",
+            "description": "一个音只弹一下舌尖。再试试「な・ら、に・り、ぬ・る」，听出鼻音和弹舌音的区别。"
+          }
+        },
+        {
+          "id": "wa-row",
+          "name": "わ行",
+          "latin": "wa / wo（读o）",
+          "heading": "一滑而过的わ，与写作を的o",
+          "intro": "现代日语的わ行只有わ、を两个假名。を在今天的标准日语中通常念 o，主要用作语法助词。认得两种字形即可，句子的用法以后再学。",
+          "sounds": [
+            {
+              "hira": "わ",
+              "kata": "ワ",
+              "romaji": "wa",
+              "example": "歪",
+              "phrase": "仅借 ua 的读法",
+              "kind": "adjust",
+              "status": "限定读法",
+              "description": "「歪」若念 ua，可以借这个连起来的感觉。日语わ有很短的唇部过渡，马上接 a；不要先完整念一拍う。",
+              "tip": "上海话歪也有 hua 读法，日语わ没有这个 h 的开头；日语的唇形也不必噘成很圆。若侬读 hua，直接独立练 wa。",
+              "ipaJa": "[wa]（唇形较松）",
+              "shReading": {
+                "term": "歪",
+                "spelling": "¹ua",
+                "ipa": "ua",
+                "tone": "53",
+                "toneLabel": "单字参考调",
+                "toneDetail": "阴平 · 高降",
+                "note": "限定 ua 的读法；另有 hua。",
+                "source": "https://en.wiktionary.org/wiki/%E6%AD%AA"
+              },
+              "chartExample": "歪（ua）"
+            },
+            null,
+            null,
+            null,
+            {
+              "hira": "を",
+              "kata": "ヲ",
+              "romaji": "wo",
+              "example": "同 お",
+              "phrase": "现代标准日语中，常作助词的を读 o",
+              "kind": "close",
+              "status": "与お同音",
+              "description": "罗马字常写 wo，不过现代标准日语一般读 o，和お一样。写法与语法作用不同，发音不额外加 w。",
+              "tip": "部分个别地区、歌唱或特意区分时能听到 wo，这里先学标准读法。",
+              "listenText": "お",
+              "listenCaption": "听お（同音）",
+              "ipaJa": "[o̞]",
+              "shReading": null,
+              "chartExample": "同 お"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "わ",
+              "を"
+            ],
+            "cue": "歪（仅 ua 读法） · お（与を同音）",
+            "description": "比较「あ・わ」：わ有一个很短的滑动。再念「お・を」：字形不同，现代标准读音一样。"
+          }
+        }
+      ],
+      "extra": {
+        "id": "nasal",
+        "name": "ん（拨音）",
+        "chartLabel": "拨音",
+        "latin": "N（拨音；罗马字 n）",
+        "heading": "ん不是固定的 n：听后面接什么",
+        "intro": "沪语的鼻音也有不同位置。日语ん的特别之处在于：同一个假名在词里会随着后续声音改变发音方式，并有一拍的时长。先练词中的ん，不必把它单独念成某个沪语字。",
+        "sounds": [
+          {
+            "hira": "ん",
+            "kata": "ン",
+            "romaji": "N",
+            "example": "没有固定同音字",
+            "phrase": "看后面的音决定鼻音的位置",
+            "kind": "focus",
+            "status": "按后续音变化",
+            "description": "日语ん是特殊的一拍。罗马字 n 只是写法，不能规定它每次都念舌尖的 n。后面接ま时闭嘴发 m 类鼻音；接な、た等时舌尖靠前；接か时舌背靠后。词尾也不是所有人都用一个固定的 n 或 ng。",
+            "tip": "要留出一拍鼻音的时间，但不要添加「恩」「嗯」这样的额外元音，也不要把沪语侬或心的鼻韵尾直接等同于它。跟着下面五组实际日语词练习。",
+            "listenText": "本",
+            "listenCaption": "听「ほん」",
+            "chartExample": "鼻音・一拍",
+            "ipaJa": "/N/（随位置变化）",
+            "shReading": null
+          }
+        ],
+        "drill": {
+          "sequence": [
+            "さんま",
+            "あんない",
+            "きんこ",
+            "ほんや",
+            "ほん"
+          ],
+          "cue": "さ・ん・ま ／ あ・ん・な・い ／ き・ん・こ ／ ほ・ん・や ／ ほ・ん",
+          "description": "听后面的音，再调整嘴巴位置。每个ん都留一拍；自然讲话的实际时长会有变化，不是要求一模一样长。"
+        },
+        "nasalExamples": [
+          {
+            "word": "さんま",
+            "kanji": "秋刀魚",
+            "beats": "さ・ん・ま",
+            "sound": "[m]",
+            "context": "ま、ぱ、ば行前",
+            "tip": "双唇闭合，保持鼻音；就像讲沪语「姆妈」时嘴唇闭着的姆（m̩）那种动作。没有额外元音。",
+            "speak": "秋刀魚"
+          },
+          {
+            "word": "あんない",
+            "kanji": "案内",
+            "beats": "あ・ん・な・い",
+            "sound": "[n]",
+            "context": "な、た、だ行等前",
+            "tip": "舌尖靠上牙后方。先发鼻音，再继续下一个音。ん和な所用的位置很接近，但计两拍。",
+            "speak": "案内"
+          },
+          {
+            "word": "きんこ",
+            "kanji": "金庫",
+            "beats": "き・ん・こ",
+            "sound": "[ŋ]",
+            "context": "か、が行前",
+            "tip": "舌背靠软腭，像沪语五的部分鼻音感觉。不要让舌尖去碰牙龈。",
+            "speak": "金庫"
+          },
+          {
+            "word": "ほんや",
+            "kanji": "本屋",
+            "beats": "ほ・ん・や",
+            "sound": "鼻化音",
+            "context": "元音、や、わ行前",
+            "tip": "鼻音与相邻的元音或滑音相连，听起来常有鼻化的声音；不必刻意把嘴闭住或加一个 n。",
+            "speak": "本屋"
+          },
+          {
+            "word": "ほん",
+            "kanji": "本",
+            "beats": "ほ・ん",
+            "sound": "常为后部鼻音，亦有鼻化等变体",
+            "context": "词尾、句末；摩擦音前亦可能较靠后",
+            "tip": "词尾常用比普通话 -ng 更靠后的鼻音（常记 [ɴ]），也有随说话人和相邻音而变的读法。轻轻收住鼻音，别强行卡在喉咙。",
+            "speak": "本"
+          }
+        ],
+        "compareTitle": "用上海话找鼻音动作，而不是硬配一个字",
+        "compareNotes": [
+          {
+            "word": "姆妈",
+            "reading": {
+              "term": "姆妈",
+              "spelling": "¹m-ma",
+              "ipa": "m̩ ma",
+              "tone": "55 · 21",
+              "toneLabel": "连读参考调",
+              "toneDetail": "第一音节较高，第二音节下降",
+              "note": "",
+              "source": "https://en.wiktionary.org/wiki/%E5%A7%86%E5%AA%BD"
+            },
+            "body": "姆是成音节的双唇鼻音。只借嘴唇闭住的动作，可以帮忙练さんま里的ん；整个姆字的声调不能带入日语。"
+          },
+          {
+            "word": "五／鱼（ng 读法）",
+            "reading": {
+              "term": "五",
+              "spelling": "⁶ng",
+              "ipa": "ŋ̍",
+              "tone": "23",
+              "toneLabel": "单字参考调",
+              "toneDetail": "阳舒 · 低升",
+              "note": "鱼也有 ng 读法，另有 yu 等读法。",
+              "source": "https://en.wiktionary.org/wiki/%E4%BA%94"
+            },
+            "body": "舌背发声的成音节鼻音可以帮助体会か行前的ん，并不是日语所有ん的读法。"
+          },
+          {
+            "word": "侬",
+            "reading": {
+              "term": "侬",
+              "spelling": "⁶non",
+              "ipa": "noŋ",
+              "tone": "23",
+              "toneLabel": "单字参考调",
+              "toneDetail": "阳舒 · 低升",
+              "note": "",
+              "source": "https://en.wiktionary.org/wiki/%E5%84%82"
+            },
+            "body": "这是一个有鼻韵尾的沪语音节。即便为了让日本人看懂而粗略写成ノン，也仍旧只有一个沪语音节；日语 の・ん 却占两拍。"
+          },
+          {
+            "word": "侬好",
+            "reading": {
+              "term": "侬好",
+              "spelling": "⁶non ⁵hau",
+              "ipa": "noŋ hɔ",
+              "tone": "33 · 34",
+              "toneLabel": "连读参考调",
+              "toneDetail": "独立问候的一种词条读法",
+              "note": "并非按常见双音节词的首字变调公式硬算；实际会随语气变化。",
+              "source": "https://en.wiktionary.org/wiki/%E5%84%82%E5%A5%BD"
+            },
+            "body": "不是标准日语ノンホ的三个拍子，也不是把no和n、ho逐字拼成上海话。"
+          }
+        ]
+      },
+      "shanghai": [
+        {
+          "word": "乌鸦",
+          "kana": "ウヤ",
+          "meaning": "乌鸦",
+          "shReading": {
+            "term": "乌鸦",
+            "spelling": "¹u-ia",
+            "ipa": "u ia",
+            "tone": "55 · 21",
+            "toneLabel": "连读参考调",
+            "toneDetail": "前高平，后降",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E7%83%8F%E9%B4%89"
+          },
+          "note": "取乌鸦实际记录的读法；日语ウ和ヤ的动作有微调。"
+        },
+        {
+          "word": "糯米",
+          "kana": "ヌミ",
+          "meaning": "糯米",
+          "shReading": {
+            "term": "糯米",
+            "spelling": "⁶nu-mi",
+            "ipa": "nu mi",
+            "tone": "22 · 44",
+            "toneLabel": "连读参考调",
+            "toneDetail": "前较低平，后较高平",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E7%B3%AF%E7%B1%B3"
+          },
+          "note": "连起来不是两个孤立的 23。"
+        },
+        {
+          "word": "马路",
+          "kana": "モル",
+          "meaning": "马路",
+          "shReading": {
+            "term": "马路",
+            "spelling": "⁶mo-lu",
+            "ipa": "mo lu",
+            "tone": "22 · 44",
+            "toneLabel": "连读参考调",
+            "toneDetail": "前较低平，后较高平",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E9%A6%AC%E8%B7%AF"
+          },
+          "note": "这个词里的马读 mo；日语ル另外要改舌尖和 u。"
+        },
+        {
+          "word": "蛮",
+          "kana": "メ",
+          "meaning": "很、颇（蛮好）",
+          "shReading": {
+            "term": "蛮",
+            "spelling": "¹me",
+            "ipa": "me",
+            "tone": "53",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阴平 · 高降",
+            "note": "这里指「很、颇」；另有阳舒读法和紧喉起音。",
+            "source": "https://en.wiktionary.org/wiki/%E8%A0%BB"
+          },
+          "note": "表示程度的阴平读法；蛮好在句中的实际调随连读和语气变化。"
+        },
+        {
+          "word": "米",
+          "kana": "ミ",
+          "meaning": "米、粮食",
+          "shReading": {
+            "term": "米",
+            "spelling": "⁶mi",
+            "ipa": "mi",
+            "tone": "23",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阳舒 · 低升",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E7%B1%B3"
+          },
+          "note": "用日语み的稳定一拍，别照沪语低升调。"
+        },
+        {
+          "word": "妈妈",
+          "kana": "ママ",
+          "meaning": "妈妈",
+          "shReading": {
+            "term": "妈妈",
+            "spelling": "¹ma-ma",
+            "ipa": "ma ma",
+            "tone": "55 · 21",
+            "toneLabel": "连读参考调",
+            "toneDetail": "前高平，后降",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E5%AA%BD%E5%AA%BD"
+          },
+          "note": "上海还常称姆妈，姆的鼻音单独在本课拨音讲解。"
+        },
+        {
+          "word": "买",
+          "kana": "マ",
+          "meaning": "购买",
+          "shReading": {
+            "term": "买",
+            "spelling": "⁶ma",
+            "ipa": "ma",
+            "tone": "23",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阳舒 · 低升",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E8%B2%B7"
+          },
+          "note": "买的 ma 与马路的 mo 不一样。"
+        },
+        {
+          "word": "模",
+          "kana": "ム",
+          "meaning": "模仿的模",
+          "shReading": {
+            "term": "模",
+            "spelling": "⁶mu",
+            "ipa": "mu",
+            "tone": "23",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阳舒 · 低升",
+            "note": "限定「模仿」的 mu 读法。",
+            "source": "https://en.wiktionary.org/wiki/%E6%A8%A1"
+          },
+          "note": "不选带入声的摸。"
+        },
+        {
+          "word": "马",
+          "kana": "モ",
+          "meaning": "马路中的马",
+          "shReading": {
+            "term": "马",
+            "spelling": "⁶mo",
+            "ipa": "mo",
+            "tone": "23",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阳舒 · 低升",
+            "note": "限定马路的 mo 读法；文读等还有 ma。",
+            "source": "https://en.wiktionary.org/wiki/%E9%A6%AC"
+          },
+          "note": "也有 ma 字音，本卡只选马路里的 mo。"
+        },
+        {
+          "word": "路",
+          "kana": "ル",
+          "meaning": "路",
+          "shReading": {
+            "term": "路",
+            "spelling": "⁶lu",
+            "ipa": "lu",
+            "tone": "23",
+            "toneLabel": "单字参考调",
+            "toneDetail": "阳舒 · 低升",
+            "note": "",
+            "source": "https://en.wiktionary.org/wiki/%E8%B7%AF"
+          },
+          "note": "沪语 lu 与日语る并非同音，舌尖和元音均需调整。"
+        }
+      ],
+      "japanese": [
+        {
+          "kana": "まち",
+          "kanji": "町",
+          "meaning": "街道、城镇",
+          "mnemonic": "买・鸡",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E7%94%BA",
+          "accentNote": "",
+          "speakText": "町"
+        },
+        {
+          "kana": "みみ",
+          "kanji": "耳",
+          "meaning": "耳朵",
+          "mnemonic": "米・米",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E8%80%B3",
+          "accentNote": "",
+          "speakText": "耳"
+        },
+        {
+          "kana": "むし",
+          "kanji": "虫",
+          "meaning": "虫子",
+          "mnemonic": "模*・西",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E8%99%AB",
+          "accentNote": "",
+          "speakText": "虫"
+        },
+        {
+          "kana": "め",
+          "kanji": "目",
+          "meaning": "眼睛",
+          "mnemonic": "蛮（很）",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://ja.wiktionary.org/wiki/%E3%82%81",
+          "accentNote": "",
+          "speakText": "目"
+        },
+        {
+          "kana": "もも",
+          "kanji": "桃",
+          "meaning": "桃子",
+          "mnemonic": "马(mo)・马(mo)",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://ja.wiktionary.org/wiki/%E3%82%82%E3%82%82",
+          "accentNote": "",
+          "speakText": "桃"
+        },
+        {
+          "kana": "やま",
+          "kanji": "山",
+          "meaning": "山",
+          "mnemonic": "鸦(ia)・买",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE",
+          "accentNote": "",
+          "speakText": "山"
+        },
+        {
+          "kana": "ゆめ",
+          "kanji": "夢",
+          "meaning": "梦",
+          "mnemonic": "yu（单练）・蛮（很）",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E5%A4%A2",
+          "accentNote": "",
+          "speakText": "夢"
+        },
+        {
+          "kana": "よる",
+          "kanji": "夜",
+          "meaning": "夜晚",
+          "mnemonic": "要（调o）・路（轻弹、改u）",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E5%A4%9C",
+          "accentNote": "",
+          "speakText": "夜"
+        },
+        {
+          "kana": "さくら",
+          "kanji": "桜",
+          "meaning": "樱花",
+          "mnemonic": "啥・哥*・拉（轻弹）",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%A1%9C",
+          "accentNote": "指树和花；不用作人名的特殊调型。",
+          "speakText": "桜"
+        },
+        {
+          "kana": "わたし",
+          "kanji": "私",
+          "meaning": "我",
+          "mnemonic": "wa（单练）・带(ta)・西",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%9F%E3%81%97",
+          "accentNote": "",
+          "speakText": "わたし"
+        },
+        {
+          "kana": "ほん",
+          "kanji": "本",
+          "meaning": "书",
+          "mnemonic": "花(ho)・鼻音（词尾）",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%9C%AC",
+          "accentNote": "",
+          "speakText": "本"
+        },
+        {
+          "kana": "にほん",
+          "kanji": "日本",
+          "meaning": "日本",
+          "mnemonic": "年・花(ho)・鼻音（词尾）",
+          "accent": [
+            2
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%97%A5%E6%9C%AC",
+          "accentNote": "这里仅讲にほん，不是にっぽん。",
+          "speakText": "にほん"
+        },
+        {
+          "kana": "みかん",
+          "kanji": "蜜柑",
+          "meaning": "橘子",
+          "mnemonic": "米・价(ka)・鼻音（词尾）",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E8%9C%9C%E6%9F%91",
+          "accentNote": "指水果，不是同音的「未完」。",
+          "speakText": "蜜柑"
+        },
+        {
+          "kana": "さんま",
+          "kanji": "秋刀魚",
+          "meaning": "秋刀鱼",
+          "mnemonic": "啥・鼻音（闭唇）・买",
+          "accent": [
+            0
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E7%A7%8B%E5%88%80%E9%AD%9A",
+          "accentNote": "",
+          "speakText": "秋刀魚"
+        },
+        {
+          "kana": "しんかんせん",
+          "kanji": "新幹線",
+          "meaning": "新干线",
+          "mnemonic": "六拍：し・ん・か・ん・せ・ん；三个ん的位置不同。",
+          "accent": [
+            3
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%96%B0%E5%B9%B9%E7%B7%9A",
+          "accentNote": "第一个ん在か前为舌背鼻音；中间在せ前可较靠后或鼻化；最后为词尾。",
+          "speakText": "新幹線"
+        },
+        {
+          "kana": "あんない",
+          "kanji": "案内",
+          "meaning": "介绍、引导",
+          "accent": [
+            3
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%A1%88%E5%86%85",
+          "accentNote": "",
+          "speakText": "案内",
+          "mnemonic": "阿(a)・鼻音（舌尖）・奶・衣"
+        },
+        {
+          "kana": "きんこ",
+          "kanji": "金庫",
+          "meaning": "保险箱",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E9%87%91%E5%BA%AB",
+          "accentNote": "",
+          "speakText": "金庫",
+          "mnemonic": "ki（单练）・鼻音（舌背）・瓜"
+        },
+        {
+          "kana": "ほんや",
+          "kanji": "本屋",
+          "meaning": "书店",
+          "accent": [
+            1
+          ],
+          "accentSource": "https://en.wiktionary.org/wiki/%E6%9C%AC%E5%B1%8B",
+          "accentNote": "",
+          "speakText": "本屋",
+          "mnemonic": "花(ho)・鼻音（鼻化等）・鸦(ia)"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "用指定的沪语读法记假名，哪组最合适？",
+          "options": [
+            "买＝モ，马路的马＝マ",
+            "买＝マ，马路的马＝モ",
+            "买＝メ，马路的马＝ム"
+          ],
+          "answer": "买＝マ，马路的马＝モ",
+          "explanation": "买读 ma、马路里的马读 mo；马还有其他读法。"
+        },
+        {
+          "prompt": "哪个例字可以帮助记日语む？",
+          "options": [
+            "摸东西的摸",
+            "模仿的模",
+            "蛮好的蛮",
+            "马路的马"
+          ],
+          "answer": "模仿的模",
+          "explanation": "模仿的模读 mu；日常摸为 moq（入声），不作む的同音。"
+        },
+        {
+          "prompt": "沪语「雨」能直接当作日语ゆ吗？",
+          "options": [
+            "完全同音",
+            "不能；日语是很短的 y＋う",
+            "只要拖长就可以"
+          ],
+          "answer": "不能；日语是很短的 y＋う",
+          "explanation": "雨的撮口元音与日语ゆ的声音不同。"
+        },
+        {
+          "prompt": "日语ら行该怎样练？",
+          "options": [
+            "轻轻弹一下舌尖",
+            "舌头一直贴住发 l",
+            "卷舌发长长的 r"
+          ],
+          "answer": "轻轻弹一下舌尖",
+          "explanation": "从沪语 l 元音出发，改成日语常见的弹音。"
+        },
+        {
+          "prompt": "现代标准日语里を通常与哪个假名同音？",
+          "options": [
+            "わ",
+            "う",
+            "お",
+            "よ"
+          ],
+          "answer": "お",
+          "explanation": "通常读 o，保留不同字形作助词。"
+        },
+        {
+          "prompt": "さんま的ん在ま的前面，怎样发鼻音？",
+          "options": [
+            "双唇闭合，像 m",
+            "舌尖抵上牙，固定 n",
+            "永远念成 ng"
+          ],
+          "answer": "双唇闭合，像 m",
+          "explanation": "后面是ま，先用双唇位置保持鼻音。"
+        },
+        {
+          "prompt": "きんこ的ん靠哪里发？",
+          "options": [
+            "只用双唇",
+            "舌背靠软腭",
+            "每次都加一个恩"
+          ],
+          "answer": "舌背靠软腭",
+          "explanation": "后面是か行的こ，ん一般为舌背鼻音 [ŋ]。"
+        },
+        {
+          "prompt": "にほん（日语日本）是几拍？",
+          "options": [
+            "两拍",
+            "三拍",
+            "四拍"
+          ],
+          "answer": "三拍",
+          "explanation": "に・ほ・ん。有三拍；日本（にほん）为②型，ほ之后降下去。"
+        },
+        {
+          "prompt": "新幹線（しんかんせん）里的三个ん会不会总是同一个音？",
+          "options": [
+            "总是同一个 n",
+            "总是同一个 ng",
+            "不一定，发音随位置和后续音改变"
+          ],
+          "answer": "不一定，发音随位置和后续音改变",
+          "explanation": "第一个在か前，中间在せ前，一个在词末。它们都各占一拍，但发音位置并不固定。"
+        },
+        {
+          "prompt": "わたし（私）是什么意思？",
+          "options": [
+            "你",
+            "我",
+            "日本",
+            "猫"
+          ],
+          "answer": "我",
+          "explanation": "わたし＝我，⓪平板型。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "吴语学堂（上海中派）：音系、拼音及调类",
+          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/wiki/%E9%9F%B3%E7%B3%BB%E5%8F%8A%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88#%E4%B8%8A%E6%B5%B7%E4%B8%AD%E6%B4%BE",
+          "note": "按一套市区中派记法列单字调；拼音数字 1、5、6、7、8 是调类编码。按惯例把短的阴入高调写作 55。"
+        },
+        {
+          "title": "吴语学堂：上海（中派）字词表",
+          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/blob/master/wugniu_zaonhe.dict.yaml",
+          "note": "与词条交叉核对指定字音及常见文白异读；字表本身不提供完整的连读调。"
+        },
+        {
+          "title": "吴语学堂：沪语查音",
+          "url": "https://www.wugniu.com/",
+          "note": "可查不同方言点的单字读音。"
+        },
+        {
+          "title": "Chen 与 Gussenhoven：Shanghai Chinese（2015）",
+          "url": "https://doi.org/10.1017/S0025100315000043",
+          "note": "中派实录音系与变调研究；声调的具体高度会因说话人、连读单位而变。"
+        },
+        {
+          "title": "吴语协会：中派、新派音系比较",
+          "url": "https://www.wu-chinese.com/romanization/shanghai.html",
+          "note": "不要让单个口音代表所有上海话。"
+        },
+        {
+          "title": "东京外国语大学：日语高低音基础",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-08-01.php",
+          "note": "高低音、下降点与平板／头高／中高／尾高，例词可对照练习。"
+        },
+        {
+          "title": "日本国际交流基金《いろどり》词汇表",
+          "url": "https://www.irodori.jpf.go.jp/resources.html",
+          "note": "入门词表具有标准语调型和官方配套音频；本教材只参考事实性读音与调型，不转载音频。"
+        },
+        {
+          "title": "东京外国语大学：元音",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-07-01.php",
+          "note": "う的唇形与常见圆唇 u 有不同。"
+        },
+        {
+          "title": "东京外国语大学：日语母音的无声化",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-03-01.php",
+          "note": "い、う的声带振动有时消失，书写、词义和拍子不因此改变。"
+        },
+        {
+          "title": "日语东京式调型参照：OJAD",
+          "url": "https://gavo.t.u-tokyo.ac.jp/ojad/",
+          "note": "用正式词典核对；词条旁另列相应查证链接。"
+        },
+        {
+          "title": "东京外国语大学：拨音（后接辅音）",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/02-03-01.php",
+          "note": "ん在唇音、舌尖音、舌背音前的发音。"
+        },
+        {
+          "title": "东京外国语大学：拨音（元音、摩擦音前及词尾）",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/02-04-01.php",
+          "note": "说明实际的鼻音与鼻化读法。"
+        },
+        {
+          "title": "东京外国语大学：ら行",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-02-01.php",
+          "note": "日语ら行的舌尖动作。"
+        },
+        {
+          "title": "东京外国语大学：わ",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-07-01.php",
+          "note": "注意唇形。"
+        }
+      ],
+      "extraLookups": [
+        [
+          "模仿",
+          "https://en.wiktionary.org/wiki/%E6%A8%A1%E4%BB%BF"
+        ],
+        [
+          "摸",
+          "https://en.wiktionary.org/wiki/%E6%91%B8"
+        ],
+        [
+          "夜",
+          "https://en.wiktionary.org/wiki/%E5%A4%9C"
+        ],
+        [
+          "雨",
+          "https://en.wiktionary.org/wiki/%E9%9B%A8"
+        ],
+        [
+          "有",
+          "https://en.wiktionary.org/wiki/%E6%9C%89"
+        ],
+        [
+          "鱼",
+          "https://en.wiktionary.org/wiki/%E9%AD%9A"
+        ]
       ]
     }
+  },
+  "edition": "2026.12.01 发音与音调校订",
+  "toneGuide": {
+    "shanghaiTones": [
+      {
+        "code": "1",
+        "name": "阴平",
+        "value": "53",
+        "cue": "高处往下"
+      },
+      {
+        "code": "5",
+        "name": "阴去（含阴上）",
+        "value": "34",
+        "cue": "由中往上"
+      },
+      {
+        "code": "6",
+        "name": "阳舒",
+        "value": "23",
+        "cue": "较低往上"
+      },
+      {
+        "code": "7",
+        "name": "阴入",
+        "value": "55",
+        "cue": "较高、短收"
+      },
+      {
+        "code": "8",
+        "name": "阳入",
+        "value": "12",
+        "cue": "较低、短收"
+      }
+    ],
+    "examples": [
+      {
+        "kanji": "顔",
+        "kana": "かお",
+        "accent": 0,
+        "meaning": "脸"
+      },
+      {
+        "kanji": "愛",
+        "kana": "あい",
+        "accent": 1,
+        "meaning": "爱"
+      },
+      {
+        "kanji": "家",
+        "kana": "いえ",
+        "accent": 2,
+        "meaning": "家"
+      }
+    ]
   }
 };
-
-/*
- * 第二至第四课：继续清音。沪语近音以市区常见读法为线索；
- * 遇到没有完全对应的音，不以普通话读音或片假名外语拼法来硬凑。
- */
-(function () {
-  'use strict';
-  var lessons = window.ALA_TEXTBOOK.lessons;
-  function sound(hira, kata, romaji, example, phrase, kind, description, tip, opts) {
-    return Object.assign({
-      hira:hira, kata:kata, romaji:romaji, example:example, phrase:phrase,
-      kind:kind, status:{close:'音很近',adjust:'稍改口型',focus:'重点练习'}[kind],
-      description:description, tip:tip
-    }, opts || {});
-  }
-  function flash(word, kana, meaning, note) { return {word:word,kana:kana,meaning:meaning,note:note}; }
-  function japanese(kana, kanji, meaning, mnemonic) { return {kana:kana,kanji:kanji,meaning:meaning,mnemonic:mnemonic}; }
-  function quiz(prompt, options, answer, explanation) { return {prompt:prompt,options:options,answer:answer,explanation:explanation}; }
-  function reference(title, url, note) { return {title:title,url:url,note:note}; }
-  var basicSources = [
-    reference('吴语协会：上海话拼音方案（中派）','https://www.wu-chinese.com/romanization/shanghai.html','参考市区沪语的声母、韵母与新老派差异。'),
-    reference('吴语协会：新派上海话拼音方案','https://wu-chinese.com/romanization/new_shanghai.html','核对新派合流后的音系。'),
-    reference('Chen & Gussenhoven (2015), Shanghai Chinese','https://doi.org/10.1017/S0025100315000043','国际语音学会期刊的沪语音系描述；核查普通假名不能直接对应哪些沪语音。'),
-    reference('上海語全音節表（各教材・IPA 对照）','https://eigo-tips.com/wp-content/uploads/2022/12/c925c109762e60256007f25d2cfc54e8.pdf','作为例字和音节的辅助查核资料，结合其他词典使用。')
-  ];
-  var wordlistReference = reference('上海語の基本単語100選（辅助对照）','https://anastasiatetris.com/shanghai-wordlist-100','有不少实用词和片假名近音，但不是标准音标，部分读音、清浊及长短有误差；本教材另行核对，不照搬。');
-
-  lessons['02'] = {
-    title:'五十音图（二）', subtitle:'さ行・た行', headline:'啥、西、苏、三、沙。',
-    lead:'上一课认得了あ行、か行。今天再收下十个假名，已经能念「寿司」「雨伞」「地下铁」了。有几个声音，上海人平常就讲得出来；另有几格，要稍微调整一下嘴巴和舌头。',
-    introTitle:'侬先留意三件事',
-    introNotes:[
-      {title:'一、先从さ行找熟悉的声音',body:'把上海话「啥」和「西」念一遍。它们正好可以帮忙区分日语さ和し。五个元音仍旧是上一课的那五个，今天只是多认识一些起音。'},
-      {title:'二、不要把每一格都念成同一个声母',body:'た行虽然写在一行里，ち是 chi，つ是 tsu，不能硬念成 ti、tu；さ行的し也是 shi。把它们当作值得单独记住的三个假名。'},
-      {title:'三、上海话的入声留到促音课',body:'沪语「七」和「吃」在末尾短短地收住，有入声；虽然常被写成チッ，但不能直接拿来教普通的ち。今天先用没有短促尾音的「鸡」，下一阶段再学小っ。',wide:true}
-    ],
-    chartHint:'重点是し、ち、つ；「四、水、书」也不能直接拿来当标准的す。',
-    rows:[
-      {id:'sa-row',name:'さ行',latin:'sa / shi / su / se / so',heading:'像讲「啥」一样开始',
-       intro:'先让气从舌头前面挤出来，发一个轻轻的 s，再接元音。只是在「し」的地方，舌头位置会往上、往后移一点，听起来就像上海话「西」。',
-       sounds:[
-         sound('さ','サ','sa','啥','啥人、做啥的「啥」','close',
-           '这是最好记的一格。侬平常问别人「做啥？」的「啥」，起音接近 s，后面是 a。把这一音念得轻松、清楚，就是日语さ的近音。',
-           '普通话「啥」念 shá；这里一定读沪语，不要把舌头卷起来。'),
-         sound('し','シ','shi','西','西瓜的「西」','close',
-           '先念上海话「西」，舌面靠近上腭，让气流擦出来，再接 i。日语的「し」跟这个声音非常接近，并不是普通话卷舌的 shi，也不是英语 see 那种 si。',
-           '平假名し和片假名シ同音；片假名シ的笔画方向容易记错，认字时也要一起练。'),
-         sound('す','ス','su','苏','苏州的「苏」','adjust',
-           '从沪语「苏」的 su 出发，再把上一课学过的日语う口型用上。先发 s，嘴唇自然放松，后面接短短的 u。',
-           '沪语「水」「四」「书」的韵母是舌尖附近的另一类声音，并非这个 u；「手」又是另一种韵母。它们在片假名词表里常被写作スー，却不适合拿来教标准的す。'),
-         sound('せ','セ','se','三','三只的「三」；山','adjust',
-           '上海话的「三」和「山」在不少市区口音中很接近 se。先把「三」念一下，再回想上一课的え；嘴巴保持一个稳定的 e，不要加滑音。',
-           '有些人的三、山音更开，接近 ɛ；日语せ与え的元音应保持一致。此处是近音，不照搬沪语声调。'),
-         sound('そ','ソ','so','沙','沙发的「沙」','close',
-           '想想上海话「沙」的读音，不是普通话 shā，而是接近 so。和さ一样让 s 的气流先出来，只把后面的 a 换成お。',
-           '若侬的口音把 o、u 读得很近，记得把そ和す分开：そ用お的口型，す用う的口型。')
-       ],
-       drill:{sequence:['さ','し','す','せ','そ'],cue:'啥 · 西 · 苏 · 三 · 沙',description:'先照沪语例字找声音，然后再念日语。特别比较「す」和「そ」的口型。'}
-      },
-      {id:'ta-row',name:'た行',latin:'ta / chi / tsu / te / to',heading:'「鸡」原来是ち的好帮手',
-       intro:'这一行有点特别：た、て、と的开头接近 t；ち和つ的发音则发生了变化。对熟悉上海话的人来说，「鸡」和「做」都是特别好用的发音线索。',
-       sounds:[
-         sound('た','タ','ta','带','带东西的「带」','close',
-           '念沪语「带」，舌尖在上牙后面轻碰一下，再放开，接 a。日语た就是这样的一个短音；比起普通话的 dai，上海闲话的带更方便记。',
-           '勿要加上 i 的尾巴，也不要故意把 t 送气送得很重。'),
-         sound('ち','チ','chi','鸡','小鸡的「鸡」','close',
-           '还记得第一课说过「鸡」不能拿来注音き吗？这一课终于轮到它。沪语鸡的起音和日语ち很相近。先按沪语轻轻念鸡，然后把声调放下，保留一个干净的音。',
-           '「き」是舌背发 k 的音，「ち」有一点摩擦声。沪语七、吃另带入声，别把它们末尾的收音加进ち。'),
-         sound('つ','ツ','tsu','做','做啥的「做」','adjust',
-           '先念沪语「做啥」的做：用舌尖短短挡一下气，再立刻放出 s 的感觉，最后接日语う。这个 t+s 的动作要连在一起，不是两拍。',
-           'つ不是「多」那种 tu，也不能读成ちゅ、す。上海话做常读 tsu，日语还需稍微调整 u 的口型。'),
-         sound('て','テ','te','对','对个、对的「对」','close',
-           '沪语「对」的声音接近 te。日语て也就是先碰一下舌尖，再念え。像平常说对对对那样练三次，很容易找到感觉。',
-           '别按普通话念 duì。末尾一个 e 就够了，不要变成 ei。'),
-         sound('と','ト','to','到','到屋里、到地方的「到」','adjust',
-           '上海话「到」接近 t 加上比较开口的 o 音，用它做第一步很方便。念日语と时，把元音调整成第一课标准的お，不必发成普通话 dào。',
-           '沪语到的元音通常比日语お更开一点，所以这里只是近音。不要把と念成た或つ。')
-       ],
-       drill:{sequence:['た','ち','つ','て','と'],cue:'带 · 鸡 · 做 · 对 · 到（近音）',description:'念一遍，再单独比较 き・ち 和 す・つ。动作不同，不能只看罗马字去猜。'}
-      }
-    ],
-    shanghai:[
-      flash('西瓜','シコ','西瓜','沪语「西」「瓜」都能用今天和上课的假名近似拼出来。'),
-      flash('做啥','ツサ','做什么、干什么','tsu-sa；不是普通话的 zuò shá。记得日语つ的 u 口型。'),
-      flash('三哥','セク','排行第三的哥哥','三接近 se，哥接近 ku，部分口音的 e 更开。'),
-      flash('啥','サ','什么','上海话的啥，接近 sa。'),
-      flash('鸡','チ','鸡','是チ的线索，而不是キ。'),
-      flash('带','タ','带上、携带','沪语读音接近 ta。'),
-      flash('对','テ','正确、对的','按沪语读，接近 te。'),
-      flash('沙','ソ','沙子','按 o、u 有区别的市区口音近似写成ソ。')
-    ],
-    japanese:[
-      japanese('かさ','傘','雨伞','加＋啥'),
-      japanese('すし','寿司','寿司','苏＋西（调整u）'),
-      japanese('さけ','酒','酒','啥＋盖'),
-      japanese('した','下','下面','西＋带'),
-      japanese('そと','外','外面','沙＋到（近音）'),
-      japanese('たこ','蛸','章鱼','带＋瓜'),
-      japanese('くつ','靴','鞋子','哥＋做（调整u）'),
-      japanese('つくえ','机','桌子','做＋哥＋爱'),
-      japanese('あした','明日','明天','啊＋西＋带'),
-      japanese('ちかてつ','地下鉄','地铁','鸡＋加＋对＋做'),
-      japanese('せかい','世界','世界','三＋加＋衣')
-    ],
-    quiz:[
-      quiz('上海人说「做啥」的「啥」，最接近哪个假名？',['さ','し','た','そ'],'さ','沪语「啥」接近 sa，可以记作さ／サ。'),
-      quiz('第一课的「き」与今天的「ち」，哪个更接近沪语「鸡」？',['き','ち','く','つ'],'ち','沪语鸡的起音有一点摩擦声，接近日语ち；き则要保留 k 的起音。'),
-      quiz('想记住「す」，下面哪个沪语例字更合适？',['四','苏','手','水'],'苏','沪语「苏」的 su 是更好的线索；四、水和手的韵母不完全相同。'),
-      quiz('日语「つ」应怎样念？',['像两个音节 t-su','像沪语「做」，连起来并调整u口型','按普通话念「土」','和「ち」完全一样'],'像沪语「做」，连起来并调整u口型','つ是一拍的 tsu，不能拆成两拍，也不是普通话的 tu。'),
-      quiz('把沪语的「西瓜」近似拼成片假名，应该选哪个？',['セコ','シク','シコ','サコ'],'シコ','西接近シ，瓜接近コ。'),
-      quiz('「つくえ（机）」在日语里是什么意思？',['桌子','地铁','雨伞','章鱼'],'桌子','つくえ就是桌子；用做、哥、爱记音，再调整日语的口型。')
-    ],
-    sources:basicSources.concat([
-      reference('吴语词条：西瓜','https://zh.wiktionary.org/wiki/%E8%A5%BF%E7%93%9C','沪语 shi-ko，可核对两字的近音。'),
-      reference('吴语词条：做啥','https://en.wiktionary.org/wiki/%E5%81%9A%E5%95%A5','沪语 tsu-sa，适合作为本课的实际词组。'),
-      reference('东京外国语大学：し的发音','https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-04-01.php','日语し的舌面摩擦音。'),
-      reference('东京外国语大学：つ的发音','https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-01-01.php','日语つ的发音动作与练习。'),
-      wordlistReference
-    ])
-  };
-
-  lessons['03'] = {
-    title:'五十音图（三）', subtitle:'な行・は行', headline:'奶、年、糯、内、挪。',
-    lead:'这一课再学十个假名。那几个带鼻音的な行，上海人会特别有亲切感；到了は行，「ひ」和「ふ」却有一点特别。侬只要跟着自己的嘴巴练两遍，就能读出猫、狗、花、船。',
-    introTitle:'侬先留意三件事',
-    introNotes:[
-      {title:'一、な行是带鼻音的起音',body:'念上海话「奶」「年」时，可以感到气从鼻子里出来。日语な、に、ぬ、ね、の也有这样的鼻音起头，但每个假名后面都还带一个元音，不是只念鼻音。'},
-      {title:'二、は行不都是一个h',body:'は、へ、ほ像轻轻呼气，ひ需要舌面靠近上腭，ふ则用两片嘴唇吹气。特别是上海话的 f 不要原封不动套给ふ。'},
-      {title:'三、先记本音，助词留到句子里',body:'日语は、へ单独读 ha、he；把它们当语法助词用时，分别读 wa、e。今天只学本来的发音，等学句子时再专门讲。',wide:true}
-    ],
-    chartHint:'留意ひ、ふ：没有直接对应的沪语音，或需要改变发音动作。挪的读音也有口音差异。',
-    rows:[
-      {id:'na-row',name:'な行',latin:'na / ni / nu / ne / no',heading:'想想侬平时讲的「奶」',
-       intro:'这一组先用舌头把口腔前部轻轻封住，让气走鼻子，然后打开接元音。念に时，舌面位置会自然往上靠一点；上海话「年」正好提供了很好的线索。',
-       sounds:[
-         sound('な','ナ','na','奶','牛奶的「奶」','close',
-           '念沪语的奶，不是普通话奶的 nǎi，而是接近 na。舌尖先碰一下上牙后面，鼻音出来以后立刻接 a。轻轻念一下就可以。',
-           '不要加 i 的尾巴。日语な只有一个 a 元音。'),
-         sound('に','ニ','ni','年','过年的「年」；二','close',
-           '念「年」或者数字「二」的上海话读音。舌面有一种自然往上靠的感觉，和日语に的起音很像。把它念得短一些，不必故意拉长。',
-           '勿要念成普通话 nián、èr，也别给に加一个 n 的尾音。'),
-         sound('ぬ','ヌ','nu','糯','糯米的「糯」','adjust',
-           '想象做汤团的糯米。沪语「糯」很像 nu：先念 n，再接う的口型，不需要像普通话 nuò 那样从 u 滑到 o。',
-           '像前两课的う、く、す、つ一样，日语u的嘴唇放松一些，不能只照上海话口型。'),
-         sound('ね','ネ','ne','内','内环、内里的「内」','close',
-           '上海话的「内」接近 ne，不是普通话 nèi。把な后面的 a 换成え的 e，舌头的起音不用变，便是ね。',
-           '念到 e 就停，不要再多滑到 i。'),
-         sound('の','ノ','no','挪','挪一挪的「挪」（no读法）','adjust',
-           '市区沪语的「挪」有接近 no 的一种读法，可以试一试。也可把「侬」的声音去掉最后的鼻音，找 no 的起音，再按照日语お调整元音。',
-           '如果侬把「挪」读成 na，别强改自己的沪语。日语の要学标准的 n+o；不能把整个「侬」直接念成の。',{status:'有口音差异'})
-       ],
-       drill:{sequence:['な','に','ぬ','ね','の'],cue:'奶 · 年 · 糯 · 内 · 挪（no读法）',description:'让鼻音只是开头，然后每次换一个元音。记得「侬」这类带鼻尾的音，等第四课再拼完整。'}
-      },
-      {id:'ha-row',name:'は行',latin:'ha / hi / fu / he / ho',heading:'有时用舌头，有时用嘴唇',
-       intro:'这行的三个普通 h 音比较好找。真正需要多练的是ひ和ふ：前者不是沪语「西」，后者不是我们熟悉的唇齿 f。',
-       sounds:[
-         sound('は','ハ','ha','蟹','大闸蟹的「蟹」','close',
-           '一说秋天吃大闸蟹，侬便会想起「蟹」在上海话里的声音，接近 ha。日语は像向玻璃轻轻哈一口气，再念一个 a。',
-           '记住这里读 ha。以后遇到主题助词は，才读 wa；并非所有は都读 wa。'),
-         sound('ひ','ヒ','hi','没有直接同音字','单独练：舌面靠近上腭，轻轻出气','focus',
-           '先摆出「い」的口型，让舌头中部靠近上腭，从窄缝里轻轻擦出气声，同时接 i。它比普通的 h 更靠近舌面，但不是し。',
-           '有些词表把沪语「盐」直接写作ヒ；盐的起音带有沪语的浊气声，也不等于日语ひ。不要用「西」或「希」硬代替。'),
-         sound('ふ','フ','fu','付','付钞票的「付」','adjust',
-           '沪语「付」可以用来找到大致 fu 的声音。不过我们平时发沪语 f 时上牙会碰到下唇，日语ふ却要上下嘴唇靠近，像轻轻吹灭蜡烛，然后接う。',
-           '试着两片嘴唇留一条细缝，牙齿不要咬住下唇；也别把ふ念成普通话 hū。'),
-         sound('へ','ヘ','he','海','上海、海带的「海」','adjust',
-           '侬家就在上海的话，这格大概特别好记。海在市区沪语里是 he 或接近 he 的声音。日语へ只要轻轻呼气，接上一课的 e。',
-           '有的沪语「海」元音略开，日语へ的 e 要与え一致。「へ」作方向助词时读 e，那是之后的内容。'),
-         sound('ほ','ホ','ho','花','一朵花的「花」','close',
-           '沪语「花」接近 ho，念日语ほ时先呼气，再念お。如果更熟悉沪语的「好」，也可以先念好来找感觉，不过它的元音常常更开一些。',
-           '花、好都不等于普通话的 huā、hǎo。若你把「花」念得近似 hu，就记住这里日语是 ho，不是ふ。')
-       ],
-       drill:{sequence:['は','ひ','ふ','へ','ほ'],cue:'蟹 · hi（单独练） · 付 · 海 · 花',description:'轻轻呼气。注意ひ是舌面的细气声，ふ是双唇吹气，两者都不是只换元音那么简单。'}
-      }
-    ],
-    shanghai:[
-      flash('海带','ヘタ','海带','海接近ヘ，带接近タ。'),
-      flash('三年','セニ','三年','三、年分别是せ、に的沪语近音。'),
-      flash('年糕','ニコ','年糕','沪语糕的元音比日语コ略开，这里只作近似注音。'),
-      flash('奶','ナ','奶','接近 na；不要读普通话 nǎi。'),
-      flash('糯','ヌ','糯米的糯','接近 nu，日语う口型稍不同。'),
-      flash('蟹','ハ','螃蟹','按沪语念，可以听出 ha。'),
-      flash('花','ホ','花朵','采用市区沪语 o、u 有区分的读法。'),
-      flash('好','ホ','好、不错','沪语好常是 hɔ，ホ只是近音，不表示两者完全相同。')
-    ],
-    japanese:[
-      japanese('はな','花','花','蟹＋奶'),
-      japanese('ねこ','猫','猫','内＋瓜'),
-      japanese('いぬ','犬','狗','衣＋糯'),
-      japanese('ほし','星','星星','花＋西'),
-      japanese('ふね','船','船','付（改双唇）＋内'),
-      japanese('ふく','服','衣服','付（改双唇）＋哥'),
-      japanese('なつ','夏','夏天','奶＋做'),
-      japanese('はし','箸','筷子','蟹＋西'),
-      japanese('ひと','人','人','hi（单独练）＋到'),
-      japanese('にし','西','西方','年＋西')
-    ],
-    quiz:[
-      quiz('沪语「年」或数字「二」最接近哪个假名？',['な','ね','に','の'],'に','沪语年、二的起音和元音都很接近日语に。'),
-      quiz('沪语「糯米」的「糯」可以帮助记住哪个？',['ぬ','ね','な','に'],'ぬ','沪语糯接近 nu，念日语ぬ时再调整う的嘴唇。'),
-      quiz('下列哪一种发音办法适合日语「ひ」？',['直接念沪语「西」','直接念沪语「盐」','舌面靠近上腭，擦出细细的气声再接i','把ふ拖长'],'舌面靠近上腭，擦出细细的气声再接i','ひ与沪语的西、盐都不是严格同音，需要单独练。'),
-      quiz('日语「ふ」的气流主要从哪里挤出来？',['上下嘴唇之间','上牙和下唇之间','牙齿紧咬','鼻子里'],'上下嘴唇之间','日语ふ用双唇；沪语付是方便的近音，但通常是唇齿f。'),
-      quiz('沪语「上海」里的「海」最接近哪个假名？',['は','ひ','へ','ほ'],'へ','海的沪语元音接近 e，へ是 he。'),
-      quiz('「ねこ（猫）」是什么意思？',['鸟','狗','猫','船'],'猫','ねこ是猫，可以用沪语「内＋瓜」记音。')
-    ],
-    sources:basicSources.concat([
-      reference('吴语词条：糯米','https://zh.wiktionary.org/wiki/%E7%B3%AF%E7%B1%B3','上海话 nu-mi，为ぬ提供可靠的例字。'),
-      reference('吴语词条：挪','https://en.wiktionary.org/wiki/%E6%8C%AA','市区沪语记有 no 和 na 两种读法，教材按 no 作近音。'),
-      reference('东京外国语大学：は、ひ、ふ的发音','https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-06-01.php','区别舌面气声、双唇摩擦音与唇齿 f。'),
-      wordlistReference
-    ])
-  };
-
-  lessons['04'] = {
-    title:'五十音图（四）', subtitle:'ま行・や行・ら行・わ行・ん', headline:'买米、马路、侬好。',
-    lead:'恭喜侬！走到这里，基本的五十音就快学齐了。这一课略长，可以分成两次看：先学ま行、や行，再学ら行、わ行和一个单独的鼻音ん。学完就能试着念「私」「日本」「新幹線」。',
-    introTitle:'这课分几小段来学',
-    introNotes:[
-      {title:'一、ま行：嘴唇轻轻合起来',body:'沪语的买、米、蛮，都能直接帮侬找到日语ma、mi、me的感觉。市区话里「马路」的马通常接近mo，而买才接近ma，别混在一起。'},
-      {title:'二、や行和わ行：空着的格子不是漏字',body:'现在的日语里や行只需要学や、ゆ、よ，わ行学わ、を。其余格子没有独立的新假名，不用拿片假名自己拼一个出来。'},
-      {title:'三、ら行和ん：记住两个新动作',body:'沪语的拉、里、路、来可以拿来找元音，但日语ら行的舌尖必须轻轻弹一下。另一个ん是鼻音，在日语里自己占一拍。今天认得它、能数拍就行，促音课再一起练习特殊拍。',wide:true}
-    ],
-    chartLead:'清音还剩十五格，另外认识一个独立的拨音ん。点各个假名看详细发音说明；空白格是现代五十音表本来就空着的。',
-    chartHint:'「ゆ」没有很合适的沪语同音字；ら行的所有近音都要调整舌尖。ん单列，不属于任何一段。',
-    rows:[
-      {id:'ma-row',name:'ま行',latin:'ma / mi / mu / me / mo',heading:'买米的声音，侬一听就晓得',
-       intro:'这一行先让双唇轻轻闭上，让声音从鼻子里出来，再接あ・い・う・え・お。记住上海话「买」和「马」不一样，就已经学会了两个很重要的元音对应。',
-       sounds:[
-         sound('ま','マ','ma','买','买菜的「买」；妈妈的「妈」','close',
-           '想想买米的买：沪语读音很接近 ma。双唇先合一下，再张开念 a；日语ま就是这样的感觉。妈妈的妈也可以用来记音。',
-           '不要拿通常念 mo 的市区沪语「马」来记ま；有些人受其他口音影响会读 ma，但用「买」或「妈」更可靠。'),
-         sound('み','ミ','mi','米','米饭、糯米的「米」','close',
-           '这个特别简单。念上海话米，把双唇合一下发 m，再轻轻接 i，嘴角稍微向两边放开。用「买米」练习，就是接近 ma-mi。',
-           '勿要把米的沪语声调带入日语；み本身只有一拍，不需要拖长。'),
-         sound('む','ム','mu','模','模仿的「模」；摩登的「摩」','adjust',
-           '沪语「模仿」的模接近 mu，可以用它找む的起音。闭嘴发 m，再把嘴唇放松，接上日语う，短短念一拍。',
-           '别选日常沪语「摸东西」的摸作例字：它常带入声，念起来短促收尾，不是普通的 mu。'),
-         sound('め','メ','me','蛮','蛮好、蛮开心的「蛮」','close',
-           '上海人说「蛮好」时的蛮接近 me。拿它记住日语め很方便。双唇先合，接え的 e，咧开一点点，声音就出来了。',
-           '不要念成普通话 mán，也不要把 e 滑成 ei；部分沪语口音的 e 略开，日语要回到标准え。'),
-         sound('も','モ','mo','马','马路的「马」','close',
-           '沪语的马路通常接近 mo-lu。只念第一个音，便找到日语も的感觉。和ま比一比：起音一样，后面一个是 a，一个是 o。',
-           '提醒自己：买米是マミ，马路是モル的近音。也有口音的读法不同；日语も必须是 m+o。')
-       ],
-       drill:{sequence:['ま','み','む','め','も'],cue:'买 · 米 · 模 · 蛮 · 马',description:'再念「ま・も、む・も」两组。口型一换，意思也可能跟着变。'}
-      },
-      {id:'ya-row',name:'や行',latin:'ya / yu / yo',heading:'从「衣」的口型滑过去',
-       intro:'や行只有三个需要新学的假名。舌头先靠近「い」的位置，再顺势滑到 a、u 或 o，动作连成一个音，不要把它们拆成两拍。',
-       sounds:[
-         sound('や','ヤ','ya','夜','夜里的「夜」；呀的ya读法','adjust',
-           '沪语「夜」在市区常有接近 ya 的部分，起头略带气声，可以拿来找感觉。日语や只需要一个很轻的 y 过渡，马上接 a。',
-           '上海话的夜可能带浊气声，人和人也有读法差异。日语や不是先独立念一拍い、再念一拍あ。'),
-         null,
-         sound('ゆ','ユ','yu','没有直接同音字','单独练：很短的y＋う','focus',
-           '先把舌头摆到「い」的位置，再迅速滑向日语う。让两个动作黏在一起，不要各自念成一拍，就是ゆ。',
-           '一些词表将沪语「雨」和「有」都写成ユー，其实雨多是撮口的单元音，有则有别的韵母；两者都不宜直接拿来教日语ゆ。'),
-         null,
-         sound('よ','ヨ','yo','要','要不要的「要」','adjust',
-           '上海话「要」很容易让人想起 yo，不过其元音通常更开一点。念日语よ时，先做一个很轻的 y，再接第一课的标准お。',
-           '保持一个拍子，不念普通话 yào，也不要把よ拖成よう这样的长音。')
-       ],
-       drill:{sequence:['や','ゆ','よ'],cue:'夜（近音） · yu（单独练） · 要（近音）',description:'只有三格。先慢慢滑过去，熟练后每个假名都收成一拍。'}
-      },
-      {id:'ra-row',name:'ら行',latin:'ra / ri / ru / re / ro',heading:'沪语的l，只要改一下舌尖',
-       intro:'这行最容易被沪语的 l 代替，因为拉、里、路、来听起来很像日语对应假名的元音。但日语ら行要让舌尖轻巧地碰一下上牙后面的地方，马上弹开，不是一直贴着舌头发 l，也不是普通话卷舌 r。',
-       sounds:[
-         sound('ら','ラ','ra','拉','拉开门的「拉」','adjust',
-           '念上海话拉的 la，先找对 a 的位置。然后让舌尖轻碰上牙后方，立刻离开；不要保持 l 的长长贴舌动作。轻巧一点，便是日语ら。',
-           '勿要直接念成上海话拉；也别卷舌成普通话的 r。舌尖只需碰一下。',{status:'稍改舌尖'}),
-         sound('り','リ','ri','里','里向、屋里的「里」','adjust',
-           '沪语里给侬一个 li 的线索。念日语り时，舌尖轻弹一下，再念清楚 i，舌面也会自然上抬。可以放慢一点感觉这个动作。',
-           '不要把り读成に：に有鼻音起头，り是短短的舌尖弹动。',{status:'稍改舌尖'}),
-         sound('る','ル','ru','路','马路的「路」','adjust',
-           '按沪语念路的 lu，再把 l 的起音改为轻弹的 r，并用日语う的口型。日语る听起来就很接近我们熟悉的这个沪语音。',
-           '不要把舌头一直贴住，也不要把 u 念得特别圆。',{status:'稍改舌尖'}),
-         sound('れ','レ','re','来','过来、来的「来」','adjust',
-           '沪语来接近 le。日语れ同样可以先借这个元音来练，让舌尖轻弹而不是固定贴住，后面接上え。',
-           '沪语来可能略偏开口，日语れ的元音仍要和え一致。',{status:'稍改舌尖'}),
-         sound('ろ','ロ','ro','老','老朋友的「老」','adjust',
-           '念沪语老，通常会听到接近 lɔ 的声音。日语ろ则是轻弹的 r 加上标准お。侬可以先练お，再将舌尖的弹动接上去。',
-           '这里既要调整 l 的起音，也要注意沪语老的元音较开；不能把它当作完全同音字。',{status:'稍改舌尖'})
-       ],
-       drill:{sequence:['ら','り','る','れ','ろ'],cue:'拉 · 里 · 路 · 来 · 老（均为近音）',description:'一个音只弹一下舌尖。再试试「な・ら、に・り、ぬ・る」，听出鼻音和弹舌音的区别。'}
-      },
-      {id:'wa-row',name:'わ行',latin:'wa / wo（读o）',heading:'一滑而过的わ，与写作を的o',
-       intro:'现代日语的わ行只有わ、を两个假名。を在今天的标准日语中通常念 o，主要用作语法助词。认得两种字形即可，句子的用法以后再学。',
-       sounds:[
-         sound('わ','ワ','wa','歪','歪的ua读法（部分口音）','adjust',
-           '有些上海话说话人把「歪」读成近似 ua，可以借这个感觉练 wa。先有一点类似 u 的过渡，再滑向 a，整个声音一拍完成。如果你的歪前面另有 h，就直接练日语 wa。',
-           '嘴唇不必特别噘圆，不要拆成「う・あ」两拍。沪语「娃」也不一定就是 wa，不硬配。',{status:'有口音差异'}),
-         null,null,null,
-         sound('を','ヲ','wo','哦','与第一课「お」同音','close',
-           '虽然罗马字常写 wo，现代标准日语的を通常读成 o，与お同音。例如すしを的最后一个字，读作 o。',
-           '先认住字形：を／ヲ。到了句子课，它会主要用来标记动作所涉及的对象。',{status:'与お同音',listenText:'お',listenCaption:'听读音'})
-       ],
-       drill:{sequence:['わ','を'],cue:'wa（近音） · o（与お同音）',description:'比较「あ・わ」：わ有一个很短的滑动。再念「お・を」：字形不同，现代标准读音一样。'}
-      }
-    ],
-    extra:{
-      id:'nasal',name:'ん（拨音）',chartLabel:'拨音',latin:'n',heading:'鼻音也占一拍',
-      intro:'以前我们常说「一个假名，一拍」。ん虽然没有普通的元音，却也要占一个拍子。上海话的侬、人、心、东都有鼻音收尾，这是很有用的联想，但日语与沪语的节拍不能混为一谈。',
-      sounds:[
-        sound('ん','ン','n','鼻音','借「侬」「心」的末尾来找感觉','adjust',
-          '沪语侬接近 noŋ，心接近 ɕin，尾巴都有鼻音。先念一遍沪语，再把日语「の・ん」或「ほ・ん」分成两拍，第二拍保留鼻音即可。日语ん的发音位置会受后面的音影响。',
-          '沪语一个带鼻韵尾的音节，用片假名近似写成ノン并不表示它必须按日语念成两拍。沪语「五」「鱼」有独立的成音节鼻音，也不能等同于日语的ん或ンー。',{status:'单独一拍',listenText:'ほん',listenCaption:'听词尾',chartExample:'鼻音 · 一拍'})
-      ],
-      drill:{sequence:['ほん','さんま','にほん'],cue:'ほ・ん　／　さ・ん・ま　／　に・ほ・ん',description:'本（书）两拍，秋刀鱼三拍，日本也是三拍。用手轻轻拍节奏，别把ん吞掉。'}
-    },
-    shanghai:[
-      flash('买米','マミ','买米','沪语买、米接近 ma、mi。'),
-      flash('糯米','ヌミ','糯米','用上一课的ヌ和今天的ミ。'),
-      flash('马路','モル','马路','市区读音近似 mo-lu；日语ル要把舌尖轻轻弹一下。'),
-      flash('蛮好','メホ','很好','蛮接近 me，好接近 hɔ；这里并非完全同音。'),
-      flash('夜里','ヤリ','夜晚','夜的起音有气声，里也要调整舌尖，故只作近音。'),
-      flash('妈妈','ママ','妈妈','这个双音词的发音容易记；沪语也常称「姆妈」。'),
-      flash('侬好','ノンホ','你好','借ン表示侬的鼻尾，ホ是好的近音。不要把沪语读成日语节拍。'),
-      flash('人','ニン','人','沪语的人接近 ni 加鼻尾，ニン是片假名近音。'),
-      flash('心','シン','心','沪语的心带鼻尾，本身是一个音节。'),
-      flash('东','トン','东边的东','借ン近似写出沪语的后鼻音；日语的ん仍要占一拍。')
-    ],
-    japanese:[
-      japanese('まち','町','街道、城镇','买＋鸡'),
-      japanese('みみ','耳','耳朵','米＋米'),
-      japanese('むし','虫','虫子','模＋西（调整u）'),
-      japanese('め','目','眼睛','蛮'),
-      japanese('もも','桃','桃子','马＋马'),
-      japanese('やま','山','山','夜（近音）＋买'),
-      japanese('ゆめ','夢','梦','yu（单独练）＋蛮'),
-      japanese('よる','夜','夜晚','要＋路（轻弹舌尖）'),
-      japanese('さくら','桜','樱花','啥＋哥＋拉（轻弹舌尖）'),
-      japanese('わたし','私','我','wa（单独练）＋带＋西'),
-      japanese('ほん','本','书','花＋一拍鼻音'),
-      japanese('にほん','日本','日本','年＋花＋一拍鼻音'),
-      japanese('みかん','蜜柑','橘子','米＋加＋一拍鼻音'),
-      japanese('さんま','秋刀魚','秋刀鱼','啥＋鼻音＋买'),
-      japanese('しんかんせん','新幹線','新干线','西・ん・加・ん・三・ん（六拍）')
-    ],
-    quiz:[
-      quiz('用市区上海话的常见读法来记，哪一组更合适？',['买＝モ，马＝マ','买＝マ，马＝モ','买＝メ，马＝ム'],'买＝マ，马＝モ','买的沪语近似 ma，马路的马近似 mo。'),
-      quiz('下面哪个沪语例字适合记日语「む」？',['摸东西的摸','模仿的模','马路的马','蛮好的蛮'],'模仿的模','沪语模接近 mu；日常摸东西的摸往往带入声，不适合普通的む。'),
-      quiz('上海话的「雨」能直接当作日语「ゆ」吗？',['可以，完全同音','不可以，日语ゆ是短y接う','可以，只要拖长'],'不可以，日语ゆ是短y接う','沪语雨常为撮口单元音，日语ゆ有很轻的y过渡，不能只靠片假名注音照读。'),
-      quiz('日语ら行的关键动作是什么？',['舌尖轻碰上牙后方后马上离开','将舌尖一直贴住发l','发出长长的卷舌音'],'舌尖轻碰上牙后方后马上离开','日语ら行通常是舌尖轻弹的音，不能原封不动地照抄沪语l。'),
-      quiz('现代标准日语中，を通常与哪个假名同音？',['わ','う','お','よ'],'お','を通常读 o，常作助词；字形和お不同。'),
-      quiz('「にほん（日本）」是几拍？',['两拍','三拍','四拍'],'三拍','に・ほ・ん，共三拍。ん自己也占一拍。'),
-      quiz('沪语「马路」近似写作什么？',['マラ','モル','メレ','ムノ'],'モル','马近似mo，路近似lu。用日语ル近似记音时仍要调整舌尖。'),
-      quiz('「わたし（私）」是什么意思？',['你','我','日本','猫'],'我','わたし就是我。至此，基本的四十六个假名已经全部见过啦！')
-    ],
-    sources:basicSources.concat([
-      reference('吴语词条：模仿','https://en.wiktionary.org/wiki/%E6%A8%A1%E4%BB%BF','上海话 mu-faon，支持む的例字「模」。'),
-      reference('吴语词条：摸','https://en.wiktionary.org/wiki/%E6%91%B8','日常的摸字读音有入声尾，不作为む的直接近音。'),
-      reference('吴语词条：压马路','https://zh.wiktionary.org/wiki/%E5%A3%93%E9%A6%AC%E8%B7%AF','上海读音的马路为 mo-lu。'),
-      reference('上观新闻：上海路名地名中的“马”','https://www.jfdaily.com/wx/detail.do?id=1075372','上海话「马」接近 mo 的实际地名例证。'),
-      reference('吴语词条：歪','https://en.wiktionary.org/wiki/%E6%AD%AA','上海记有 ua 与 hua 读法，所以本教材注明口音差别。'),
-      reference('东京外国语大学：ら行的发音','https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-02-01.php','练习舌尖轻弹，区别n、l一类的近音。'),
-      reference('东京外国语大学：わ的发音','https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-07-01.php','提醒わ的唇形不宜过度圆噘。'),
-      reference('东京外国语大学：拨音的节拍','https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/02-03-01.php','说明ん占一拍，其实际发音随下一个子音而变。'),
-      reference('东京外国语大学：词尾和其他位置的拨音','https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/02-04-01.php','不同后续声音条件下的ん；入门阶段先掌握节拍。'),
-      wordlistReference
-    ])
-  };
-})();
