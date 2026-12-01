@@ -1,8 +1,7 @@
 /*
  * 阿拉の日本語 / 课文数据
- * 发音校订版：以市区中派为查音基准，指定词境和读法，不同代际有差异。
- * shReading 为沪语原音与参考调；accent 为日语东京式下降点（0 表示无下降点）。
- * 方言字音、词调仅依据所列词典；未将近音假名当作音标，也未假定所有词组机械变调。
+ * 沪语近音只作发音助记；指定词境和读法，不同代际有差异。
+ * shReading 为沪语拼音及参考音值；accent 为日语东京式下降点（0 表示无下降点）。
  */
 window.ALA_TEXTBOOK = {
   "coursePlan": [
@@ -62,7 +61,7 @@ window.ALA_TEXTBOOK = {
           "name": "あ行",
           "latin": "a / i / u / e / o",
           "heading": "先把五个元音念清楚",
-          "intro": "五个元音是后面学习的基础。先学嘴巴与舌头的形状，另外认一认沪语原字的单读调。日语元音不自带沪语声调。",
+          "intro": "五个元音是后面学习的基础。先把嘴巴与舌头的形状练清楚，每个元音都念成日语的一拍。",
           "sounds": [
             {
               "hira": "あ",
@@ -70,20 +69,16 @@ window.ALA_TEXTBOOK = {
               "romaji": "a",
               "example": "阿",
               "phrase": "借阿的不带入声读法；也可自然发出「啊」的声音",
-              "status": "取舒声近音",
+              "status": "取 a 读法",
               "kind": "close",
-              "description": "嘴巴自然张开，发一个清楚的 a。借沪语阿的舒声读法来记最方便。这里单学日语的一拍，不需要学着沪语字调把它特别念成高降。",
-              "tip": "「阿」还可读短促的 aq；阿姨等词中也有不同读法。「啊」作为感叹或语气词没有固定声调。不要拿阿姨整词当成日语「あい」。",
+              "description": "嘴巴自然张开，发一个清楚的 a。借沪语阿的不带入声尾的读法来记最方便。这里单学日语的一拍，不必故意拖长。",
+              "tip": "「阿」还可读短促的 aq；阿姨等词中也有不同读法。可以用感叹的「啊」找嘴巴张开的感觉，不要拿阿姨整词当成日语「あい」。",
               "ipaJa": "[a]",
               "shReading": {
                 "term": "阿",
-                "spelling": "¹a",
+                "spelling": "a",
                 "ipa": "a",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "这里只取没有喉塞尾的读法；另有 aq（阴入）等读法。",
-                "source": "https://en.wiktionary.org/wiki/%E9%98%BF"
+                "note": "这里只取没有喉塞尾的读法；另有短促收尾的 aq 等读法。"
               },
               "chartExample": "阿（a 读法）"
             },
@@ -96,17 +91,13 @@ window.ALA_TEXTBOOK = {
               "status": "近音",
               "kind": "close",
               "description": "借上海话衣的 i。舌头前面抬起来，嘴巴不必张得很大。日语只发一个稳定的 i，不读成英语 I 的 ai。",
-              "tip": "沪语衣单念有自己的高降调，日语い本身不规定词的高低音。",
+              "tip": "让 i 保持清楚又自然，不要在前面加一个别的元音。",
               "ipaJa": "[i]",
               "shReading": {
                 "term": "衣",
-                "spelling": "¹i",
+                "spelling": "i",
                 "ipa": "i",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E8%A1%A3"
+                "note": ""
               }
             },
             {
@@ -122,13 +113,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ɯᵝ]",
               "shReading": {
                 "term": "乌",
-                "spelling": "¹u",
+                "spelling": "u",
                 "ipa": "u",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E7%83%8F"
+                "note": ""
               }
             },
             {
@@ -140,17 +127,13 @@ window.ALA_TEXTBOOK = {
               "status": "近音",
               "kind": "close",
               "description": "上海话的爱在市区常是一个 e 类元音，不是普通话 ài 的滑动音。念え时，口比い稍开一点，保持一个元音。",
-              "tip": "沪语不同口音的 e/ɛ 有差别，爱单念的升调也不必带进日语。",
+              "tip": "沪语不同口音的 e/ɛ 有差别，日语え的元音不宜念得太开。",
               "ipaJa": "[e̞]",
               "shReading": {
                 "term": "爱",
-                "spelling": "⁵e",
+                "spelling": "e",
                 "ipa": "e",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "实际元音可能稍开。",
-                "source": "https://en.wiktionary.org/wiki/%E6%84%9B"
+                "note": "实际元音可能稍开。"
               }
             },
             {
@@ -166,13 +149,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[o̞]",
               "shReading": {
                 "term": "瓜",
-                "spelling": "¹ko",
+                "spelling": "ko",
                 "ipa": "ko",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "这里使用西瓜里的 ko 读法；字表也收 kua。",
-                "source": "https://en.wiktionary.org/wiki/%E7%93%9C"
+                "note": "这里使用西瓜里的 ko 读法；字表也收 kua。"
               },
               "chartExample": "瓜去 k"
             }
@@ -205,17 +184,13 @@ window.ALA_TEXTBOOK = {
               "status": "近音",
               "kind": "close",
               "description": "先念上海话价钿的价（ka）。用舌背短短挡住气，随即放开，接あ的元音，就是日语か的发音线索。",
-              "tip": "「加」确实有 ka，也有 cia 一类的读法，不能见到加就当成カ。「价」这里也限定价钿里的读法；它的语调不等于日语的か。",
+              "tip": "「加」确实有 ka，也有 cia 一类的读法，不能见到加就当成カ。「价」这里也限定价钿里的读法。",
               "ipaJa": "[ka]",
               "shReading": {
                 "term": "价",
-                "spelling": "⁵ka",
+                "spelling": "ka",
                 "ipa": "ka",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "取「价钿」里的 ka；另有 cia 读法。",
-                "source": "https://en.wiktionary.org/wiki/%E5%83%B9"
+                "note": "取「价钿」里的 ka；另有 cia 读法。"
               }
             },
             {
@@ -240,17 +215,13 @@ window.ALA_TEXTBOOK = {
               "status": "改 u 口型",
               "kind": "adjust",
               "description": "沪语哥是 ku；借它的 k 和 u 类元音，再调整嘴唇，用日语う的口型念く。",
-              "tip": "「哥哥」作为沪语整词有连读调，不等于日语的「くく」；く也没有固定的高低音。",
+              "tip": "借哥哥的近音练日语「くく」时，每个く各占一拍，还要调整 u 的口型。",
               "ipaJa": "[kɯᵝ]",
               "shReading": {
                 "term": "哥",
-                "spelling": "¹ku",
+                "spelling": "ku",
                 "ipa": "ku",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E5%93%A5"
+                "note": ""
               }
             },
             {
@@ -266,13 +237,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ke̞]",
               "shReading": {
                 "term": "盖",
-                "spelling": "⁵ke",
+                "spelling": "ke",
                 "ipa": "ke",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "有些口音的 e 更接近 ɛ。",
-                "source": "https://en.wiktionary.org/wiki/%E8%93%8B"
+                "note": "有些口音的 e 更接近 ɛ。"
               }
             },
             {
@@ -288,13 +255,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ko̞]",
               "shReading": {
                 "term": "瓜",
-                "spelling": "¹ko",
+                "spelling": "ko",
                 "ipa": "ko",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "这里使用西瓜里的 ko 读法；字表也收 kua。",
-                "source": "https://en.wiktionary.org/wiki/%E7%93%9C"
+                "note": "这里使用西瓜里的 ko 读法；字表也收 kua。"
               }
             }
           ],
@@ -315,16 +278,12 @@ window.ALA_TEXTBOOK = {
         {
           "word": "阿",
           "kana": "ア",
-          "meaning": "词头阿；a 的舒声读法",
+          "meaning": "词头阿；a 的读法",
           "shReading": {
             "term": "阿",
-            "spelling": "¹a",
+            "spelling": "a",
             "ipa": "a",
-            "tone": "53",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴平 · 高降",
-            "note": "这里只取没有喉塞尾的读法；另有 aq（阴入）等读法。",
-            "source": "https://en.wiktionary.org/wiki/%E9%98%BF"
+            "note": "这里只取没有喉塞尾的读法；另有短促收尾的 aq 等读法。"
           },
           "note": "另有 aq 入声等读法；原来用阿姨直接对应アイ不妥。"
         },
@@ -334,15 +293,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "哥哥",
           "shReading": {
             "term": "哥哥",
-            "spelling": "¹ku-ku",
+            "spelling": "ku-ku",
             "ipa": "ku ku",
-            "tone": "55 · 21",
-            "toneLabel": "连读参考调",
-            "toneDetail": "前高平，后降",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E5%93%A5%E5%93%A5"
+            "note": ""
           },
-          "note": "沪语词读高平接降调。日语くく用日语自己的重音、う口型。"
+          "note": "哥哥的两个音以 ku 为线索；念日语く时要调整う的口型。"
         },
         {
           "word": "爱",
@@ -350,13 +305,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "爱、喜欢",
           "shReading": {
             "term": "爱",
-            "spelling": "⁵e",
+            "spelling": "e",
             "ipa": "e",
-            "tone": "34",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴去（含阴上） · 中升",
-            "note": "实际元音可能稍开。",
-            "source": "https://en.wiktionary.org/wiki/%E6%84%9B"
+            "note": "实际元音可能稍开。"
           },
           "note": "e 类元音，不读普通话 ài。"
         },
@@ -366,15 +317,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "悬挂（ko 读法）",
           "shReading": {
             "term": "挂",
-            "spelling": "⁵ko",
+            "spelling": "ko",
             "ipa": "ko",
-            "tone": "34",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴去（含阴上） · 中升",
-            "note": "这里只取 ko 读法。",
-            "source": "https://en.wiktionary.org/wiki/%E6%8E%9B"
+            "note": "这里只取 ko 读法。"
           },
-          "note": "只取 ko 的读法；注意沪语字调另有升降。"
+          "note": "只取 ko 的读法。"
         },
         {
           "word": "价",
@@ -382,15 +329,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "价钿的价",
           "shReading": {
             "term": "价",
-            "spelling": "⁵ka",
+            "spelling": "ka",
             "ipa": "ka",
-            "tone": "34",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴去（含阴上） · 中升",
-            "note": "取「价钿」里的 ka；另有 cia 读法。",
-            "source": "https://en.wiktionary.org/wiki/%E5%83%B9"
+            "note": "取「价钿」里的 ka；另有 cia 读法。"
           },
-          "note": "价钿整词的参考调是 33 · 44，不是把两个字拆开各念本调。"
+          "note": "取「价钿」里的 ka 来记日语か。"
         },
         {
           "word": "盖",
@@ -398,13 +341,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "盖子、盖上",
           "shReading": {
             "term": "盖",
-            "spelling": "⁵ke",
+            "spelling": "ke",
             "ipa": "ke",
-            "tone": "34",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴去（含阴上） · 中升",
-            "note": "有些口音的 e 更接近 ɛ。",
-            "source": "https://en.wiktionary.org/wiki/%E8%93%8B"
+            "note": "有些口音的 e 更接近 ɛ。"
           },
           "note": "沪语的 e/ɛ 与日语的え不必完全一样。"
         }
@@ -418,7 +357,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://www.gavo.t.u-tokyo.ac.jp/~mine/OJAD/NHK_accent_dic.pdf#page=4",
           "accentNote": "",
           "speakText": "愛"
         },
@@ -430,7 +368,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E5%AE%B6",
           "accentNote": "",
           "speakText": "家"
         },
@@ -442,7 +379,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E9%9D%92",
           "accentNote": "",
           "speakText": "青"
         },
@@ -454,7 +390,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E9%A1%94",
           "accentNote": "",
           "speakText": "顔"
         },
@@ -467,7 +402,6 @@ window.ALA_TEXTBOOK = {
             1,
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E4%B9%9D%E4%B9%9D",
           "accentNote": "辞书收两种调型。",
           "speakText": "九九"
         },
@@ -479,7 +413,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E5%A3%B0",
           "accentNote": "",
           "speakText": "声"
         },
@@ -491,7 +424,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%B1%A0",
           "accentNote": "",
           "speakText": "池"
         },
@@ -503,7 +435,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://www.irodori.jpf.go.jp/assets/data/wordlist_X.pdf#page=44",
           "accentNote": "",
           "speakText": "駅"
         }
@@ -518,7 +449,7 @@ window.ALA_TEXTBOOK = {
             "お"
           ],
           "answer": "え",
-          "explanation": "上海话爱取 e 类元音，单字调 34 不带入日语。"
+          "explanation": "上海话爱取 e 类元音，最接近日语え。"
         },
         {
           "prompt": "片假名「ク」与哪个平假名同音？",
@@ -542,14 +473,14 @@ window.ALA_TEXTBOOK = {
           "explanation": "沪语鸡的 ci 更近ち。き仍是 k＋i。"
         },
         {
-          "prompt": "「哥哥」的常见连读参考调是什么？",
+          "prompt": "用沪语「哥哥」帮助练日语くく时，怎样念更合适？",
           "options": [
-            "53 · 53",
-            "55 · 21",
-            "34 · 34"
+            "把 u 的嘴唇噘得很圆",
+            "借 ku 的近音，调整日语う的口型",
+            "把两个く合成一拍"
           ],
-          "answer": "55 · 21",
-          "explanation": "沪语两个哥连成一个词时有变调，不是把两个单字调都念成 53。"
+          "answer": "借 ku 的近音，调整日语う的口型",
+          "explanation": "两个く各占一拍，注意把 u 换成日语う的口型。"
         },
         {
           "prompt": "日语「かお（顔）」是什么意思？",
@@ -573,63 +504,6 @@ window.ALA_TEXTBOOK = {
           "explanation": "⓪表示没有词的下降点；②表示第二拍之后下降。"
         }
       ],
-      "sources": [
-        {
-          "title": "吴语学堂（上海中派）：音系、拼音及调类",
-          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/wiki/%E9%9F%B3%E7%B3%BB%E5%8F%8A%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88#%E4%B8%8A%E6%B5%B7%E4%B8%AD%E6%B4%BE",
-          "note": "按一套市区中派记法列单字调；拼音数字 1、5、6、7、8 是调类编码。按惯例把短的阴入高调写作 55。"
-        },
-        {
-          "title": "吴语学堂：上海（中派）字词表",
-          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/blob/master/wugniu_zaonhe.dict.yaml",
-          "note": "与词条交叉核对指定字音及常见文白异读；字表本身不提供完整的连读调。"
-        },
-        {
-          "title": "吴语学堂：沪语查音",
-          "url": "https://www.wugniu.com/",
-          "note": "可查不同方言点的单字读音。"
-        },
-        {
-          "title": "Chen 与 Gussenhoven：Shanghai Chinese（2015）",
-          "url": "https://doi.org/10.1017/S0025100315000043",
-          "note": "中派实录音系与变调研究；声调的具体高度会因说话人、连读单位而变。"
-        },
-        {
-          "title": "吴语协会：中派、新派音系比较",
-          "url": "https://www.wu-chinese.com/romanization/shanghai.html",
-          "note": "不要让单个口音代表所有上海话。"
-        },
-        {
-          "title": "东京外国语大学：日语高低音基础",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-08-01.php",
-          "note": "高低音、下降点与平板／头高／中高／尾高，例词可对照练习。"
-        },
-        {
-          "title": "日本国际交流基金《いろどり》词汇表",
-          "url": "https://www.irodori.jpf.go.jp/resources.html",
-          "note": "入门词表具有标准语调型和官方配套音频；本教材只参考事实性读音与调型，不转载音频。"
-        },
-        {
-          "title": "东京外国语大学：元音",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-07-01.php",
-          "note": "う的唇形与常见圆唇 u 有不同。"
-        },
-        {
-          "title": "东京外国语大学：日语母音的无声化",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-03-01.php",
-          "note": "い、う的声带振动有时消失，书写、词义和拍子不因此改变。"
-        },
-        {
-          "title": "日语东京式调型参照：OJAD",
-          "url": "https://gavo.t.u-tokyo.ac.jp/ojad/",
-          "note": "用正式词典核对；词条旁另列相应查证链接。"
-        },
-        {
-          "title": "NHK 发音重音词典改版说明",
-          "url": "https://www.gavo.t.u-tokyo.ac.jp/~mine/OJAD/NHK_accent_dic.pdf#page=4",
-          "note": "例示「愛」的头高读音。"
-        }
-      ],
       "introTitle": "侬先晓得三件事",
       "introNotes": [
         {
@@ -641,28 +515,10 @@ window.ALA_TEXTBOOK = {
           "body": "先把每个音读清楚，别急着把几个音黏在一起。拍子是时间单位，不是普通话的几声。"
         },
         {
-          "title": "三、发音与高低音分开学",
-          "body": "沪语的字有单字调，词连起来又可能变调；日语则有词的高低音。例字的单字调写在发音卡里，真正的日语词另外画高低音图。别把一个沪语字的升降调带给一个日语假名。",
+          "title": "三、沪语只作近音提示",
+          "body": "我们借上海话来找到熟悉的嘴巴动作，遇到不同的声音就单独练。日语词的高低音请看词汇表里的示意图。",
           "wide": true
         }
-      ],
-      "extraLookups": [
-        [
-          "阿哥",
-          "https://en.wiktionary.org/wiki/%E9%98%BF%E5%93%A5"
-        ],
-        [
-          "价钿",
-          "https://en.wiktionary.org/wiki/%E5%83%B9%E9%88%BF"
-        ],
-        [
-          "啊（语气词）",
-          "https://en.wiktionary.org/wiki/%E5%95%8A"
-        ],
-        [
-          "加（异读）",
-          "https://en.wiktionary.org/wiki/%E5%8A%A0"
-        ]
       ]
     },
     "02": {
@@ -674,7 +530,7 @@ window.ALA_TEXTBOOK = {
       "introNotes": [
         {
           "title": "一、先从さ行找熟悉的声音",
-          "body": "先念沪语啥和西，找 s 与舌面擦音的区别。之后只借起音和元音，不把每个沪语字的本调直接给日语。"
+          "body": "先念沪语啥和西，找 s 与舌面擦音的区别。之后只借相似的起音和元音来学日语。"
         },
         {
           "title": "二、不要把每一格都念成同一个声母",
@@ -704,17 +560,13 @@ window.ALA_TEXTBOOK = {
               "kind": "close",
               "status": "近音",
               "description": "上海话啥的声母是 s，后面接 a，和日语さ很接近。舌头前面轻轻出气，别卷舌。",
-              "tip": "啥单念的参考调是阴去 34，放在问句里还会变。日语さ不继承这个升调。",
+              "tip": "不要念成普通话卷舌的 sh，也不要把声音拖长。",
               "ipaJa": "[sa]",
               "shReading": {
                 "term": "啥",
-                "spelling": "⁵sa",
+                "spelling": "sa",
                 "ipa": "sa",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E5%95%A5"
+                "note": ""
               }
             },
             {
@@ -730,13 +582,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ɕi]",
               "shReading": {
                 "term": "西",
-                "spelling": "¹shi",
+                "spelling": "shi",
                 "ipa": "ɕi",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "取不分尖团的常见市区读法；部分口音另有差异。",
-                "source": "https://en.wiktionary.org/wiki/%E8%A5%BF"
+                "note": "取不分尖团的常见市区读法；部分口音另有差异。"
               }
             },
             {
@@ -752,13 +600,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[sɯᵝ]",
               "shReading": {
                 "term": "苏",
-                "spelling": "¹su",
+                "spelling": "su",
                 "ipa": "su",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E8%98%87"
+                "note": ""
               }
             },
             {
@@ -770,17 +614,13 @@ window.ALA_TEXTBOOK = {
               "kind": "adjust",
               "status": "需调整",
               "description": "沪语三是 se 一类的声音，有的人的元音更接近 ɛ。先念三，再把元音调整到第一课的え。",
-              "tip": "上海话三单字高降，日语せ是一拍，不自带这个调。不要为了发出某个固定的 e 而纠正家里的沪语。",
+              "tip": "如果侬自己的三比较接近 sɛ，练日语时把元音调整到え，不必纠正家里的上海话。",
               "ipaJa": "[se̞]",
               "shReading": {
                 "term": "三",
-                "spelling": "¹se",
+                "spelling": "se",
                 "ipa": "se",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "部分口音元音更开，接近 ɛ。",
-                "source": "https://en.wiktionary.org/wiki/%E4%B8%89"
+                "note": "部分口音元音更开，接近 ɛ。"
               }
             },
             {
@@ -796,13 +636,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[so̞]",
               "shReading": {
                 "term": "沙",
-                "spelling": "¹so",
+                "spelling": "so",
                 "ipa": "so",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "限定「沙子」「沙发」的 so 读法；另有 sa。",
-                "source": "https://en.wiktionary.org/wiki/%E6%B2%99"
+                "note": "限定「沙子」「沙发」的 so 读法；另有 sa。"
               },
               "chartExample": "沙（so）"
             }
@@ -834,18 +670,14 @@ window.ALA_TEXTBOOK = {
               "phrase": "海带的「带」（ta 读法）",
               "kind": "close",
               "status": "近音",
-              "description": "上海话带可读 ta，海带的词条正好记录了这个读法。舌尖轻碰上牙后面，放开接 a。",
+              "description": "上海话带有 ta 的读法，例如海带。舌尖轻碰上牙后面，放开接 a。",
               "tip": "带还有 te 的读法，因此这里限定 ta。别加上普通话 dài 的尾音。",
               "ipaJa": "[ta]",
               "shReading": {
                 "term": "带",
-                "spelling": "⁵ta",
+                "spelling": "ta",
                 "ipa": "ta",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "选「海带」里有资料支持的 ta 读法；字表另有 te。",
-                "source": "https://en.wiktionary.org/wiki/%E5%B8%B6"
+                "note": "选「海带」里有资料支持的 ta 读法；字表另有 te。"
               },
               "chartExample": "带（ta）"
             },
@@ -862,13 +694,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[tɕi]",
               "shReading": {
                 "term": "鸡",
-                "spelling": "¹ci",
+                "spelling": "ci",
                 "ipa": "tɕi",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E9%9B%9E"
+                "note": ""
               }
             },
             {
@@ -880,17 +708,13 @@ window.ALA_TEXTBOOK = {
               "kind": "adjust",
               "status": "改 u 口型",
               "description": "先念沪语做的 tsu；舌尖挡住气再放开，很快带出 s 的声音，最后改用日语う的口型。两个辅音动作连在一起，只算一拍。",
-              "tip": "つ不是两个音节 t-su，也不是普通话 tu；别把做的升调当作つ的固定音调。",
+              "tip": "つ不是两个音节 t-su，也不是普通话 tu。两个辅音动作要在一拍里连起来。",
               "ipaJa": "[tsɯᵝ]",
               "shReading": {
                 "term": "做",
-                "spelling": "⁵tsu",
+                "spelling": "tsu",
                 "ipa": "tsu",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E5%81%9A"
+                "note": ""
               }
             },
             {
@@ -902,17 +726,13 @@ window.ALA_TEXTBOOK = {
               "kind": "close",
               "status": "近音",
               "description": "借沪语对的 te。舌尖轻碰上牙后方，再接え。发到稳定的 e 就好。",
-              "tip": "沪语这一个字的声调与日语词无关，也不能按普通话 duì 念。",
+              "tip": "不要按普通话 duì 念，后面的元音直接接え即可。",
               "ipaJa": "[te̞]",
               "shReading": {
                 "term": "对",
-                "spelling": "⁵te",
+                "spelling": "te",
                 "ipa": "te",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E5%B0%8D"
+                "note": ""
               }
             },
             {
@@ -928,13 +748,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[to̞]",
               "shReading": {
                 "term": "到",
-                "spelling": "⁵tau",
+                "spelling": "tau",
                 "ipa": "tɔ",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "韵母 ɔ 比日语 お 更开；不是完全同音。",
-                "source": "https://en.wiktionary.org/wiki/%E5%88%B0"
+                "note": "韵母 ɔ 比日语 お 更开；不是完全同音。"
               }
             }
           ],
@@ -958,15 +774,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "西瓜",
           "shReading": {
             "term": "西瓜",
-            "spelling": "¹shi-ko",
+            "spelling": "shi-ko",
             "ipa": "ɕi ko",
-            "tone": "55 · 21",
-            "toneLabel": "连读参考调",
-            "toneDetail": "前高平，后降",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E8%A5%BF%E7%93%9C"
+            "note": ""
           },
-          "note": "两个字不能分别照 53、53 念；连读有自己的调型。"
+          "note": "西接近シ、瓜接近コ，试着把两格连起来记。"
         },
         {
           "word": "做啥",
@@ -974,15 +786,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "做什么；为什么",
           "shReading": {
             "term": "做啥",
-            "spelling": "⁵tsu-sa",
+            "spelling": "tsu-sa",
             "ipa": "tsu sa",
-            "tone": "33 · 44",
-            "toneLabel": "连读参考调",
-            "toneDetail": "前中平，后较高平",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E5%81%9A%E5%95%A5"
+            "note": ""
           },
-          "note": "词条所列一种连读，问句的语气还会改变音高；ツ要改 u 口型。"
+          "note": "按沪语念 tsu sa；学日语ツ时要改用う的口型。"
         },
         {
           "word": "三",
@@ -990,13 +798,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "数字三",
           "shReading": {
             "term": "三",
-            "spelling": "¹se",
+            "spelling": "se",
             "ipa": "se",
-            "tone": "53",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴平 · 高降",
-            "note": "部分口音元音更开，接近 ɛ。",
-            "source": "https://en.wiktionary.org/wiki/%E4%B8%89"
+            "note": "部分口音元音更开，接近 ɛ。"
           },
           "note": "比日语せ稍开也是正常沪语口音。"
         },
@@ -1006,15 +810,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "什么",
           "shReading": {
             "term": "啥",
-            "spelling": "⁵sa",
+            "spelling": "sa",
             "ipa": "sa",
-            "tone": "34",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴去（含阴上） · 中升",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E5%95%A5"
+            "note": ""
           },
-          "note": "留意啥单字是阴去 34，并非普通话三声。"
+          "note": "借 sa 这个声音来记さ，不要卷舌。"
         },
         {
           "word": "鸡",
@@ -1022,13 +822,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "鸡",
           "shReading": {
             "term": "鸡",
-            "spelling": "¹ci",
+            "spelling": "ci",
             "ipa": "tɕi",
-            "tone": "53",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴平 · 高降",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E9%9B%9E"
+            "note": ""
           },
           "note": "沪语 ci 是较好的ち近音；不是き。"
         },
@@ -1038,13 +834,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "海带的带（ta）",
           "shReading": {
             "term": "带",
-            "spelling": "⁵ta",
+            "spelling": "ta",
             "ipa": "ta",
-            "tone": "34",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴去（含阴上） · 中升",
-            "note": "选「海带」里有资料支持的 ta 读法；字表另有 te。",
-            "source": "https://en.wiktionary.org/wiki/%E5%B8%B6"
+            "note": "选「海带」里有资料支持的 ta 读法；字表另有 te。"
           },
           "note": "有 ta / te 两种字音，本卡按海带取 ta。"
         },
@@ -1054,13 +846,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "正确、对的",
           "shReading": {
             "term": "对",
-            "spelling": "⁵te",
+            "spelling": "te",
             "ipa": "te",
-            "tone": "34",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴去（含阴上） · 中升",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E5%B0%8D"
+            "note": ""
           },
           "note": "没有普通话 duì 的复合韵母。"
         },
@@ -1070,13 +858,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "沙子、沙发的沙（so）",
           "shReading": {
             "term": "沙",
-            "spelling": "¹so",
+            "spelling": "so",
             "ipa": "so",
-            "tone": "53",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴平 · 高降",
-            "note": "限定「沙子」「沙发」的 so 读法；另有 sa。",
-            "source": "https://en.wiktionary.org/wiki/%E6%B2%99"
+            "note": "限定「沙子」「沙发」的 so 读法；另有 sa。"
           },
           "note": "另有 sa 读法，取词境中 so 的那种。"
         }
@@ -1090,7 +874,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%8B%E3%81%95",
           "accentNote": "",
           "speakText": "傘"
         },
@@ -1103,7 +886,6 @@ window.ALA_TEXTBOOK = {
             2,
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E5%AF%BF%E5%8F%B8",
           "accentNote": "常用②，日本国际交流基金教材标②；亦有①。",
           "speakText": "寿司"
         },
@@ -1115,7 +897,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%95%E3%81%91",
           "accentNote": "",
           "speakText": "酒"
         },
@@ -1127,7 +908,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E4%B8%8B",
           "accentNote": "这里为独立的「下面」；有修饰成分时也会用②。",
           "speakText": "した"
         },
@@ -1139,7 +919,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%9D%E3%81%A8",
           "accentNote": "",
           "speakText": "外"
         },
@@ -1151,7 +930,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%9F%E3%81%93",
           "accentNote": "",
           "speakText": "たこ"
         },
@@ -1163,7 +941,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E9%9D%B4",
           "accentNote": "",
           "speakText": "靴"
         },
@@ -1175,7 +952,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%9C%BA",
           "accentNote": "",
           "speakText": "机"
         },
@@ -1188,7 +964,6 @@ window.ALA_TEXTBOOK = {
             3,
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%98%8E%E6%97%A5",
           "accentNote": "名词③；作时间副词常⓪。",
           "speakText": "あした",
           "accentLabels": [
@@ -1204,7 +979,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://www.irodori.jpf.go.jp/assets/data/wordlist_X.pdf#page=44",
           "accentNote": "",
           "speakText": "地下鉄"
         },
@@ -1216,7 +990,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E4%B8%96%E7%95%8C",
           "accentNote": "",
           "speakText": "世界"
         }
@@ -1231,7 +1004,7 @@ window.ALA_TEXTBOOK = {
             "そ"
           ],
           "answer": "さ",
-          "explanation": "啥读 sa；单字调另算，不能带入日语。"
+          "explanation": "啥读 sa，可以借相近的声母和元音来记さ。"
         },
         {
           "prompt": "下面哪个更接近沪语鸡？",
@@ -1267,14 +1040,14 @@ window.ALA_TEXTBOOK = {
           "explanation": "つ是一拍的 ts＋日语う。"
         },
         {
-          "prompt": "「西瓜」在本教材采用的沪语连读调是？",
+          "prompt": "沪语「西瓜」的片假名近音提示是什么？",
           "options": [
-            "53 · 53",
-            "55 · 21",
-            "23 · 34"
+            "シク",
+            "シコ",
+            "セコ"
           ],
-          "answer": "55 · 21",
-          "explanation": "西、瓜不能孤立地照单读各念一个高降调；常见词调为 55 · 21。"
+          "answer": "シコ",
+          "explanation": "西接近シ，西瓜里的瓜是 ko 读法，接近コ。"
         },
         {
           "prompt": "日语「つくえ（机）」是什么意思？",
@@ -1287,86 +1060,6 @@ window.ALA_TEXTBOOK = {
           "answer": "桌子",
           "explanation": "意思是桌子，⓪型。つ的母音有时很轻，拍子仍在。"
         }
-      ],
-      "sources": [
-        {
-          "title": "吴语学堂（上海中派）：音系、拼音及调类",
-          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/wiki/%E9%9F%B3%E7%B3%BB%E5%8F%8A%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88#%E4%B8%8A%E6%B5%B7%E4%B8%AD%E6%B4%BE",
-          "note": "按一套市区中派记法列单字调；拼音数字 1、5、6、7、8 是调类编码。按惯例把短的阴入高调写作 55。"
-        },
-        {
-          "title": "吴语学堂：上海（中派）字词表",
-          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/blob/master/wugniu_zaonhe.dict.yaml",
-          "note": "与词条交叉核对指定字音及常见文白异读；字表本身不提供完整的连读调。"
-        },
-        {
-          "title": "吴语学堂：沪语查音",
-          "url": "https://www.wugniu.com/",
-          "note": "可查不同方言点的单字读音。"
-        },
-        {
-          "title": "Chen 与 Gussenhoven：Shanghai Chinese（2015）",
-          "url": "https://doi.org/10.1017/S0025100315000043",
-          "note": "中派实录音系与变调研究；声调的具体高度会因说话人、连读单位而变。"
-        },
-        {
-          "title": "吴语协会：中派、新派音系比较",
-          "url": "https://www.wu-chinese.com/romanization/shanghai.html",
-          "note": "不要让单个口音代表所有上海话。"
-        },
-        {
-          "title": "东京外国语大学：日语高低音基础",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-08-01.php",
-          "note": "高低音、下降点与平板／头高／中高／尾高，例词可对照练习。"
-        },
-        {
-          "title": "日本国际交流基金《いろどり》词汇表",
-          "url": "https://www.irodori.jpf.go.jp/resources.html",
-          "note": "入门词表具有标准语调型和官方配套音频；本教材只参考事实性读音与调型，不转载音频。"
-        },
-        {
-          "title": "东京外国语大学：元音",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-07-01.php",
-          "note": "う的唇形与常见圆唇 u 有不同。"
-        },
-        {
-          "title": "东京外国语大学：日语母音的无声化",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-03-01.php",
-          "note": "い、う的声带振动有时消失，书写、词义和拍子不因此改变。"
-        },
-        {
-          "title": "日语东京式调型参照：OJAD",
-          "url": "https://gavo.t.u-tokyo.ac.jp/ojad/",
-          "note": "用正式词典核对；词条旁另列相应查证链接。"
-        },
-        {
-          "title": "东京外国语大学：つ的发音",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-01-01.php",
-          "note": "区分 t 与 ts 的动作。"
-        },
-        {
-          "title": "东京外国语大学：し",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-04-01.php",
-          "note": "舌面擦音。"
-        }
-      ],
-      "extraLookups": [
-        [
-          "沙子",
-          "https://en.wiktionary.org/wiki/%E6%B2%99%E5%AD%90"
-        ],
-        [
-          "沙发",
-          "https://en.wiktionary.org/wiki/%E6%B2%99%E7%99%BC"
-        ],
-        [
-          "水",
-          "https://en.wiktionary.org/wiki/%E6%B0%B4"
-        ],
-        [
-          "手",
-          "https://en.wiktionary.org/wiki/%E6%89%8B"
-        ]
       ]
     },
     "03": {
@@ -1408,17 +1101,13 @@ window.ALA_TEXTBOOK = {
               "kind": "close",
               "status": "近音",
               "description": "这一个沪语读法很像 na。舌尖碰上牙后方让鼻音出来，然后打开接 a。不要拉出普通话 nǎi 的 i。",
-              "tip": "这里借单字音，不是把牛奶整词的连读调给日语な。",
+              "tip": "这里只借牛奶的奶的起音和元音；舌尖一离开牙龈，就接上清楚的 a。",
               "ipaJa": "[na]",
               "shReading": {
                 "term": "奶",
-                "spelling": "⁶na",
+                "spelling": "na",
                 "ipa": "na",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "取牛奶的奶；并不取其他文白读法。",
-                "source": "https://en.wiktionary.org/wiki/%E5%A5%B6"
+                "note": "取牛奶的奶；并不取其他文白读法。"
               }
             },
             {
@@ -1434,13 +1123,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ɲi]",
               "shReading": {
                 "term": "年",
-                "spelling": "⁶gni",
+                "spelling": "gni",
                 "ipa": "n̠ʲi",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E5%B9%B4"
+                "note": ""
               }
             },
             {
@@ -1452,17 +1137,13 @@ window.ALA_TEXTBOOK = {
               "kind": "adjust",
               "status": "改 u 口型",
               "description": "糯米的糯读 nu；借到起音以后，把 u 换成日语う的口型。鼻音在开头，然后是元音。",
-              "tip": "日语ぬ不用滑到 o，也不需要拖成两拍。糯的声调类别由所引糯米词条确认，连读与单念不同。",
+              "tip": "日语ぬ不用滑到 o，也不需要拖成两拍。嘴唇按う的口型轻轻收拢。",
               "ipaJa": "[nɯᵝ]",
               "shReading": {
                 "term": "糯",
-                "spelling": "⁶nu",
+                "spelling": "nu",
                 "ipa": "nu",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "来自「糯米」词条的首字读法及声调类别。",
-                "source": "https://en.wiktionary.org/wiki/%E7%B3%AF%E7%B1%B3"
+                "note": "取「糯米」里的 nu 读法。"
               }
             },
             {
@@ -1478,13 +1159,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ne̞]",
               "shReading": {
                 "term": "内",
-                "spelling": "⁶ne",
+                "spelling": "ne",
                 "ipa": "ne",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E5%85%A7"
+                "note": ""
               }
             },
             {
@@ -1500,13 +1177,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[no̞]",
               "shReading": {
                 "term": "挪",
-                "spelling": "⁶no",
+                "spelling": "no",
                 "ipa": "no",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "另一读法为 na。",
-                "source": "https://en.wiktionary.org/wiki/%E6%8C%AA"
+                "note": "另一读法为 na。"
               },
               "chartExample": "挪（no）"
             }
@@ -1543,13 +1216,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ha]",
               "shReading": {
                 "term": "蟹",
-                "spelling": "⁵ha",
+                "spelling": "ha",
                 "ipa": "ha",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E8%9F%B9"
+                "note": ""
               }
             },
             {
@@ -1578,13 +1247,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ɸɯᵝ]",
               "shReading": {
                 "term": "付",
-                "spelling": "⁵fu",
+                "spelling": "fu",
                 "ipa": "fu",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E4%BB%98"
+                "note": ""
               }
             },
             {
@@ -1596,17 +1261,13 @@ window.ALA_TEXTBOOK = {
               "kind": "adjust",
               "status": "需调整",
               "description": "海在市区话是 he 一类的读音。用轻轻呼气的 h 加上え，元音若偏开便收一点。",
-              "tip": "不读普通话 hǎi，也不把海的升调搬来。へ作方向助词时写へ、读え。",
+              "tip": "不读普通话 hǎi。へ作方向助词时写へ、读え。",
               "ipaJa": "[he̞]",
               "shReading": {
                 "term": "海",
-                "spelling": "⁵he",
+                "spelling": "he",
                 "ipa": "he",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E6%B5%B7"
+                "note": ""
               }
             },
             {
@@ -1622,13 +1283,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ho̞]",
               "shReading": {
                 "term": "花",
-                "spelling": "¹ho",
+                "spelling": "ho",
                 "ipa": "ho",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "另有 hua 读法。",
-                "source": "https://en.wiktionary.org/wiki/%E8%8A%B1"
+                "note": "另有 hua 读法。"
               },
               "chartExample": "花（ho）"
             }
@@ -1653,15 +1310,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "海带",
           "shReading": {
             "term": "海带",
-            "spelling": "⁵he-ta",
+            "spelling": "he-ta",
             "ipa": "he ta",
-            "tone": "33 · 44",
-            "toneLabel": "连读参考调",
-            "toneDetail": "前中平，后较高平",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E6%B5%B7%E5%B8%B6"
+            "note": ""
           },
-          "note": "核对的是整个海带，不猜带的多音读法。"
+          "note": "海带里取 he、ta 两个近音；带还有其他读法。"
         },
         {
           "word": "年",
@@ -1669,13 +1322,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "年、年份",
           "shReading": {
             "term": "年",
-            "spelling": "⁶gni",
+            "spelling": "gni",
             "ipa": "n̠ʲi",
-            "tone": "23",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阳舒 · 低升",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E5%B9%B4"
+            "note": ""
           },
           "note": "gni 表示舌面鼻音，不是两个分开的 g 和 n。"
         },
@@ -1685,13 +1334,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "年糕",
           "shReading": {
             "term": "年糕",
-            "spelling": "⁶gni-kau",
+            "spelling": "gni-kau",
             "ipa": "n̠ʲi kɔ",
-            "tone": "22 · 44",
-            "toneLabel": "连读参考调",
-            "toneDetail": "前较低平，后较高平",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E5%B9%B4%E7%B3%95"
+            "note": ""
           },
           "note": "糕实际是 kɔ，比日语コ更开；片假名这里只近似。"
         },
@@ -1701,13 +1346,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "奶、牛奶的奶",
           "shReading": {
             "term": "奶",
-            "spelling": "⁶na",
+            "spelling": "na",
             "ipa": "na",
-            "tone": "23",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阳舒 · 低升",
-            "note": "取牛奶的奶；并不取其他文白读法。",
-            "source": "https://en.wiktionary.org/wiki/%E5%A5%B6"
+            "note": "取牛奶的奶；并不取其他文白读法。"
           },
           "note": "不读普通话 nǎi。"
         },
@@ -1717,15 +1358,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "糯米的糯",
           "shReading": {
             "term": "糯",
-            "spelling": "⁶nu",
+            "spelling": "nu",
             "ipa": "nu",
-            "tone": "23",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阳舒 · 低升",
-            "note": "来自「糯米」词条的首字读法及声调类别。",
-            "source": "https://en.wiktionary.org/wiki/%E7%B3%AF%E7%B1%B3"
+            "note": "取「糯米」里的 nu 读法。"
           },
-          "note": "源词糯米的首字调类为阳舒；ヌ的う口型不同。"
+          "note": "糯米的糯是 nu；念日语ヌ时记得调整う的口型。"
         },
         {
           "word": "蟹",
@@ -1733,13 +1370,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "螃蟹",
           "shReading": {
             "term": "蟹",
-            "spelling": "⁵ha",
+            "spelling": "ha",
             "ipa": "ha",
-            "tone": "34",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴去（含阴上） · 中升",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E8%9F%B9"
+            "note": ""
           },
           "note": "只借音，换为日语轻呼气的 h。"
         },
@@ -1749,13 +1382,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "花（ho 读法）",
           "shReading": {
             "term": "花",
-            "spelling": "¹ho",
+            "spelling": "ho",
             "ipa": "ho",
-            "tone": "53",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴平 · 高降",
-            "note": "另有 hua 读法。",
-            "source": "https://en.wiktionary.org/wiki/%E8%8A%B1"
+            "note": "另有 hua 读法。"
           },
           "note": "另有 hua；不能把所有花字读法都归为ホ。"
         },
@@ -1765,13 +1394,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "好、不错",
           "shReading": {
             "term": "好",
-            "spelling": "⁵hau",
+            "spelling": "hau",
             "ipa": "hɔ",
-            "tone": "34",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴去（含阴上） · 中升",
-            "note": "只借相近的元音；不能直接当作日语 ほ。",
-            "source": "https://en.wiktionary.org/wiki/%E5%A5%BD"
+            "note": "只借相近的元音；不能直接当作日语 ほ。"
           },
           "note": "这是 hɔ 的粗略近音，和日语ほ的元音不同。"
         }
@@ -1785,7 +1410,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E8%8A%B1",
           "accentNote": "",
           "speakText": "花"
         },
@@ -1797,7 +1421,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E7%8C%AB",
           "accentNote": "",
           "speakText": "猫"
         },
@@ -1809,7 +1432,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E7%8A%AC",
           "accentNote": "",
           "speakText": "犬"
         },
@@ -1821,7 +1443,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%98%9F",
           "accentNote": "",
           "speakText": "星"
         },
@@ -1833,7 +1454,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://www.irodori.jpf.go.jp/assets/data/wordlist_X.pdf#page=44",
           "accentNote": "",
           "speakText": "船"
         },
@@ -1845,7 +1465,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%9C%8D",
           "accentNote": "",
           "speakText": "服"
         },
@@ -1857,7 +1476,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://ja.wiktionary.org/wiki/%E3%81%AA%E3%81%A4",
           "accentNote": "",
           "speakText": "夏"
         },
@@ -1869,7 +1487,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E7%AE%B8",
           "accentNote": "",
           "speakText": "箸"
         },
@@ -1881,7 +1498,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E4%BA%BA",
           "accentNote": "这里指单独的「人」；前面有修饰语时亦可②。",
           "speakText": "ひと"
         },
@@ -1893,7 +1509,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E8%A5%BF",
           "accentNote": "",
           "speakText": "西"
         },
@@ -1904,7 +1519,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E9%BC%BB",
           "accentNote": "",
           "speakText": "鼻",
           "mnemonic": "蟹（轻h）・奶"
@@ -1916,7 +1530,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%A9%8B",
           "accentNote": "",
           "speakText": "橋",
           "mnemonic": "蟹（轻h）・西"
@@ -1928,7 +1541,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E7%AB%AF",
           "accentNote": "",
           "speakText": "端",
           "mnemonic": "蟹（轻h）・西"
@@ -2011,81 +1623,6 @@ window.ALA_TEXTBOOK = {
           "answer": "箸（筷子）",
           "explanation": "箸①、橋②、端⓪。后接が时，橋和端也能分出来。"
         }
-      ],
-      "sources": [
-        {
-          "title": "吴语学堂（上海中派）：音系、拼音及调类",
-          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/wiki/%E9%9F%B3%E7%B3%BB%E5%8F%8A%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88#%E4%B8%8A%E6%B5%B7%E4%B8%AD%E6%B4%BE",
-          "note": "按一套市区中派记法列单字调；拼音数字 1、5、6、7、8 是调类编码。按惯例把短的阴入高调写作 55。"
-        },
-        {
-          "title": "吴语学堂：上海（中派）字词表",
-          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/blob/master/wugniu_zaonhe.dict.yaml",
-          "note": "与词条交叉核对指定字音及常见文白异读；字表本身不提供完整的连读调。"
-        },
-        {
-          "title": "吴语学堂：沪语查音",
-          "url": "https://www.wugniu.com/",
-          "note": "可查不同方言点的单字读音。"
-        },
-        {
-          "title": "Chen 与 Gussenhoven：Shanghai Chinese（2015）",
-          "url": "https://doi.org/10.1017/S0025100315000043",
-          "note": "中派实录音系与变调研究；声调的具体高度会因说话人、连读单位而变。"
-        },
-        {
-          "title": "吴语协会：中派、新派音系比较",
-          "url": "https://www.wu-chinese.com/romanization/shanghai.html",
-          "note": "不要让单个口音代表所有上海话。"
-        },
-        {
-          "title": "东京外国语大学：日语高低音基础",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-08-01.php",
-          "note": "高低音、下降点与平板／头高／中高／尾高，例词可对照练习。"
-        },
-        {
-          "title": "日本国际交流基金《いろどり》词汇表",
-          "url": "https://www.irodori.jpf.go.jp/resources.html",
-          "note": "入门词表具有标准语调型和官方配套音频；本教材只参考事实性读音与调型，不转载音频。"
-        },
-        {
-          "title": "东京外国语大学：元音",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-07-01.php",
-          "note": "う的唇形与常见圆唇 u 有不同。"
-        },
-        {
-          "title": "东京外国语大学：日语母音的无声化",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-03-01.php",
-          "note": "い、う的声带振动有时消失，书写、词义和拍子不因此改变。"
-        },
-        {
-          "title": "日语东京式调型参照：OJAD",
-          "url": "https://gavo.t.u-tokyo.ac.jp/ojad/",
-          "note": "用正式词典核对；词条旁另列相应查证链接。"
-        },
-        {
-          "title": "东京外国语大学：は、ひ、ふ",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-06-01.php",
-          "note": "三种不同的辅音位置。"
-        }
-      ],
-      "extraLookups": [
-        [
-          "牛奶",
-          "https://en.wiktionary.org/wiki/%E7%89%9B%E5%A5%B6"
-        ],
-        [
-          "糯米",
-          "https://en.wiktionary.org/wiki/%E7%B3%AF%E7%B1%B3"
-        ],
-        [
-          "盐",
-          "https://en.wiktionary.org/wiki/%E9%B9%BD"
-        ],
-        [
-          "二",
-          "https://en.wiktionary.org/wiki/%E4%BA%8C"
-        ]
       ]
     },
     "04": {
@@ -2132,13 +1669,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ma]",
               "shReading": {
                 "term": "买",
-                "spelling": "⁶ma",
+                "spelling": "ma",
                 "ipa": "ma",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E8%B2%B7"
+                "note": ""
               }
             },
             {
@@ -2150,17 +1683,13 @@ window.ALA_TEXTBOOK = {
               "kind": "close",
               "status": "近音",
               "description": "双唇先合一下，再接 i。沪语米的声音就很有帮助。",
-              "tip": "米单字是阳舒低升；与别的字连读可能改变。日语み后面接不同词也有不同高低音。",
+              "tip": "双唇先轻轻合上，再打开接一个 i；不要把み拉长。",
               "ipaJa": "[mi]",
               "shReading": {
                 "term": "米",
-                "spelling": "⁶mi",
+                "spelling": "mi",
                 "ipa": "mi",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E7%B1%B3"
+                "note": ""
               }
             },
             {
@@ -2176,13 +1705,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[mɯᵝ]",
               "shReading": {
                 "term": "模",
-                "spelling": "⁶mu",
+                "spelling": "mu",
                 "ipa": "mu",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "限定「模仿」的 mu 读法。",
-                "source": "https://en.wiktionary.org/wiki/%E6%A8%A1"
+                "note": "限定「模仿」的 mu 读法。"
               }
             },
             {
@@ -2194,17 +1719,13 @@ window.ALA_TEXTBOOK = {
               "kind": "adjust",
               "status": "需调整",
               "description": "借沪语这个程度副词的 me 类声音。双唇先合，再接え。若侬觉得蛮的元音比较开，就把日语的元音调整得与え一样。",
-              "tip": "「蛮」还有另一调类、部分口音有紧喉起音。表示「很」的读法常记作阴平；整个「蛮好」的调不等于两个单字调。",
+              "tip": "部分口音的蛮有紧喉起音。日语め不需要这个动作，只要借 me 的近音，调好え的元音。",
               "ipaJa": "[me̞]",
               "shReading": {
                 "term": "蛮",
-                "spelling": "¹me",
+                "spelling": "me",
                 "ipa": "me",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "这里指「很、颇」；另有阳舒读法和紧喉起音。",
-                "source": "https://en.wiktionary.org/wiki/%E8%A0%BB"
+                "note": "这里指「很、颇」；部分口音带有紧喉起音。"
               }
             },
             {
@@ -2220,13 +1741,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[mo̞]",
               "shReading": {
                 "term": "马",
-                "spelling": "⁶mo",
+                "spelling": "mo",
                 "ipa": "mo",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "限定马路的 mo 读法；文读等还有 ma。",
-                "source": "https://en.wiktionary.org/wiki/%E9%A6%AC"
+                "note": "限定马路的 mo 读法；文读等还有 ma。"
               },
               "chartExample": "马（mo）"
             }
@@ -2263,13 +1780,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ja]",
               "shReading": {
                 "term": "鸦",
-                "spelling": "¹ia",
+                "spelling": "ia",
                 "ipa": "ia",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "取乌鸦里的 ia；另记有 o 的读法。",
-                "source": "https://en.wiktionary.org/wiki/%E9%B4%89"
+                "note": "取乌鸦里的 ia；另记有 o 的读法。"
               },
               "chartExample": "鸦（ia）"
             },
@@ -2301,13 +1814,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[jo̞]",
               "shReading": {
                 "term": "要",
-                "spelling": "⁵iau",
+                "spelling": "iau",
                 "ipa": "iɔ",
-                "tone": "34",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴去（含阴上） · 中升",
-                "note": "这里指「想要、需要」，不是其他词义；ɔ 比日语 お 开。",
-                "source": "https://en.wiktionary.org/wiki/%E8%A6%81"
+                "note": "这里指「想要、需要」，不是其他词义；ɔ 比日语 お 开。"
               }
             }
           ],
@@ -2341,13 +1850,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ɾa]",
               "shReading": {
                 "term": "拉",
-                "spelling": "¹la",
+                "spelling": "la",
                 "ipa": "la",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "限定不带入声的 la；另有 laq（阳入），不能一概照搬。",
-                "source": "https://en.wiktionary.org/wiki/%E6%8B%89"
+                "note": "限定没有短促收尾的 la；另有 laq，不能一概照搬。"
               }
             },
             {
@@ -2363,13 +1868,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ɾʲi]",
               "shReading": {
                 "term": "里",
-                "spelling": "⁶li",
+                "spelling": "li",
                 "ipa": "li",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E9%87%8C"
+                "note": ""
               }
             },
             {
@@ -2385,13 +1886,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ɾɯᵝ]",
               "shReading": {
                 "term": "路",
-                "spelling": "⁶lu",
+                "spelling": "lu",
                 "ipa": "lu",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E8%B7%AF"
+                "note": ""
               }
             },
             {
@@ -2407,13 +1904,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ɾe̞]",
               "shReading": {
                 "term": "来",
-                "spelling": "⁶le",
+                "spelling": "le",
                 "ipa": "le",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E4%BE%86"
+                "note": ""
               }
             },
             {
@@ -2429,13 +1922,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[ɾo̞]",
               "shReading": {
                 "term": "老",
-                "spelling": "⁶lau",
+                "spelling": "lau",
                 "ipa": "lɔ",
-                "tone": "23",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阳舒 · 低升",
-                "note": "",
-                "source": "https://en.wiktionary.org/wiki/%E8%80%81"
+                "note": ""
               }
             }
           ],
@@ -2471,13 +1960,9 @@ window.ALA_TEXTBOOK = {
               "ipaJa": "[wa]（唇形较松）",
               "shReading": {
                 "term": "歪",
-                "spelling": "¹ua",
+                "spelling": "ua",
                 "ipa": "ua",
-                "tone": "53",
-                "toneLabel": "单字参考调",
-                "toneDetail": "阴平 · 高降",
-                "note": "限定 ua 的读法；另有 hua。",
-                "source": "https://en.wiktionary.org/wiki/%E6%AD%AA"
+                "note": "限定 ua 的读法；另有 hua。"
               },
               "chartExample": "歪（ua）"
             },
@@ -2600,27 +2085,19 @@ window.ALA_TEXTBOOK = {
             "word": "姆妈",
             "reading": {
               "term": "姆妈",
-              "spelling": "¹m-ma",
+              "spelling": "m-ma",
               "ipa": "m̩ ma",
-              "tone": "55 · 21",
-              "toneLabel": "连读参考调",
-              "toneDetail": "第一音节较高，第二音节下降",
-              "note": "",
-              "source": "https://en.wiktionary.org/wiki/%E5%A7%86%E5%AA%BD"
+              "note": ""
             },
-            "body": "姆是成音节的双唇鼻音。只借嘴唇闭住的动作，可以帮忙练さんま里的ん；整个姆字的声调不能带入日语。"
+            "body": "姆是成音节的双唇鼻音。只借嘴唇闭住的动作，可以帮忙练さんま里的ん。"
           },
           {
             "word": "五／鱼（ng 读法）",
             "reading": {
               "term": "五",
-              "spelling": "⁶ng",
+              "spelling": "ng",
               "ipa": "ŋ̍",
-              "tone": "23",
-              "toneLabel": "单字参考调",
-              "toneDetail": "阳舒 · 低升",
-              "note": "鱼也有 ng 读法，另有 yu 等读法。",
-              "source": "https://en.wiktionary.org/wiki/%E4%BA%94"
+              "note": "鱼也有 ng 读法，另有 yu 等读法。"
             },
             "body": "舌背发声的成音节鼻音可以帮助体会か行前的ん，并不是日语所有ん的读法。"
           },
@@ -2628,13 +2105,9 @@ window.ALA_TEXTBOOK = {
             "word": "侬",
             "reading": {
               "term": "侬",
-              "spelling": "⁶non",
+              "spelling": "non",
               "ipa": "noŋ",
-              "tone": "23",
-              "toneLabel": "单字参考调",
-              "toneDetail": "阳舒 · 低升",
-              "note": "",
-              "source": "https://en.wiktionary.org/wiki/%E5%84%82"
+              "note": ""
             },
             "body": "这是一个有鼻韵尾的沪语音节。即便为了让日本人看懂而粗略写成ノン，也仍旧只有一个沪语音节；日语 の・ん 却占两拍。"
           },
@@ -2642,13 +2115,9 @@ window.ALA_TEXTBOOK = {
             "word": "侬好",
             "reading": {
               "term": "侬好",
-              "spelling": "⁶non ⁵hau",
+              "spelling": "non hau",
               "ipa": "noŋ hɔ",
-              "tone": "33 · 34",
-              "toneLabel": "连读参考调",
-              "toneDetail": "独立问候的一种词条读法",
-              "note": "并非按常见双音节词的首字变调公式硬算；实际会随语气变化。",
-              "source": "https://en.wiktionary.org/wiki/%E5%84%82%E5%A5%BD"
+              "note": ""
             },
             "body": "不是标准日语ノンホ的三个拍子，也不是把no和n、ho逐字拼成上海话。"
           }
@@ -2661,13 +2130,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "乌鸦",
           "shReading": {
             "term": "乌鸦",
-            "spelling": "¹u-ia",
+            "spelling": "u-ia",
             "ipa": "u ia",
-            "tone": "55 · 21",
-            "toneLabel": "连读参考调",
-            "toneDetail": "前高平，后降",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E7%83%8F%E9%B4%89"
+            "note": ""
           },
           "note": "取乌鸦实际记录的读法；日语ウ和ヤ的动作有微调。"
         },
@@ -2677,15 +2142,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "糯米",
           "shReading": {
             "term": "糯米",
-            "spelling": "⁶nu-mi",
+            "spelling": "nu-mi",
             "ipa": "nu mi",
-            "tone": "22 · 44",
-            "toneLabel": "连读参考调",
-            "toneDetail": "前较低平，后较高平",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E7%B3%AF%E7%B1%B3"
+            "note": ""
           },
-          "note": "连起来不是两个孤立的 23。"
+          "note": "糯读 nu，米读 mi；ヌ的 u 还要换成日语的口型。"
         },
         {
           "word": "马路",
@@ -2693,13 +2154,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "马路",
           "shReading": {
             "term": "马路",
-            "spelling": "⁶mo-lu",
+            "spelling": "mo-lu",
             "ipa": "mo lu",
-            "tone": "22 · 44",
-            "toneLabel": "连读参考调",
-            "toneDetail": "前较低平，后较高平",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E9%A6%AC%E8%B7%AF"
+            "note": ""
           },
           "note": "这个词里的马读 mo；日语ル另外要改舌尖和 u。"
         },
@@ -2709,15 +2166,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "很、颇（蛮好）",
           "shReading": {
             "term": "蛮",
-            "spelling": "¹me",
+            "spelling": "me",
             "ipa": "me",
-            "tone": "53",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阴平 · 高降",
-            "note": "这里指「很、颇」；另有阳舒读法和紧喉起音。",
-            "source": "https://en.wiktionary.org/wiki/%E8%A0%BB"
+            "note": "这里指「很、颇」；部分口音带有紧喉起音。"
           },
-          "note": "表示程度的阴平读法；蛮好在句中的实际调随连读和语气变化。"
+          "note": "这里指「蛮好」里表示很、颇的蛮；元音接近 me。"
         },
         {
           "word": "米",
@@ -2725,15 +2178,11 @@ window.ALA_TEXTBOOK = {
           "meaning": "米、粮食",
           "shReading": {
             "term": "米",
-            "spelling": "⁶mi",
+            "spelling": "mi",
             "ipa": "mi",
-            "tone": "23",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阳舒 · 低升",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E7%B1%B3"
+            "note": ""
           },
-          "note": "用日语み的稳定一拍，别照沪语低升调。"
+          "note": "用嘴唇轻合的 m 接上 i，和日语み很接近。"
         },
         {
           "word": "妈妈",
@@ -2741,13 +2190,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "妈妈",
           "shReading": {
             "term": "妈妈",
-            "spelling": "¹ma-ma",
+            "spelling": "ma-ma",
             "ipa": "ma ma",
-            "tone": "55 · 21",
-            "toneLabel": "连读参考调",
-            "toneDetail": "前高平，后降",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E5%AA%BD%E5%AA%BD"
+            "note": ""
           },
           "note": "上海还常称姆妈，姆的鼻音单独在本课拨音讲解。"
         },
@@ -2757,13 +2202,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "购买",
           "shReading": {
             "term": "买",
-            "spelling": "⁶ma",
+            "spelling": "ma",
             "ipa": "ma",
-            "tone": "23",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阳舒 · 低升",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E8%B2%B7"
+            "note": ""
           },
           "note": "买的 ma 与马路的 mo 不一样。"
         },
@@ -2773,13 +2214,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "模仿的模",
           "shReading": {
             "term": "模",
-            "spelling": "⁶mu",
+            "spelling": "mu",
             "ipa": "mu",
-            "tone": "23",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阳舒 · 低升",
-            "note": "限定「模仿」的 mu 读法。",
-            "source": "https://en.wiktionary.org/wiki/%E6%A8%A1"
+            "note": "限定「模仿」的 mu 读法。"
           },
           "note": "不选带入声的摸。"
         },
@@ -2789,13 +2226,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "马路中的马",
           "shReading": {
             "term": "马",
-            "spelling": "⁶mo",
+            "spelling": "mo",
             "ipa": "mo",
-            "tone": "23",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阳舒 · 低升",
-            "note": "限定马路的 mo 读法；文读等还有 ma。",
-            "source": "https://en.wiktionary.org/wiki/%E9%A6%AC"
+            "note": "限定马路的 mo 读法；文读等还有 ma。"
           },
           "note": "也有 ma 字音，本卡只选马路里的 mo。"
         },
@@ -2805,13 +2238,9 @@ window.ALA_TEXTBOOK = {
           "meaning": "路",
           "shReading": {
             "term": "路",
-            "spelling": "⁶lu",
+            "spelling": "lu",
             "ipa": "lu",
-            "tone": "23",
-            "toneLabel": "单字参考调",
-            "toneDetail": "阳舒 · 低升",
-            "note": "",
-            "source": "https://en.wiktionary.org/wiki/%E8%B7%AF"
+            "note": ""
           },
           "note": "沪语 lu 与日语る并非同音，舌尖和元音均需调整。"
         }
@@ -2825,7 +2254,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E7%94%BA",
           "accentNote": "",
           "speakText": "町"
         },
@@ -2837,7 +2265,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E8%80%B3",
           "accentNote": "",
           "speakText": "耳"
         },
@@ -2849,7 +2276,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E8%99%AB",
           "accentNote": "",
           "speakText": "虫"
         },
@@ -2861,7 +2287,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://ja.wiktionary.org/wiki/%E3%82%81",
           "accentNote": "",
           "speakText": "目"
         },
@@ -2873,7 +2298,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://ja.wiktionary.org/wiki/%E3%82%82%E3%82%82",
           "accentNote": "",
           "speakText": "桃"
         },
@@ -2885,7 +2309,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://ja.wiktionary.org/wiki/%E3%82%84%E3%81%BE",
           "accentNote": "",
           "speakText": "山"
         },
@@ -2897,7 +2320,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E5%A4%A2",
           "accentNote": "",
           "speakText": "夢"
         },
@@ -2909,7 +2331,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E5%A4%9C",
           "accentNote": "",
           "speakText": "夜"
         },
@@ -2921,7 +2342,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%A1%9C",
           "accentNote": "指树和花；不用作人名的特殊调型。",
           "speakText": "桜"
         },
@@ -2933,7 +2353,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://ja.wiktionary.org/wiki/%E3%82%8F%E3%81%9F%E3%81%97",
           "accentNote": "",
           "speakText": "わたし"
         },
@@ -2945,7 +2364,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%9C%AC",
           "accentNote": "",
           "speakText": "本"
         },
@@ -2957,7 +2375,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             2
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%97%A5%E6%9C%AC",
           "accentNote": "这里仅讲にほん，不是にっぽん。",
           "speakText": "にほん"
         },
@@ -2969,9 +2386,8 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E8%9C%9C%E6%9F%91",
           "accentNote": "指水果，不是同音的「未完」。",
-          "speakText": "蜜柑"
+          "speakText": "みかん"
         },
         {
           "kana": "さんま",
@@ -2981,7 +2397,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E7%A7%8B%E5%88%80%E9%AD%9A",
           "accentNote": "",
           "speakText": "秋刀魚"
         },
@@ -2993,7 +2408,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             3
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%96%B0%E5%B9%B9%E7%B7%9A",
           "accentNote": "第一个ん在か前为舌背鼻音；中间在せ前可较靠后或鼻化；最后为词尾。",
           "speakText": "新幹線"
         },
@@ -3004,7 +2418,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             3
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%A1%88%E5%86%85",
           "accentNote": "",
           "speakText": "案内",
           "mnemonic": "阿(a)・鼻音（舌尖）・奶・衣"
@@ -3016,7 +2429,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E9%87%91%E5%BA%AB",
           "accentNote": "",
           "speakText": "金庫",
           "mnemonic": "ki（单练）・鼻音（舌背）・瓜"
@@ -3028,7 +2440,6 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentSource": "https://en.wiktionary.org/wiki/%E6%9C%AC%E5%B1%8B",
           "accentNote": "",
           "speakText": "本屋",
           "mnemonic": "花(ho)・鼻音（鼻化等）・鸦(ia)"
@@ -3138,141 +2549,11 @@ window.ALA_TEXTBOOK = {
           "answer": "我",
           "explanation": "わたし＝我，⓪平板型。"
         }
-      ],
-      "sources": [
-        {
-          "title": "吴语学堂（上海中派）：音系、拼音及调类",
-          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/wiki/%E9%9F%B3%E7%B3%BB%E5%8F%8A%E6%8B%BC%E9%9F%B3%E6%96%B9%E6%A1%88#%E4%B8%8A%E6%B5%B7%E4%B8%AD%E6%B4%BE",
-          "note": "按一套市区中派记法列单字调；拼音数字 1、5、6、7、8 是调类编码。按惯例把短的阴入高调写作 55。"
-        },
-        {
-          "title": "吴语学堂：上海（中派）字词表",
-          "url": "https://github.com/NGLI/rime-wugniu_zaonhe/blob/master/wugniu_zaonhe.dict.yaml",
-          "note": "与词条交叉核对指定字音及常见文白异读；字表本身不提供完整的连读调。"
-        },
-        {
-          "title": "吴语学堂：沪语查音",
-          "url": "https://www.wugniu.com/",
-          "note": "可查不同方言点的单字读音。"
-        },
-        {
-          "title": "Chen 与 Gussenhoven：Shanghai Chinese（2015）",
-          "url": "https://doi.org/10.1017/S0025100315000043",
-          "note": "中派实录音系与变调研究；声调的具体高度会因说话人、连读单位而变。"
-        },
-        {
-          "title": "吴语协会：中派、新派音系比较",
-          "url": "https://www.wu-chinese.com/romanization/shanghai.html",
-          "note": "不要让单个口音代表所有上海话。"
-        },
-        {
-          "title": "东京外国语大学：日语高低音基础",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-08-01.php",
-          "note": "高低音、下降点与平板／头高／中高／尾高，例词可对照练习。"
-        },
-        {
-          "title": "日本国际交流基金《いろどり》词汇表",
-          "url": "https://www.irodori.jpf.go.jp/resources.html",
-          "note": "入门词表具有标准语调型和官方配套音频；本教材只参考事实性读音与调型，不转载音频。"
-        },
-        {
-          "title": "东京外国语大学：元音",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-07-01.php",
-          "note": "う的唇形与常见圆唇 u 有不同。"
-        },
-        {
-          "title": "东京外国语大学：日语母音的无声化",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-03-01.php",
-          "note": "い、う的声带振动有时消失，书写、词义和拍子不因此改变。"
-        },
-        {
-          "title": "日语东京式调型参照：OJAD",
-          "url": "https://gavo.t.u-tokyo.ac.jp/ojad/",
-          "note": "用正式词典核对；词条旁另列相应查证链接。"
-        },
-        {
-          "title": "东京外国语大学：拨音（后接辅音）",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/02-03-01.php",
-          "note": "ん在唇音、舌尖音、舌背音前的发音。"
-        },
-        {
-          "title": "东京外国语大学：拨音（元音、摩擦音前及词尾）",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/02-04-01.php",
-          "note": "说明实际的鼻音与鼻化读法。"
-        },
-        {
-          "title": "东京外国语大学：ら行",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/01-02-01.php",
-          "note": "日语ら行的舌尖动作。"
-        },
-        {
-          "title": "东京外国语大学：わ",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/pmod/practical/03-07-01.php",
-          "note": "注意唇形。"
-        }
-      ],
-      "extraLookups": [
-        [
-          "模仿",
-          "https://en.wiktionary.org/wiki/%E6%A8%A1%E4%BB%BF"
-        ],
-        [
-          "摸",
-          "https://en.wiktionary.org/wiki/%E6%91%B8"
-        ],
-        [
-          "夜",
-          "https://en.wiktionary.org/wiki/%E5%A4%9C"
-        ],
-        [
-          "雨",
-          "https://en.wiktionary.org/wiki/%E9%9B%A8"
-        ],
-        [
-          "有",
-          "https://en.wiktionary.org/wiki/%E6%9C%89"
-        ],
-        [
-          "鱼",
-          "https://en.wiktionary.org/wiki/%E9%AD%9A"
-        ]
       ]
     }
   },
-  "edition": "2026.12.01 发音与音调校订",
+  "edition": "发音校订版",
   "toneGuide": {
-    "shanghaiTones": [
-      {
-        "code": "1",
-        "name": "阴平",
-        "value": "53",
-        "cue": "高处往下"
-      },
-      {
-        "code": "5",
-        "name": "阴去（含阴上）",
-        "value": "34",
-        "cue": "由中往上"
-      },
-      {
-        "code": "6",
-        "name": "阳舒",
-        "value": "23",
-        "cue": "较低往上"
-      },
-      {
-        "code": "7",
-        "name": "阴入",
-        "value": "55",
-        "cue": "较高、短收"
-      },
-      {
-        "code": "8",
-        "name": "阳入",
-        "value": "12",
-        "cue": "较低、短收"
-      }
-    ],
     "examples": [
       {
         "kanji": "顔",

@@ -79,7 +79,6 @@
     if (!reading) return '';
     return '<span class="sh-reading' + (compact ? ' compact' : '') + '">' +
       '<span class="sh-pron"><span class="pron-label">沪语</span> <strong>' + esc(reading.spelling) + '</strong><span class="ipa"> /' + esc(reading.ipa) + '/</span></span>' +
-      '<span class="sh-tone"><span class="pron-label">' + esc(reading.toneLabel) + '</span> <b class="tone-value">' + esc(reading.tone) + '</b><span class="tone-desc">' + esc(reading.toneDetail) + '</span></span>' +
       (!compact && reading.note ? '<span class="reading-note">' + esc(reading.note) + '</span>' : '') + '</span>';
   }
   function renderNavigation() {
@@ -94,7 +93,7 @@
           : '<div class="lesson-link planned">' + body + '</div>';
       }).join('') + '</div>';
 
-    var items = [{id:'intro', name:current === '01' ? '认识假名' : '本课导读'}, {id:'tones',name:'沪语声调与日语高低音'}, {id:'chart', name:'本课假名'}];
+    var items = [{id:'intro', name:current === '01' ? '认识假名' : '本课导读'}, {id:'tones',name:'日语的高低音'}, {id:'chart', name:'本课假名'}];
     chapter.rows.forEach(function (r) { items.push({id:r.id, name:r.name + '：' + r.heading}); });
     if (extra) items.push({id:extra.id, name:extra.name + '：' + extra.heading});
     items = items.concat([{id:'shanghai',name:'拼读上海话'},{id:'japanese',name:'拼读日语词'},{id:'practice',name:'来试试'}]);
@@ -106,7 +105,7 @@
     return '<section class="hero" id="intro"><div class="lesson-chip">第 ' + esc(Number(current)) + ' 课</div>' +
       '<h1>' + esc(chapter.title) + '</h1><p class="hero-subtitle" lang="ja">' + esc(chapter.subtitle) + '</p>' +
       '<p class="hero-headline">' + esc(chapter.headline) + '</p><p class="hero-lead">' + esc(chapter.lead) +
-      '</p><div class="hero-meta"><span class="meta-chip">' + soundCount + ' 个新假名</span><span class="meta-chip">初学者</span><span class="meta-chip">沪语近音 · 日语发音</span><span class="meta-chip reviewed">发音与音调校订版</span></div></section>';
+      '</p><div class="hero-meta"><span class="meta-chip">' + soundCount + ' 个新假名</span><span class="meta-chip">初学者</span><span class="meta-chip">沪语近音 · 日语发音</span><span class="meta-chip reviewed">发音校订版</span></div></section>';
   }
   function renderIntro() {
     if (chapter.introNotes) {
@@ -116,20 +115,16 @@
     return '<section class="lesson-section" aria-labelledby="intro-title"><h2 id="intro-title">侬先晓得三件事</h2><div class="intro-notes">' +
       '<div class="note-card"><div class="mini-title">一、平假名和片假名</div><p>日语的 <span lang="ja">あ</span> 和 <span lang="ja">ア</span> 看起来不一样，读音却相同。平假名常用来书写日语，片假名常用于外来语等。本教材用片假名来给上海话做近音标记。</p></div>' +
       '<div class="note-card"><div class="mini-title">二、一个基本假名，一拍</div><p>今天的十个假名都各占一拍。念 <span lang="ja">あ・い・う・え・お</span> 时，可以一边轻拍桌面一边念。以后再慢慢学习小「っ」、长音和其他特殊读音。</p></div>' +
-      '<div class="note-card wide"><div class="mini-title">三、沪语是助记，不是标准答案</div><p>教材里的汉字请念上海话，千万不要念成普通话。上海话也分新老派、地区和家庭口音；近音不一定完全相同。学习日语时，不要将沪语的声调一并照搬过去。</p></div>' +
+      '<div class="note-card wide"><div class="mini-title">三、沪语是助记，不是标准答案</div><p>教材里的汉字请念上海话，千万不要念成普通话。上海话也分新老派、地区和家庭口音；近音不一定完全相同。</p></div>' +
       '</div></section>';
   }
   function renderToneGuide() {
     var g = book.toneGuide;
     if (!g) return '';
-    return '<section class="lesson-section tone-section" id="tones"><h2>沪语的声调，日语的高低音</h2><p class="section-lead">念一个上海话汉字时，本来就有声调；几个字连起来，调子也会变。日语的假名本身不带固定词调，高低音要放到词里记。两套系统分开，不要把数字混在一起。</p>' +
-      '<div class="tone-grid"><div class="tone-panel"><h3>上海闲话 · 单字和连读</h3><p>本教材以市区中派的记录为参照，同时注明常见异读。数字 1、5、6、7、8 是沪语拼音调类。调值中 5 最高、1 最低；53 就是从较高往下念。它们是相对值，不是普通话拼音的声调号。</p>' +
-      '<details class="tone-key"' + (current === '01' ? ' open' : '') + '><summary>沪语单字参考调表</summary><div class="tone-key-table">' +
-      g.shanghaiTones.map(function(t){return '<div><span class="tone-code">' + esc(t.code) + '</span><span>' + esc(t.name) + '</span><b>' + esc(t.value) + '</b><small>' + esc(t.cue) + '</small></div>';}).join('') +
-      '</div></details><p class="tone-foot"><b>例如哥哥：</b>哥单读参考 53；作为整词，词典记作 ku ku，55 · 21。卡片分别写单字调或连读参考调。连读调会随词组、语气和口音变，不等于每个字挨个念本调。</p></div>' +
-      '<div class="tone-panel"><h3>日语 · 东京式高低音</h3><p>0 表示词没有下降点；1 表示第一拍之后下降；2 表示第二拍之后下降，以此类推。这里的高、低是相对音高，不要靠加重、拖长来代替。</p>' +
+    return '<section class="lesson-section tone-section" id="tones"><h2>日语的高低音</h2><p class="section-lead">单个假名没有固定的词调，日语的高低音要放到词里记。</p>' +
+      '<div class="tone-panel"><h3>东京式高低音</h3><p>0 表示词没有下降点；1 表示第一拍之后下降；2 表示第二拍之后下降，以此类推。这里的高、低是相对音高，不要靠加重、拖长来代替。</p>' +
       '<div class="tone-examples">' + g.examples.map(function(w){return '<div class="tone-example"><strong lang="ja">' + esc(w.kanji) + '</strong><span>' + esc(w.meaning) + '</span>' + pitchGraph(w.kana,w.accent,true,'') + '</div>';}).join('') +
-      '</div><p class="tone-foot"><b>看淡色的が：</b>它只是用来展示接助词后的高度，并不是词的一部分。顔⓪、家②单念都可以是低高；只有接助词时才容易区别。句子语气和个别词的调型也会变化。</p></div></div></section>';
+      '</div><p class="tone-foot"><b>看淡色的が：</b>它只是用来展示接助词后的高度，并不是词的一部分。顔⓪、家②单念都可以是低高；只有接助词时才容易区别。句子语气和个别词的调型也会变化。</p></div></section>';
   }
   function renderChart() {
     return '<section class="lesson-section" id="chart"><h2>今天的五十音图</h2><p class="section-lead">' + esc(chapter.chartLead || (chapter.rows.length + ' 行，' + soundCount + ' 个声音。点击表里的假名，可以跳到对应的发音讲解。')) + '</p>' +
@@ -189,7 +184,7 @@
       '</p></div>' + listenButton(r.nasalExamples ? r.nasalExamples.map(function(n){return n.speak;}).join('、') : r.drill.sequence.join('、'), '设备朗读', r.drill.sequence.join('、')) + '</div></section>';
   }
   function renderShanghai() {
-    return '<section class="lesson-section" id="shanghai"><h2>试试看：用假名拼上海话</h2><p class="section-lead">片假名旁的「≈」表示借音，不是标准沪语转写。每张卡列出已经查证的沪语原音和声调；看单字调时按一个字念，看连读调时要连成一个词。不同口音、语气仍有变化。</p>' +
+    return '<section class="lesson-section" id="shanghai"><h2>试试看：用假名拼上海话</h2><p class="section-lead">片假名旁的「≈」表示借音，不是标准沪语转写。每张卡列出沪语拼音、参考音值和需要调整的发音动作。侬可以按自己的上海话口音来体会。</p>' +
       '<div class="play-top"><span class="eyebrow" style="margin:0">沪语拼读卡</span><button type="button" id="flash-toggle" class="outline-button" aria-pressed="false">遮住注音，练一遍</button></div><div class="flash-grid" id="flash-grid"></div></section>';
   }
   function renderFlash() {
@@ -206,15 +201,15 @@
     toggle.setAttribute('aria-pressed', String(hideFlash));
   }
   function renderJapanese() {
-    return '<section class="lesson-section" id="japanese"><h2>反过来念真的日语</h2><p class="section-lead">每个词的假名、词义以及东京式高低音分别列出。点「查证」看出处。图中的淡色が是示意接助词时的音高；沪语提示只借单个音，不是整词翻译，更不能照搬沪语声调。带 * 的沪语例字要改用日语う的口型。</p>' +
+    return '<section class="lesson-section" id="japanese"><h2>反过来念真的日语</h2><p class="section-lead">每个词的假名、词义以及东京式高低音分别列出。图中的淡色が是示意接助词时的音高；沪语提示只借单个音，不是整词翻译。带 * 的沪语例字要改用日语う的口型。</p>' +
       '<div class="word-pron-note"><strong>听上去少了一个音？</strong> 日语的い、う在清音之间、某些词尾会轻到几乎听不见，例如くつ、あした、ひと。这不是另加促音，也不是少了一拍。高低音图表示基本词调，不是实际声波。</div>' +
       '<div class="table-wrap"><table class="word-table"><thead><tr><th scope="col">日语／东京式高低音</th><th scope="col">意思</th><th scope="col">沪语近音提示</th><th scope="col">设备朗读</th></tr></thead><tbody>' +
       chapter.japanese.map(function (w) {
         return '<tr><td class="word-reading"><span class="reading" lang="ja">' + esc(w.kana) + '</span><span class="kanji" lang="ja">' + esc(w.kanji) + '</span><div class="word-accents">' +
           (w.accent || []).map(function(n,i){return pitchGraph(w.kana,n,!(w.accentLabels && w.accentLabels[i] === '时间副词'),w.accentLabels && w.accentLabels[i]);}).join('') +
-          '</div>' + (w.accentNote ? '<span class="accent-note">' + esc(w.accentNote) + '</span>' : '') + '<a class="pron-source" href="' + esc(w.accentSource) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(w.kanji + '的读音与调型参考') + '">查证</a></td><td class="word-meaning">' +
+          '</div>' + (w.accentNote ? '<span class="accent-note">' + esc(w.accentNote) + '</span>' : '') + '</td><td class="word-meaning">' +
           esc(w.meaning) + '</td><td class="mnemonic">' + esc(w.mnemonic) + '</td><td class="word-listen">' + listenButton(w.speakText || w.kana, '听', w.kana) + '</td></tr>';
-      }).join('') + '</tbody></table></div><p class="section-lead" style="margin:12px 0 0;font-size:14px">朗读使用设备自带日语合成语音（并非真人词典录音），同音词、多音字有时会被引擎读成其他读法或音调。表中假名与已核对的高低音是学习依据；需要标准语音时请使用参考资料中的日语发音练习、官方音频。</p></section>';
+      }).join('') + '</tbody></table></div><p class="section-lead" style="margin:12px 0 0;font-size:14px">朗读使用设备自带日语合成语音，并非真人录音。若合成音频与表中假名、高低音有差异，请以表中读法为准。</p></section>';
   }
   function renderPractice() {
     return '<section class="lesson-section" id="practice"><h2>侬记得多少？</h2><p class="section-lead">' + chapter.quiz.length + ' 道小题，试试今天的新假名。做错也不要紧，答案会说明为什么。</p><div class="quiz-panel" id="quiz-panel" aria-live="polite"></div></section>';
@@ -261,25 +256,10 @@
     btn.setAttribute('aria-pressed', String(done));
     btn.classList.toggle('done', done);
   }
-  function renderSources() {
-    var entries = new Map();
-    function addReading(r) { if (r && r.source) entries.set(r.term,r.source); }
-    chapter.rows.forEach(function(r){r.sounds.filter(Boolean).forEach(function(s){addReading(s.shReading);});});
-    chapter.shanghai.forEach(function(f){addReading(f.shReading);});
-    if (extra && extra.compareNotes) extra.compareNotes.forEach(function(n){addReading(n.reading);});
-    (chapter.extraLookups || []).forEach(function(pair){entries.set(pair[0],pair[1]);});
-    return '<details class="sources"><summary>注音说明与参考资料 · 发音查证</summary><p>' + esc(book.edition || '') + '。沪语的拼音、音值、参考调取自所列市区词条及音系资料，未将片假名当作精确沪语注音。拼音只取指定词义和异读；调值是参考，非本教材实测录音。东京式词调在词表逐个提供出处。</p><ul>' +
-      chapter.sources.map(function (s) {
-        return '<li><a target="_blank" rel="noopener noreferrer" href="' + esc(s.url) + '">' + esc(s.title) + '</a> — ' + esc(s.note) + '</li>';
-      }).join('') + '</ul><h3 class="source-subhead">沪语例字与例词逐条查音</h3><div class="lookup-links">' +
-      Array.from(entries.entries()).map(function(pair){return '<a target="_blank" rel="noopener noreferrer" href="' + esc(pair[1]) + '">' + esc(pair[0]) + '</a>';}).join('') +
-      '</div><p>词条为字音、参考调的查证入口，并不限于上海一种读音；请选择 Shanghai / 吴语·上海部分。教材与练习不依赖这些网站在线加载。</p></details>';
-  }
-
   document.title = chapter.title + ' · 阿拉の日本語';
   renderNavigation();
   content.innerHTML = renderHero() + renderIntro() + renderToneGuide() + renderChart() + chapter.rows.map(renderRow).join('') + (extra ? renderRow(extra) : '') +
-    renderShanghai() + renderJapanese() + renderPractice() + renderFinish() + renderSources();
+    renderShanghai() + renderJapanese() + renderPractice() + renderFinish();
   renderChartCells(); renderFlash(); renderQuiz(); renderCompleteButton();
 
   var toastTimer;
