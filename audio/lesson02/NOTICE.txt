@@ -1,0 +1,18 @@
+Japanese pronunciation recordings — lesson 02
+
+Files:
+  shita.mp3   — 下【した】.mp3 (the underneath / below)
+  ashita.mp3  — 明日【あした】.mp3 (tomorrow)
+
+Audio recordings by Tofugu and WaniKani.
+Upstream project: Japanese vocabulary pronunciation audio brought to you by WaniKani and Tofugu.
+Source: https://github.com/tofugu/japanese-vocabulary-pronunciation-audio
+Original files:
+https://github.com/tofugu/japanese-vocabulary-pronunciation-audio/blob/master/lib/mp3/%E4%B8%8B%E3%80%90%E3%81%97%E3%81%9F%E3%80%91.mp3
+https://github.com/tofugu/japanese-vocabulary-pronunciation-audio/blob/master/lib/mp3/%E6%98%8E%E6%97%A5%E3%80%90%E3%81%82%E3%81%97%E3%81%9F%E3%80%91.mp3
+
+License: Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+The complete upstream license is included as LICENSE.txt in this directory.
+Changes: files are renamed for straightforward static hosting; the audio bytes are unmodified.
+The license notice applies to these audio recordings, not to the independently authored lesson text.

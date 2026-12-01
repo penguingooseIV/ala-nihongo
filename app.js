@@ -12,6 +12,7 @@
   var mode = 'both';
   var quizIndex = 0, quizScore = 0, chosen = null, quizFinished = false;
   var hideFlash = false, flashVisible = new Set();
+  var activeRecording = null;
   var speaker = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>';
 
   function esc(value) {
@@ -31,6 +32,9 @@
   if (!completed || typeof completed !== 'object') completed = {};
   function listenButton(speechText, caption, spokenReading) {
     return '<button class="listen" type="button" data-speak="' + esc(speechText) + '" aria-label="设备日语朗读：' + esc(spokenReading || speechText) + '" title="设备合成语音，仅辅助听音；词的高低音以本课图示和词典为准">' + speaker + '<span>' + esc(caption || '设备朗读') + '</span></button>';
+  }
+  function recordedButton(word) {
+    return '<button class="listen" type="button" data-audio="' + esc(word.audioFile) + '" aria-label="真人录音：' + esc(word.kana) + '" title="播放本地真人录音，不使用设备合成语音">' + speaker + '<span>听录音</span></button>';
   }
   // A kana is usually one mora. Small vowel/y kana belong to the preceding
   // mora, but っ、ん and ー each occupy a separate mora.
@@ -201,15 +205,19 @@
     toggle.setAttribute('aria-pressed', String(hideFlash));
   }
   function renderJapanese() {
+    var hasRecordings = chapter.japanese.some(function (w) { return !!w.audioFile; });
     return '<section class="lesson-section" id="japanese"><h2>反过来念真的日语</h2><p class="section-lead">每个词的假名、词义以及东京式高低音分别列出。图中的淡色が是示意接助词时的音高；沪语提示只借单个音，不是整词翻译。带 * 的沪语例字要改用日语う的口型。</p>' +
-      '<div class="word-pron-note"><strong>听上去少了一个音？</strong> 日语的い、う在清音之间、某些词尾会轻到几乎听不见，例如くつ、あした、ひと。这不是另加促音，也不是少了一拍。高低音图表示基本词调，不是实际声波。</div>' +
-      '<div class="table-wrap"><table class="word-table"><thead><tr><th scope="col">日语／东京式高低音</th><th scope="col">意思</th><th scope="col">沪语近音提示</th><th scope="col">设备朗读</th></tr></thead><tbody>' +
+      '<div class="word-pron-note"><strong>听上去少了一个音？</strong> 日语的い、う在清音之间、某些词尾会轻到几乎听不见，例如くつ、した、あした、ひと。这不是另加促音，也不是少了一拍。高低音图表示基本词调，不是实际声波。</div>' +
+      '<div class="table-wrap"><table class="word-table"><thead><tr><th scope="col">日语／东京式高低音</th><th scope="col">意思</th><th scope="col">沪语近音提示</th><th scope="col">' + (hasRecordings ? '朗读' : '设备朗读') + '</th></tr></thead><tbody>' +
       chapter.japanese.map(function (w) {
         return '<tr><td class="word-reading"><span class="reading" lang="ja">' + esc(w.kana) + '</span><span class="kanji" lang="ja">' + esc(w.kanji) + '</span><div class="word-accents">' +
           (w.accent || []).map(function(n,i){return pitchGraph(w.kana,n,!(w.accentLabels && w.accentLabels[i] === '时间副词'),w.accentLabels && w.accentLabels[i]);}).join('') +
           '</div>' + (w.accentNote ? '<span class="accent-note">' + esc(w.accentNote) + '</span>' : '') + '</td><td class="word-meaning">' +
-          esc(w.meaning) + '</td><td class="mnemonic">' + esc(w.mnemonic) + '</td><td class="word-listen">' + listenButton(w.speakText || w.kana, '听', w.kana) + '</td></tr>';
-      }).join('') + '</tbody></table></div><p class="section-lead" style="margin:12px 0 0;font-size:14px">朗读使用设备自带日语合成语音，并非真人录音。若合成音频与表中假名、高低音有差异，请以表中读法为准。</p></section>';
+          esc(w.meaning) + '</td><td class="mnemonic">' + esc(w.mnemonic) + '</td><td class="word-listen">' +
+          (w.audioFile ? recordedButton(w) : listenButton(w.speakText || w.kana, '听', w.kana)) + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="section-lead" style="margin:12px 0 0;font-size:14px">' +
+      (hasRecordings ? '标有「听录音」的单词使用本地真人录音（Tofugu 与 WaniKani，CC BY-SA 4.0，版权说明位于 audio/lesson02/NOTICE.txt）。其余单词使用设备合成日语语音。' : '朗读使用设备自带日语合成语音，并非真人录音。') +
+      '若合成音频与表中假名、高低音有差异，请以表中读法为准。</p></section>';
   }
   function renderPractice() {
     return '<section class="lesson-section" id="practice"><h2>侬记得多少？</h2><p class="section-lead">' + chapter.quiz.length + ' 道小题，试试今天的新假名。做错也不要紧，答案会说明为什么。</p><div class="quiz-panel" id="quiz-panel" aria-live="polite"></div></section>';
@@ -280,7 +288,42 @@
     updateVoices();
     window.speechSynthesis.addEventListener('voiceschanged', updateVoices);
   }
+  function stopRecording() {
+    var previous = activeRecording;
+    activeRecording = null;
+    if (!previous) return;
+    previous.pause();
+    try { previous.currentTime = 0; } catch (_) {}
+  }
+  function playRecording(path) {
+    stopRecording();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (typeof window.Audio !== 'function') {
+      toast('此浏览器暂不支持音频播放。'); return;
+    }
+    var previousPlayer = document.getElementById('word-recording-player');
+    if (previousPlayer) previousPlayer.remove();
+    var player = new window.Audio(path);
+    player.id = 'word-recording-player';
+    player.hidden = true;
+    document.body.appendChild(player);
+    activeRecording = player;
+    function fail() {
+      if (activeRecording !== player) return;
+      activeRecording = null;
+      toast('录音暂未播放成功，请刷新页面后再试。');
+    }
+    player.addEventListener('error', fail, {once:true});
+    player.addEventListener('ended', function () {
+      if (activeRecording === player) activeRecording = null;
+    }, {once:true});
+    try {
+      var started = player.play();
+      if (started && typeof started.catch === 'function') started.catch(fail);
+    } catch (_) { fail(); }
+  }
   function speakJapanese(text) {
+    stopRecording();
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
       toast('此浏览器暂不支持日语朗读，可以继续看沪语注音练习。'); return;
     }
@@ -322,6 +365,8 @@
       renderChartCells();
     } else if (button.dataset.jump) {
       document.getElementById(button.dataset.jump).scrollIntoView({behavior:'smooth', block:'start'});
+    } else if (button.dataset.audio) {
+      playRecording(button.dataset.audio);
     } else if (button.dataset.speak) {
       speakJapanese(button.dataset.speak);
     } else if (button.id === 'flash-toggle') {

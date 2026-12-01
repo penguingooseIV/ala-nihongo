@@ -909,7 +909,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "这里为独立的「下面」；有修饰成分时也会用②。",
-          "speakText": "した"
+          "audioFile": "audio/lesson02/shita.mp3"
         },
         {
           "kana": "そと",
@@ -964,12 +964,12 @@ window.ALA_TEXTBOOK = {
             3,
             0
           ],
-          "accentNote": "名词③；作时间副词常⓪。",
-          "speakText": "あした",
+          "accentNote": "名词③；作时间副词常⓪。单独念词时两型都是低—高—高，接助词后才能区别下降点。",
           "accentLabels": [
             "名词",
             "时间副词"
-          ]
+          ],
+          "audioFile": "audio/lesson02/ashita.mp3"
         },
         {
           "kana": "ちかてつ",
