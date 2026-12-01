@@ -2,6 +2,7 @@
  * 阿拉の日本語 / 课文数据
  * 沪语近音只作发音助记；指定词境和读法，不同代际有差异。
  * shReading 为沪语拼音及参考音值；accent 为日语东京式下降点（0 表示无下降点）。
+ * audioFile 指向网站内的真实录音；audioContext 是可选的带助词例句录音。
  */
 window.ALA_TEXTBOOK = {
   "coursePlan": [
@@ -80,7 +81,8 @@ window.ALA_TEXTBOOK = {
                 "ipa": "a",
                 "note": "这里只取没有喉塞尾的读法；另有短促收尾的 aq 等读法。"
               },
-              "chartExample": "阿（a 读法）"
+              "chartExample": "阿（a 读法）",
+              "audioFile": "audio/kana/a.mp3"
             },
             {
               "hira": "い",
@@ -98,7 +100,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "i",
                 "ipa": "i",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/i.mp3"
             },
             {
               "hira": "う",
@@ -116,7 +119,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "u",
                 "ipa": "u",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/u.mp3"
             },
             {
               "hira": "え",
@@ -134,7 +138,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "e",
                 "ipa": "e",
                 "note": "实际元音可能稍开。"
-              }
+              },
+              "audioFile": "audio/kana/e.mp3"
             },
             {
               "hira": "お",
@@ -153,7 +158,8 @@ window.ALA_TEXTBOOK = {
                 "ipa": "ko",
                 "note": "这里使用西瓜里的 ko 读法；字表也收 kua。"
               },
-              "chartExample": "瓜去 k"
+              "chartExample": "瓜去 k",
+              "audioFile": "audio/kana/o.mp3"
             }
           ],
           "drill": {
@@ -165,7 +171,8 @@ window.ALA_TEXTBOOK = {
               "お"
             ],
             "cue": "阿（a） · 衣 · 乌（改口型） · 爱 · 瓜去 k",
-            "description": "慢慢念一遍，再稍微快一点。注意是五个独立的声音，每个各一拍。"
+            "description": "慢慢念一遍，再稍微快一点。注意是五个独立的声音，每个各一拍。",
+            "audioFile": "audio/rows/a-row.mp3"
           }
         },
         {
@@ -191,7 +198,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "ka",
                 "ipa": "ka",
                 "note": "取「价钿」里的 ka；另有 cia 读法。"
-              }
+              },
+              "audioFile": "audio/kana/ka.mp3"
             },
             {
               "hira": "き",
@@ -204,7 +212,8 @@ window.ALA_TEXTBOOK = {
               "description": "先做 k 的动作，再接上 i。由于 i 的舌位较靠前，起音也会稍微变软，但依然是塞音 k，不是一个带长摩擦声的塞擦音。",
               "tip": "上海话鸡是 ci（tɕi），更接近下一课的ち；它不是き。不要为了给每一格找汉字而硬把鸡配给き。",
               "ipaJa": "[kʲi]",
-              "shReading": null
+              "shReading": null,
+              "audioFile": "audio/kana/ki.mp3"
             },
             {
               "hira": "く",
@@ -222,7 +231,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "ku",
                 "ipa": "ku",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/ku.mp3"
             },
             {
               "hira": "け",
@@ -240,7 +250,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "ke",
                 "ipa": "ke",
                 "note": "有些口音的 e 更接近 ɛ。"
-              }
+              },
+              "audioFile": "audio/kana/ke.mp3"
             },
             {
               "hira": "こ",
@@ -258,7 +269,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "ko",
                 "ipa": "ko",
                 "note": "这里使用西瓜里的 ko 读法；字表也收 kua。"
-              }
+              },
+              "audioFile": "audio/kana/ko.mp3"
             }
           ],
           "drill": {
@@ -270,7 +282,8 @@ window.ALA_TEXTBOOK = {
               "こ"
             ],
             "cue": "价 · k＋い · 哥（改口型） · 盖 · 瓜",
-            "description": "把每个元音前都加上同一个 k。特别留心き：只换元音，不换成鸡的声母。"
+            "description": "把每个元音前都加上同一个 k。特别留心き：只换元音，不换成鸡的声母。",
+            "audioFile": "audio/rows/ka-row.mp3"
           }
         }
       ],
@@ -358,7 +371,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "愛"
+          "audioFile": "audio/words/ai.mp3"
         },
         {
           "kana": "いえ",
@@ -369,7 +382,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "家"
+          "audioFile": "audio/words/ie.mp3"
         },
         {
           "kana": "あお",
@@ -380,7 +393,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "青"
+          "audioFile": "audio/words/ao.mp3"
         },
         {
           "kana": "かお",
@@ -391,19 +404,18 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "顔"
+          "audioFile": "audio/words/kao.mp3"
         },
         {
-          "kana": "くく",
-          "kanji": "九九",
-          "meaning": "九九乘法表",
-          "mnemonic": "哥*・哥*",
+          "kana": "くき",
+          "kanji": "茎",
+          "meaning": "（植物的）茎",
+          "mnemonic": "哥*・き单独练",
           "accent": [
-            1,
             2
           ],
-          "accentNote": "辞书收两种调型。",
-          "speakText": "九九"
+          "accentNote": "く的元音有时会念得很轻。",
+          "audioFile": "audio/words/kuki.mp3"
         },
         {
           "kana": "こえ",
@@ -414,7 +426,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "声"
+          "audioFile": "audio/words/koe.mp3"
         },
         {
           "kana": "いけ",
@@ -425,7 +437,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "池"
+          "audioFile": "audio/words/ike.mp3"
         },
         {
           "kana": "えき",
@@ -436,7 +448,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "駅"
+          "audioFile": "audio/words/eki.mp3"
         }
       ],
       "quiz": [
@@ -519,6 +531,20 @@ window.ALA_TEXTBOOK = {
           "body": "我们借上海话来找到熟悉的嘴巴动作，遇到不同的声音就单独练。日语词的高低音请看词汇表里的示意图。",
           "wide": true
         }
+      ],
+      "readingExtras": [
+        {
+          "kana": "くく",
+          "kanji": "九九",
+          "meaning": "九九乘法表",
+          "mnemonic": "哥*・哥*",
+          "accent": [
+            1,
+            2
+          ],
+          "accentNote": "辞书收两种调型。",
+          "reason": "录音待补"
+        }
       ]
     },
     "02": {
@@ -567,7 +593,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "sa",
                 "ipa": "sa",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/sa.mp3"
             },
             {
               "hira": "し",
@@ -585,7 +612,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "shi",
                 "ipa": "ɕi",
                 "note": "取不分尖团的常见市区读法；部分口音另有差异。"
-              }
+              },
+              "audioFile": "audio/kana/shi.mp3"
             },
             {
               "hira": "す",
@@ -603,7 +631,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "su",
                 "ipa": "su",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/su.mp3"
             },
             {
               "hira": "せ",
@@ -621,7 +650,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "se",
                 "ipa": "se",
                 "note": "部分口音元音更开，接近 ɛ。"
-              }
+              },
+              "audioFile": "audio/kana/se.mp3"
             },
             {
               "hira": "そ",
@@ -640,7 +670,8 @@ window.ALA_TEXTBOOK = {
                 "ipa": "so",
                 "note": "限定「沙子」「沙发」的 so 读法；另有 sa。"
               },
-              "chartExample": "沙（so）"
+              "chartExample": "沙（so）",
+              "audioFile": "audio/kana/so.mp3"
             }
           ],
           "drill": {
@@ -652,7 +683,8 @@ window.ALA_TEXTBOOK = {
               "そ"
             ],
             "cue": "啥 · 西 · 苏（改 u） · 三（调 e） · 沙（so）",
-            "description": "先照沪语例字找声音，然后再念日语。特别比较「す」和「そ」的口型。"
+            "description": "先照沪语例字找声音，然后再念日语。特别比较「す」和「そ」的口型。",
+            "audioFile": "audio/rows/sa-row.mp3"
           }
         },
         {
@@ -679,7 +711,8 @@ window.ALA_TEXTBOOK = {
                 "ipa": "ta",
                 "note": "选「海带」里有资料支持的 ta 读法；字表另有 te。"
               },
-              "chartExample": "带（ta）"
+              "chartExample": "带（ta）",
+              "audioFile": "audio/kana/ta.mp3"
             },
             {
               "hira": "ち",
@@ -697,7 +730,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "ci",
                 "ipa": "tɕi",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/chi.mp3"
             },
             {
               "hira": "つ",
@@ -715,7 +749,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "tsu",
                 "ipa": "tsu",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/tsu.mp3"
             },
             {
               "hira": "て",
@@ -733,7 +768,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "te",
                 "ipa": "te",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/te.mp3"
             },
             {
               "hira": "と",
@@ -751,7 +787,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "tau",
                 "ipa": "tɔ",
                 "note": "韵母 ɔ 比日语 お 更开；不是完全同音。"
-              }
+              },
+              "audioFile": "audio/kana/to.mp3"
             }
           ],
           "drill": {
@@ -763,7 +800,8 @@ window.ALA_TEXTBOOK = {
               "と"
             ],
             "cue": "带（ta） · 鸡 · 做（改 u） · 对 · 到（调 o）",
-            "description": "念一遍，再单独比较 き・ち 和 す・つ。动作不同，不能只看罗马字去猜。"
+            "description": "念一遍，再单独比较 き・ち 和 す・つ。动作不同，不能只看罗马字去猜。",
+            "audioFile": "audio/rows/ta-row.mp3"
           }
         }
       ],
@@ -875,7 +913,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "傘"
+          "audioFile": "audio/words/kasa.mp3"
         },
         {
           "kana": "すし",
@@ -887,7 +925,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "常用②，日本国际交流基金教材标②；亦有①。",
-          "speakText": "寿司"
+          "audioFile": "audio/words/sushi.mp3"
         },
         {
           "kana": "さけ",
@@ -897,8 +935,8 @@ window.ALA_TEXTBOOK = {
           "accent": [
             0
           ],
-          "accentNote": "",
-          "speakText": "酒"
+          "accentNote": "平板型。录音摘自真人例句，所读是酒，不是鲑鱼「鮭」。",
+          "audioFile": "audio/words/sake.mp3"
         },
         {
           "kana": "した",
@@ -920,7 +958,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "外"
+          "audioFile": "audio/words/soto.mp3"
         },
         {
           "kana": "たこ",
@@ -931,7 +969,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "たこ"
+          "audioFile": "audio/words/tako.mp3"
         },
         {
           "kana": "くつ",
@@ -942,7 +980,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "靴"
+          "audioFile": "audio/words/kutsu.mp3"
         },
         {
           "kana": "つくえ",
@@ -953,7 +991,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "机"
+          "audioFile": "audio/words/tsukue.mp3"
         },
         {
           "kana": "あした",
@@ -980,7 +1018,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "地下鉄"
+          "audioFile": "audio/words/chikatetsu.mp3"
         },
         {
           "kana": "せかい",
@@ -991,7 +1029,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "世界"
+          "audioFile": "audio/words/sekai.mp3"
         }
       ],
       "quiz": [
@@ -1108,7 +1146,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "na",
                 "ipa": "na",
                 "note": "取牛奶的奶；并不取其他文白读法。"
-              }
+              },
+              "audioFile": "audio/kana/na.mp3"
             },
             {
               "hira": "に",
@@ -1126,7 +1165,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "gni",
                 "ipa": "n̠ʲi",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/ni.mp3"
             },
             {
               "hira": "ぬ",
@@ -1144,7 +1184,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "nu",
                 "ipa": "nu",
                 "note": "取「糯米」里的 nu 读法。"
-              }
+              },
+              "audioFile": "audio/kana/nu.mp3"
             },
             {
               "hira": "ね",
@@ -1162,7 +1203,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "ne",
                 "ipa": "ne",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/ne.mp3"
             },
             {
               "hira": "の",
@@ -1181,7 +1223,8 @@ window.ALA_TEXTBOOK = {
                 "ipa": "no",
                 "note": "另一读法为 na。"
               },
-              "chartExample": "挪（no）"
+              "chartExample": "挪（no）",
+              "audioFile": "audio/kana/no.mp3"
             }
           ],
           "drill": {
@@ -1193,7 +1236,8 @@ window.ALA_TEXTBOOK = {
               "の"
             ],
             "cue": "奶 · 年 · 糯（改 u） · 内 · 挪（no 读法）",
-            "description": "让鼻音只在开头出现，然后接元音；暂时不念带鼻尾的整个侬。"
+            "description": "让鼻音只在开头出现，然后接元音；暂时不念带鼻尾的整个侬。",
+            "audioFile": "audio/rows/na-row.mp3"
           }
         },
         {
@@ -1219,7 +1263,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "ha",
                 "ipa": "ha",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/ha.mp3"
             },
             {
               "hira": "ひ",
@@ -1232,7 +1277,8 @@ window.ALA_TEXTBOOK = {
               "description": "先准备念い，再在舌面与硬腭之间轻轻呼气，形成清擦音。声音不像し那样集中而尖，也不必使劲擦。",
               "tip": "沪语盐读 yi（带浊气声），西是 ɕi，二者都不是 [ç]＋i。不要硬给日语ひ找上海话同音字。",
               "ipaJa": "[çi]",
-              "shReading": null
+              "shReading": null,
+              "audioFile": "audio/kana/hi.mp3"
             },
             {
               "hira": "ふ",
@@ -1250,7 +1296,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "fu",
                 "ipa": "fu",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/fu.mp3"
             },
             {
               "hira": "へ",
@@ -1268,7 +1315,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "he",
                 "ipa": "he",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/he.mp3"
             },
             {
               "hira": "ほ",
@@ -1287,7 +1335,8 @@ window.ALA_TEXTBOOK = {
                 "ipa": "ho",
                 "note": "另有 hua 读法。"
               },
-              "chartExample": "花（ho）"
+              "chartExample": "花（ho）",
+              "audioFile": "audio/kana/ho.mp3"
             }
           ],
           "drill": {
@@ -1299,7 +1348,8 @@ window.ALA_TEXTBOOK = {
               "ほ"
             ],
             "cue": "蟹（近音） · hi · 付（双唇） · 海 · 花（ho）",
-            "description": "轻轻呼气。注意ひ是舌面的细气声，ふ是双唇吹气，两者都不是只换元音那么简单。"
+            "description": "轻轻呼气。注意ひ是舌面的细气声，ふ是双唇吹气，两者都不是只换元音那么简单。",
+            "audioFile": "audio/rows/ha-row.mp3"
           }
         }
       ],
@@ -1411,7 +1461,12 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "花"
+          "audioFile": "audio/words/hana-flower.mp3",
+          "audioContext": {
+            "audioFile": "audio/context/hana-flower.mp3",
+            "text": "花が高いです",
+            "kana": "はながたかいです"
+          }
         },
         {
           "kana": "ねこ",
@@ -1422,7 +1477,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "猫"
+          "audioFile": "audio/words/neko.mp3"
         },
         {
           "kana": "いぬ",
@@ -1433,7 +1488,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "犬"
+          "audioFile": "audio/words/inu.mp3"
         },
         {
           "kana": "ほし",
@@ -1444,7 +1499,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "星"
+          "audioFile": "audio/words/hoshi.mp3"
         },
         {
           "kana": "ふね",
@@ -1455,7 +1510,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "船"
+          "audioFile": "audio/words/fune.mp3"
         },
         {
           "kana": "ふく",
@@ -1466,7 +1521,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "服"
+          "audioFile": "audio/words/fuku.mp3"
         },
         {
           "kana": "なつ",
@@ -1477,7 +1532,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "夏"
+          "audioFile": "audio/words/natsu.mp3"
         },
         {
           "kana": "はし",
@@ -1487,8 +1542,13 @@ window.ALA_TEXTBOOK = {
           "accent": [
             1
           ],
-          "accentNote": "",
-          "speakText": "箸"
+          "accentNote": "注意是筷子的头高型。录音摘自实际例句，另可听带助词的完整例句。",
+          "audioFile": "audio/words/hashi-chopsticks.mp3",
+          "audioContext": {
+            "audioFile": "audio/context/hashi-chopsticks.mp3",
+            "text": "箸が長いです",
+            "kana": "はしがながいです"
+          }
         },
         {
           "kana": "ひと",
@@ -1499,7 +1559,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "这里指单独的「人」；前面有修饰语时亦可②。",
-          "speakText": "ひと"
+          "audioFile": "audio/words/hito.mp3"
         },
         {
           "kana": "にし",
@@ -1510,7 +1570,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "西"
+          "audioFile": "audio/words/nishi.mp3"
         },
         {
           "kana": "はな",
@@ -1520,8 +1580,13 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "鼻",
-          "mnemonic": "蟹（轻h）・奶"
+          "mnemonic": "蟹（轻h）・奶",
+          "audioFile": "audio/words/hana-nose.mp3",
+          "audioContext": {
+            "audioFile": "audio/context/hana-nose.mp3",
+            "text": "鼻が高いです",
+            "kana": "はながたかいです"
+          }
         },
         {
           "kana": "はし",
@@ -1531,8 +1596,13 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "橋",
-          "mnemonic": "蟹（轻h）・西"
+          "mnemonic": "蟹（轻h）・西",
+          "audioFile": "audio/words/hashi-bridge.mp3",
+          "audioContext": {
+            "audioFile": "audio/context/hashi-bridge.mp3",
+            "text": "橋が長いです",
+            "kana": "はしがながいです"
+          }
         },
         {
           "kana": "はし",
@@ -1542,8 +1612,13 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "端",
-          "mnemonic": "蟹（轻h）・西"
+          "mnemonic": "蟹（轻h）・西",
+          "audioFile": "audio/words/hashi-edge.mp3",
+          "audioContext": {
+            "audioFile": "audio/context/hashi-edge.mp3",
+            "text": "端を持っています",
+            "kana": "はしをもっています"
+          }
         }
       ],
       "quiz": [
@@ -1672,7 +1747,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "ma",
                 "ipa": "ma",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/ma.mp3"
             },
             {
               "hira": "み",
@@ -1690,7 +1766,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "mi",
                 "ipa": "mi",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/mi.mp3"
             },
             {
               "hira": "む",
@@ -1708,7 +1785,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "mu",
                 "ipa": "mu",
                 "note": "限定「模仿」的 mu 读法。"
-              }
+              },
+              "audioFile": "audio/kana/mu.mp3"
             },
             {
               "hira": "め",
@@ -1726,7 +1804,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "me",
                 "ipa": "me",
                 "note": "这里指「很、颇」；部分口音带有紧喉起音。"
-              }
+              },
+              "audioFile": "audio/kana/me.mp3"
             },
             {
               "hira": "も",
@@ -1745,7 +1824,8 @@ window.ALA_TEXTBOOK = {
                 "ipa": "mo",
                 "note": "限定马路的 mo 读法；文读等还有 ma。"
               },
-              "chartExample": "马（mo）"
+              "chartExample": "马（mo）",
+              "audioFile": "audio/kana/mo.mp3"
             }
           ],
           "drill": {
@@ -1757,7 +1837,8 @@ window.ALA_TEXTBOOK = {
               "も"
             ],
             "cue": "买 · 米 · 模（改 u） · 蛮（很） · 马（mo）",
-            "description": "再念「ま・も、む・も」两组。口型一换，意思也可能跟着变。"
+            "description": "再念「ま・も、む・も」两组。口型一换，意思也可能跟着变。",
+            "audioFile": "audio/rows/ma-row.mp3"
           }
         },
         {
@@ -1784,7 +1865,8 @@ window.ALA_TEXTBOOK = {
                 "ipa": "ia",
                 "note": "取乌鸦里的 ia；另记有 o 的读法。"
               },
-              "chartExample": "鸦（ia）"
+              "chartExample": "鸦（ia）",
+              "audioFile": "audio/kana/ya.mp3"
             },
             null,
             {
@@ -1798,7 +1880,8 @@ window.ALA_TEXTBOOK = {
               "description": "从い的舌位立刻滑到日语う，只用一个拍子完成。嘴唇不要突然噘成一个很圆的形状。",
               "tip": "沪语雨是撮口元音 y 一类，有读 yeu（[ɦiɤ]）一类。二者都不是日语ゆ，更不能统一写作ユー来教学。",
               "ipaJa": "[jɯᵝ]",
-              "shReading": null
+              "shReading": null,
+              "audioFile": "audio/kana/yu.mp3"
             },
             null,
             {
@@ -1817,7 +1900,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "iau",
                 "ipa": "iɔ",
                 "note": "这里指「想要、需要」，不是其他词义；ɔ 比日语 お 开。"
-              }
+              },
+              "audioFile": "audio/kana/yo.mp3"
             }
           ],
           "drill": {
@@ -1827,7 +1911,8 @@ window.ALA_TEXTBOOK = {
               "よ"
             ],
             "cue": "鸦（ia） · yu（单独练） · 要（改 o）",
-            "description": "只有三格。先慢慢滑过去，熟练后每个假名都收成一拍。"
+            "description": "只有三格。先慢慢滑过去，熟练后每个假名都收成一拍。",
+            "audioFile": "audio/rows/ya-row.mp3"
           }
         },
         {
@@ -1853,7 +1938,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "la",
                 "ipa": "la",
                 "note": "限定没有短促收尾的 la；另有 laq，不能一概照搬。"
-              }
+              },
+              "audioFile": "audio/kana/ra.mp3"
             },
             {
               "hira": "り",
@@ -1871,7 +1957,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "li",
                 "ipa": "li",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/ri.mp3"
             },
             {
               "hira": "る",
@@ -1889,7 +1976,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "lu",
                 "ipa": "lu",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/ru.mp3"
             },
             {
               "hira": "れ",
@@ -1907,7 +1995,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "le",
                 "ipa": "le",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/re.mp3"
             },
             {
               "hira": "ろ",
@@ -1925,7 +2014,8 @@ window.ALA_TEXTBOOK = {
                 "spelling": "lau",
                 "ipa": "lɔ",
                 "note": ""
-              }
+              },
+              "audioFile": "audio/kana/ro.mp3"
             }
           ],
           "drill": {
@@ -1937,7 +2027,8 @@ window.ALA_TEXTBOOK = {
               "ろ"
             ],
             "cue": "拉（la） · 里 · 路 · 来 · 老（均需调整）",
-            "description": "一个音只弹一下舌尖。再试试「な・ら、に・り、ぬ・る」，听出鼻音和弹舌音的区别。"
+            "description": "一个音只弹一下舌尖。再试试「な・ら、に・り、ぬ・る」，听出鼻音和弹舌音的区别。",
+            "audioFile": "audio/rows/ra-row.mp3"
           }
         },
         {
@@ -1964,7 +2055,8 @@ window.ALA_TEXTBOOK = {
                 "ipa": "ua",
                 "note": "限定 ua 的读法；另有 hua。"
               },
-              "chartExample": "歪（ua）"
+              "chartExample": "歪（ua）",
+              "audioFile": "audio/kana/wa.mp3"
             },
             null,
             null,
@@ -1979,11 +2071,11 @@ window.ALA_TEXTBOOK = {
               "status": "与お同音",
               "description": "罗马字常写 wo，不过现代标准日语一般读 o，和お一样。写法与语法作用不同，发音不额外加 w。",
               "tip": "部分个别地区、歌唱或特意区分时能听到 wo，这里先学标准读法。",
-              "listenText": "お",
               "listenCaption": "听お（同音）",
               "ipaJa": "[o̞]",
               "shReading": null,
-              "chartExample": "同 お"
+              "chartExample": "同 お",
+              "audioFile": "audio/kana/o.mp3"
             }
           ],
           "drill": {
@@ -1992,7 +2084,8 @@ window.ALA_TEXTBOOK = {
               "を"
             ],
             "cue": "歪（仅 ua 读法） · お（与を同音）",
-            "description": "比较「あ・わ」：わ有一个很短的滑动。再念「お・を」：字形不同，现代标准读音一样。"
+            "description": "比较「あ・わ」：わ有一个很短的滑动。再念「お・を」：字形不同，现代标准读音一样。",
+            "audioFile": "audio/rows/wa-row.mp3"
           }
         }
       ],
@@ -2014,33 +2107,34 @@ window.ALA_TEXTBOOK = {
             "status": "按后续音变化",
             "description": "日语ん是特殊的一拍。罗马字 n 只是写法，不能规定它每次都念舌尖的 n。后面接ま时闭嘴发 m 类鼻音；接な、た等时舌尖靠前；接か时舌背靠后。词尾也不是所有人都用一个固定的 n 或 ng。",
             "tip": "要留出一拍鼻音的时间，但不要添加「恩」「嗯」这样的额外元音，也不要把沪语侬或心的鼻韵尾直接等同于它。跟着下面五组实际日语词练习。",
-            "listenText": "本",
             "listenCaption": "听「ほん」",
             "chartExample": "鼻音・一拍",
             "ipaJa": "/N/（随位置变化）",
-            "shReading": null
+            "shReading": null,
+            "audioFile": "audio/words/hon.mp3"
           }
         ],
         "drill": {
           "sequence": [
-            "さんま",
+            "ほんもの",
             "あんない",
             "きんこ",
             "ほんや",
             "ほん"
           ],
-          "cue": "さ・ん・ま ／ あ・ん・な・い ／ き・ん・こ ／ ほ・ん・や ／ ほ・ん",
-          "description": "听后面的音，再调整嘴巴位置。每个ん都留一拍；自然讲话的实际时长会有变化，不是要求一模一样长。"
+          "cue": "ほ・ん・も・の ／ あ・ん・な・い ／ き・ん・こ ／ ほ・ん・や ／ ほ・ん",
+          "description": "听后面的音，再调整嘴巴位置。每个ん都留一拍；自然讲话的实际时长会有变化，不是要求一模一样长。",
+          "audioFile": "audio/rows/nasal-words.mp3"
         },
         "nasalExamples": [
           {
-            "word": "さんま",
-            "kanji": "秋刀魚",
-            "beats": "さ・ん・ま",
+            "word": "ほんもの",
+            "kanji": "本物",
+            "beats": "ほ・ん・も・の",
             "sound": "[m]",
             "context": "ま、ぱ、ば行前",
-            "tip": "双唇闭合，保持鼻音；就像讲沪语「姆妈」时嘴唇闭着的姆（m̩）那种动作。没有额外元音。",
-            "speak": "秋刀魚"
+            "tip": "在も的前面合拢双唇，保持鼻音，就像讲沪语「姆妈」时嘴唇闭住的姆（m̩）的动作。没有额外元音。さんま（秋刀魚）也是同样的动作。",
+            "audioFile": "audio/words/honmono.mp3"
           },
           {
             "word": "あんない",
@@ -2049,7 +2143,7 @@ window.ALA_TEXTBOOK = {
             "sound": "[n]",
             "context": "な、た、だ行等前",
             "tip": "舌尖靠上牙后方。先发鼻音，再继续下一个音。ん和な所用的位置很接近，但计两拍。",
-            "speak": "案内"
+            "audioFile": "audio/words/annai.mp3"
           },
           {
             "word": "きんこ",
@@ -2058,7 +2152,7 @@ window.ALA_TEXTBOOK = {
             "sound": "[ŋ]",
             "context": "か、が行前",
             "tip": "舌背靠软腭，像沪语五的部分鼻音感觉。不要让舌尖去碰牙龈。",
-            "speak": "金庫"
+            "audioFile": "audio/words/kinko.mp3"
           },
           {
             "word": "ほんや",
@@ -2067,7 +2161,7 @@ window.ALA_TEXTBOOK = {
             "sound": "鼻化音",
             "context": "元音、や、わ行前",
             "tip": "鼻音与相邻的元音或滑音相连，听起来常有鼻化的声音；不必刻意把嘴闭住或加一个 n。",
-            "speak": "本屋"
+            "audioFile": "audio/words/honya.mp3"
           },
           {
             "word": "ほん",
@@ -2076,7 +2170,7 @@ window.ALA_TEXTBOOK = {
             "sound": "常为后部鼻音，亦有鼻化等变体",
             "context": "词尾、句末；摩擦音前亦可能较靠后",
             "tip": "词尾常用比普通话 -ng 更靠后的鼻音（常记 [ɴ]），也有随说话人和相邻音而变的读法。轻轻收住鼻音，别强行卡在喉咙。",
-            "speak": "本"
+            "audioFile": "audio/words/hon.mp3"
           }
         ],
         "compareTitle": "用上海话找鼻音动作，而不是硬配一个字",
@@ -2089,7 +2183,7 @@ window.ALA_TEXTBOOK = {
               "ipa": "m̩ ma",
               "note": ""
             },
-            "body": "姆是成音节的双唇鼻音。只借嘴唇闭住的动作，可以帮忙练さんま里的ん。"
+            "body": "姆是成音节的双唇鼻音。只借嘴唇闭住的动作，可以帮忙练ほんもの（本物）、さんま（秋刀魚）里的ん。"
           },
           {
             "word": "五／鱼（ng 读法）",
@@ -2255,7 +2349,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "町"
+          "audioFile": "audio/words/machi.mp3"
         },
         {
           "kana": "みみ",
@@ -2266,7 +2360,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "耳"
+          "audioFile": "audio/words/mimi.mp3"
         },
         {
           "kana": "むし",
@@ -2277,7 +2371,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "虫"
+          "audioFile": "audio/words/mushi.mp3"
         },
         {
           "kana": "め",
@@ -2288,7 +2382,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "目"
+          "audioFile": "audio/words/me.mp3"
         },
         {
           "kana": "もも",
@@ -2299,7 +2393,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "桃"
+          "audioFile": "audio/words/momo.mp3"
         },
         {
           "kana": "やま",
@@ -2310,7 +2404,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "山"
+          "audioFile": "audio/words/yama.mp3"
         },
         {
           "kana": "ゆめ",
@@ -2321,7 +2415,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "",
-          "speakText": "夢"
+          "audioFile": "audio/words/yume.mp3"
         },
         {
           "kana": "よる",
@@ -2332,7 +2426,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "夜"
+          "audioFile": "audio/words/yoru.mp3"
         },
         {
           "kana": "さくら",
@@ -2343,7 +2437,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "指树和花；不用作人名的特殊调型。",
-          "speakText": "桜"
+          "audioFile": "audio/words/sakura.mp3"
         },
         {
           "kana": "わたし",
@@ -2354,7 +2448,7 @@ window.ALA_TEXTBOOK = {
             0
           ],
           "accentNote": "",
-          "speakText": "わたし"
+          "audioFile": "audio/words/watashi.mp3"
         },
         {
           "kana": "ほん",
@@ -2365,7 +2459,7 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "本"
+          "audioFile": "audio/words/hon.mp3"
         },
         {
           "kana": "にほん",
@@ -2376,7 +2470,7 @@ window.ALA_TEXTBOOK = {
             2
           ],
           "accentNote": "这里仅讲にほん，不是にっぽん。",
-          "speakText": "にほん"
+          "audioFile": "audio/words/nihon.mp3"
         },
         {
           "kana": "みかん",
@@ -2387,18 +2481,18 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "指水果，不是同音的「未完」。",
-          "speakText": "みかん"
+          "audioFile": "audio/words/mikan.mp3"
         },
         {
-          "kana": "さんま",
-          "kanji": "秋刀魚",
-          "meaning": "秋刀鱼",
-          "mnemonic": "啥・鼻音（闭唇）・买",
+          "kana": "ほんもの",
+          "kanji": "本物",
+          "meaning": "真品、真的东西",
+          "mnemonic": "ほ・鼻音（闭唇）・马（mo）・の",
           "accent": [
             0
           ],
-          "accentNote": "",
-          "speakText": "秋刀魚"
+          "accentNote": "ん接ま行的も时，先合拢双唇。",
+          "audioFile": "audio/words/honmono.mp3"
         },
         {
           "kana": "しんかんせん",
@@ -2409,7 +2503,7 @@ window.ALA_TEXTBOOK = {
             3
           ],
           "accentNote": "第一个ん在か前为舌背鼻音；中间在せ前可较靠后或鼻化；最后为词尾。",
-          "speakText": "新幹線"
+          "audioFile": "audio/words/shinkansen.mp3"
         },
         {
           "kana": "あんない",
@@ -2419,8 +2513,8 @@ window.ALA_TEXTBOOK = {
             3
           ],
           "accentNote": "",
-          "speakText": "案内",
-          "mnemonic": "阿(a)・鼻音（舌尖）・奶・衣"
+          "mnemonic": "阿(a)・鼻音（舌尖）・奶・衣",
+          "audioFile": "audio/words/annai.mp3"
         },
         {
           "kana": "きんこ",
@@ -2430,8 +2524,8 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "金庫",
-          "mnemonic": "ki（单练）・鼻音（舌背）・瓜"
+          "mnemonic": "ki（单练）・鼻音（舌背）・瓜",
+          "audioFile": "audio/words/kinko.mp3"
         },
         {
           "kana": "ほんや",
@@ -2441,8 +2535,8 @@ window.ALA_TEXTBOOK = {
             1
           ],
           "accentNote": "",
-          "speakText": "本屋",
-          "mnemonic": "花(ho)・鼻音（鼻化等）・鸦(ia)"
+          "mnemonic": "花(ho)・鼻音（鼻化等）・鸦(ia)",
+          "audioFile": "audio/words/honya.mp3"
         }
       ],
       "quiz": [
@@ -2548,6 +2642,19 @@ window.ALA_TEXTBOOK = {
           ],
           "answer": "我",
           "explanation": "わたし＝我，⓪平板型。"
+        }
+      ],
+      "readingExtras": [
+        {
+          "kana": "さんま",
+          "kanji": "秋刀魚",
+          "meaning": "秋刀鱼",
+          "mnemonic": "啥・鼻音（闭唇）・买",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "reason": "录音待补"
         }
       ]
     }

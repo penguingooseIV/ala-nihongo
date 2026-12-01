@@ -1,0 +1,84 @@
+阿拉の日本語 — 音频版权及署名 / Audio credits and licences
+2026-12-01
+
+This directory contains recorded human speech for free, non-commercial language
+education. Each audio file retains the licence of its source. The respective
+licences apply to recordings and their adaptations, not to independently authored
+lesson text or website code. No claim of endorsement is made.
+
+Per-file attribution, source, original checksum, editing notes, and output
+checksum: audio/manifest.json.
+
+1. Kana and the first ten row drills (audio/kana/, audio/rows/ except nasal-words):
+   Copyright Tae Kim, Guide to Learning Japanese — Hiragana.
+   Original teaching recordings: basic_sounds.zip
+   https://guidetojapanese.org/learn/grammar/hiragana
+   https://www.guidetojapanese.org/audio/basic_sounds.zip
+   Guide licensing statement: https://guidetojapanese.org/learn/grammar
+   The guide is released under the Creative Commons Attribution-
+   Noncommercial-ShareAlike 3.0 United States License (CC BY-NC-SA 3.0 US);
+   https://www.guidetojapanese.org/translations.html
+   Licence: https://creativecommons.org/licenses/by-nc-sa/3.0/us/
+   Adaptations: one intact repetition selected from each teaching recording,
+   surrounding silence trimmed, mono MP3 encoding, gain adjustment and gentle
+   edge fades. Row drills arrange those recordings with silent gaps.
+   These recordings and their adaptations retain the above non-commercial
+   share-alike licence. No change of speech pitch or speed. No synthesis.
+   を reuses the お sound for contemporary standard Japanese; ん uses 本.
+
+2. Most vocabulary clips, original lesson 02 clips, and ん word drill:
+   Audio by Tofugu and WaniKani.
+   Japanese vocabulary pronunciation audio brought to you by WaniKani and Tofugu:
+   https://github.com/tofugu/japanese-vocabulary-pronunciation-audio
+   Licence: CC BY-SA 4.0 International.
+   https://creativecommons.org/licenses/by-sa/4.0/
+   Full upstream licence text: audio/lesson02/LICENSE.txt.
+   Individual MP3 files preserve the original bytes (renamed only).
+   The ん drill joins whole word recordings, trims outer silence and matches
+   gain, with silence between words. The drill is also CC BY-SA 4.0.
+   The upstream collection contains recordings from different native speakers;
+   it is not uniformly a single Tokyo speaker. The lesson pitch diagrams
+   describe the standard Tokyo lexical patterns, not the precise waveform of
+   any one speaker.
+
+3. 青（あお）:
+   Tokyo University of Foreign Studies — TUFS Open Language Resources.
+   Japanese vocabulary module, word_1065.mp3 (青; あお).
+   https://www.coelang.tufs.ac.jp/mt/ja/vmod/v_search_detail.php?id=1065&ls=%E3%81%82&rf=3
+   Licence statement: https://malindo.aa-ken.jp/TUFSOpenLgResources.html
+   Licence: CC BY 4.0 International.
+   https://creativecommons.org/licenses/by/4.0/
+   Citation: Kawaguchi, Yuji. 2007. Foundations of Center of Usage-Based
+   Linguistic Informatics (UBLI). In Corpus-Based Perspectives in Linguistics,
+   3–28. Amsterdam: John Benjamins.
+   Changes: silence trimmed, gain adjusted, mono MP3 conversion.
+
+4. 蛸（たこ） and 蜜柑（みかん）:
+   Speaker and recorder: Fukujinzuke, Lingua Libre, via Wikimedia Commons.
+   Source files:
+   https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%BF%E3%82%B3.wav
+   https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%9C%9C%E6%9F%91.wav
+   Licence: CC BY 4.0 International.
+   https://creativecommons.org/licenses/by/4.0/
+   Changes: silence trimmed, gain adjusted, mono MP3 conversion.
+
+5. 酒（さけ）, 箸（はし） and contextual examples for 花・鼻・箸・橋・端:
+   Sun, Haitong; McIntosh, Stephen; Choi, Kwanghee; Yeo, Eunjung; Saito, Daisuke;
+   and Minematsu, Nobuaki (2026). Prosodic ABX: A Language-Agnostic Method for
+   Measuring Prosodic Contrast in Speech Representations. arXiv:2604.02102.
+   https://arxiv.org/abs/2604.02102
+   Dataset: https://huggingface.co/datasets/HaitongSUN/prosodic-abx
+   DOI: 10.57967/hf/9216
+   Natural speech only: japanese_pitch_accent / train subset, samples listed
+   per file in manifest.json. (The synthetic subsets are not used.)
+   Licence: CC BY 4.0 International.
+   https://creativecommons.org/licenses/by/4.0/
+   Changes: for 酒 and 箸, the complete target-word portion of the original
+   speaker's sentence is excerpted; for contextual examples, the full short
+   sentence is retained. Silence trimming, gain adjustment, mono MP3
+   conversion and gentle edge fades. No modification of pitch or speed.
+
+The published course deliberately has no device speech-synthesis fallback.
+九九（くく） and 秋刀魚（さんま） remain as supplementary reading items until
+suitable, redistributable recordings can be obtained. The main listening
+practice uses 茎（くき） and 本物（ほんもの）, respectively.
