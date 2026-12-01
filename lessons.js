@@ -34,13 +34,13 @@ window.ALA_TEXTBOOK = {
       "id": "05",
       "title": "清音变浊音",
       "subtitle": "浊音・半浊音",
-      "available": false
+      "available": true
     },
     {
       "id": "06",
       "title": "小っ和一根横线",
       "subtitle": "促音・长音・拨音的节拍",
-      "available": false
+      "available": true
     },
     {
       "id": "07",
@@ -2657,9 +2657,2022 @@ window.ALA_TEXTBOOK = {
           "reason": "录音待补"
         }
       ]
+    },
+    "05": {
+      "title": "清音变浊音",
+      "subtitle": "浊音・半浊音",
+      "metaLabel": "25 个带点假名",
+      "headline": "两点一圈，沪语里早有这些声音。",
+      "lead": "前四课终于认齐了基本假名。这回只在熟悉的假名右上角加点东西，就能读出一批新声音。会讲上海闲话的人有个好处：清音与浊音的区别并不陌生。我们不急着背满满一张表，先学が、だ，再来学ざ、ば和ぱ。",
+      "introTitle": "先认两种记号",
+      "introNotes": [
+        {
+          "title": "一、两小点「゛」叫浊点（濁点）",
+          "body": "か变成が，さ变成ざ，た变成だ，は变成ば。别看只多了两点，换了开头的辅音就可能换了一个词。例如かき与かぎ开头一样，最后的き、ぎ却不同。今天有20个浊音假名。"
+        },
+        {
+          "title": "二、小圆圈「゜」叫半浊点（半濁点）",
+          "body": "は行还可以加小圆圈变成ぱ行：ぱ、ぴ、ぷ、ぺ、ぽ。这五个音实际上是清音 p，并不是介于清音浊音之间的第三种浊音。沪语爸爸的 pa、排队的 ba，能帮我们体会这两类起音的区别。"
+        },
+        {
+          "title": "三、把沪语的长处用起来",
+          "body": "普通话的 b、d、g 拼音并不表示日语的浊 b、d、g。沪语有清浊对立，熟悉啥／柴、带／大、比／皮这些起音的侬，可以借现成的发音感觉。不过沪语有些浊声母在词首发得较轻、带气声，日语也会随语境变化，所以最后要跟真人录音，不要只靠摸喉咙判断。",
+          "wide": true
+        },
+        {
+          "title": "四、分开三次学也可以",
+          "body": "第一遍认が行与だ行；第二遍练ざ行，特别是じ、ず，以及同音不同字的ぢ、づ；第三遍对照ば行、ぱ行。每一格仍只占一拍。虽然有25个字形，但ぢ／じ、づ／ず在现代标准语中通常同音。",
+          "wide": true
+        }
+      ],
+      "chartTitle": "今天的浊音・半浊音表",
+      "chartLead": "五行，共25个新字形。平片假名随时切换；点任一格可以跳去仔细练。ぢ和づ也列在だ行，但读音先按じ、ず记。",
+      "chartHint": "只有が、ざ、だ、ば行用浊点；ぱ行用半浊点。表中的沪语仅帮助找声音，不存在每个日语音都有完美对应的汉字。",
+      "rows": [
+        {
+          "id": "ga-row",
+          "name": "が行",
+          "latin": "ga / gi / gu / ge / go",
+          "heading": "从か行换成浊起音",
+          "intro": "两个小点把 ka、ki、ku、ke、ko 变成 ga、gi、gu、ge、go。舌根的位置差不多，起音换成浊音。词中 が行有时还会出现较软的音或鼻浊音，这些是自然变体；入门先练清楚的 g。",
+          "sounds": [
+            {
+              "hira": "が",
+              "kata": "ガ",
+              "romaji": "ga",
+              "example": "茄",
+              "phrase": "茄子、番茄中的「茄」",
+              "kind": "close",
+              "status": "借浊声母",
+              "description": "侬先念一念茄（ga），再念第一课的か。两者都靠舌根挡住气流，が的起音是浊音 g。发得自然就好，不用特别使劲，也不必把声音压得很重。",
+              "tip": "沪语词首的浊声母有时听起来带一点气声，不一定每个人都在闭塞时持续发声。日语练习以录音为准；不要为了模仿沪语，把が读成带额外 h 的音。",
+              "ipaJa": "[ɡa]",
+              "shReading": {
+                "term": "茄",
+                "spelling": "ga",
+                "ipa": "ɡa",
+                "note": "限所示 ga 字音；有些词或口音使用 jia。"
+              },
+              "audioFile": "audio/kana/ga.mp3"
+            },
+            {
+              "hira": "ぎ",
+              "kata": "ギ",
+              "romaji": "gi",
+              "example": "茄的 g ＋ 衣",
+              "phrase": "先做 g 的动作，再接日语い",
+              "kind": "focus",
+              "status": "单独练 g+i",
+              "description": "和き一样，ぎ的舌头会因为后面的 i 略微往前抬，但起音仍然是短暂的 g 塞音。把が的元音换成い，再听录音对照。",
+              "tip": "棋、旗等沪语字常是 ji（舌面塞擦音），比较接近日语じ，不是ぎ。没有合适的整字就拆开练。",
+              "ipaJa": "[ɡʲi]",
+              "shReading": null,
+              "audioFile": "audio/kana/gi.mp3",
+              "chartExample": "g＋衣"
+            },
+            {
+              "hira": "ぐ",
+              "kata": "グ",
+              "romaji": "gu",
+              "example": "茄的 g ＋ 哥的韵母",
+              "phrase": "用浊 g 接日语う",
+              "kind": "focus",
+              "status": "换 g、改 u",
+              "description": "先体会茄的浊声母，再像念哥一样准备 u 类元音，但嘴唇不要噘得太圆。舌背轻轻挡住，放开以后接上一个日语う。",
+              "tip": "哥是清音 ku，不是ぐ。把清浊和元音口型分开调整，既不要读成く，也不要在中间加一个音。",
+              "ipaJa": "[ɡɯᵝ]",
+              "shReading": null,
+              "audioFile": "audio/kana/gu.mp3",
+              "chartExample": "g＋う"
+            },
+            {
+              "hira": "げ",
+              "kata": "ゲ",
+              "romaji": "ge",
+              "example": "茄的 g ＋ 爱",
+              "phrase": "把 g 和え连在一起",
+              "kind": "focus",
+              "status": "单独练 g+e",
+              "description": "先念が，留住起音，把后面的 a 换成え。侬已经会念沪语爱了，可以借这个 e 类元音，连起来只念一拍。",
+              "tip": "沪语盖的 ke 是清音，不能直接给げ当同音字。这里用两个已经学过的发音动作组合。",
+              "ipaJa": "[ɡe̞]",
+              "shReading": null,
+              "audioFile": "audio/kana/ge.mp3",
+              "chartExample": "g＋爱"
+            },
+            {
+              "hira": "ご",
+              "kata": "ゴ",
+              "romaji": "go",
+              "example": "茄的 g ＋ 瓜的韵母",
+              "phrase": "先练 g，再接 お",
+              "kind": "focus",
+              "status": "单独练 g+o",
+              "description": "舌背的动作和が一样，后面的元音换成お。念上海话西瓜的瓜（ko），再把开头的 k 换成日语 g，听一听こ和ご。",
+              "tip": "不能看普通话的「狗」就拿来给ご注音。沪语狗的元音也不同；这里只借真正有用的 g 和 o 两个部分。",
+              "ipaJa": "[ɡo̞]",
+              "shReading": null,
+              "audioFile": "audio/kana/go.mp3",
+              "chartExample": "g＋お"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "が",
+              "ぎ",
+              "ぐ",
+              "げ",
+              "ご"
+            ],
+            "cue": "茄（ga） · g＋衣 · g＋う · g＋爱 · g＋お",
+            "description": "先跟一遍五格，再比较か・が、き・ぎ、こ・ご。不要给鼻浊音另外加一个ん。",
+            "audioFile": "audio/rows/ga-row.mp3"
+          }
+        },
+        {
+          "id": "za-row",
+          "name": "ざ行",
+          "latin": "za / ji / zu / ze / zo",
+          "heading": "借棋、坐、茶，留意じ与ず",
+          "intro": "从さ行变来后，读音并不全部是规则的 z 加五元音：じ的舌面位置与し相近，ず的元音是日语う。ざ、ず、ぜ、ぞ在词首常带短暂的塞擦起音，词中也可读浊擦音。",
+          "sounds": [
+            {
+              "hira": "ざ",
+              "kata": "ザ",
+              "romaji": "za",
+              "example": "柴",
+              "phrase": "取柴的 za 字音",
+              "kind": "adjust",
+              "status": "借 z 起音",
+              "description": "沪语柴的起音可以帮助侬找到浊擦音 z。日语ざ在词首也常有一点先挡住再放开的感觉，像很短的 dz 加 a，不需要使劲把两个音拆开。",
+              "tip": "ざ不是普通话的 zā：普通话 z 是清塞擦音，沪语浊起音是更合适的线索。不同语境下日语ざ行的擦音和塞擦音会有所变化。",
+              "ipaJa": "[d͡za]～[za]",
+              "shReading": {
+                "term": "柴",
+                "spelling": "za",
+                "ipa": "za",
+                "note": "这里只取 za 的字音。"
+              },
+              "audioFile": "audio/kana/za.mp3"
+            },
+            {
+              "hira": "じ",
+              "kata": "ジ",
+              "romaji": "ji",
+              "example": "棋",
+              "phrase": "下棋的「棋」",
+              "kind": "close",
+              "status": "近音",
+              "description": "念沪语棋的 ji，舌头前部抬起来，接近第二课ち、し的位置。日语じ可能带一点短暂的堵住再擦出的声音，或较连续的浊摩擦声。它不是英语字母 J 的名字。",
+              "tip": "沪语「字」一般是 zy 类的音节（舌尖元音），并非じ的完整同音字。棋的舌面起音更可用；注意实际沪语浊音也可能带气声。",
+              "ipaJa": "[d͡ʑi]～[ʑi]",
+              "shReading": {
+                "term": "棋",
+                "spelling": "ji",
+                "ipa": "d͡ʑi",
+                "note": "这里借舌面浊起音和 i。"
+              },
+              "audioFile": "audio/kana/ji.mp3"
+            },
+            {
+              "hira": "ず",
+              "kata": "ズ",
+              "romaji": "zu",
+              "example": "坐",
+              "phrase": "坐下来中的「坐」",
+              "kind": "adjust",
+              "status": "借 z、改 u",
+              "description": "沪语坐读 zu，可以借浊 z 的起音。嘴唇再放松些，换成日语う的口型。词首的ず可能带一个很短的 d 起头，词中也可能只是浊擦音。",
+              "tip": "别念成普通话「租」或「字」：日语的后半段是う的元音，不是普通话 z 后面的特殊舌尖元音。",
+              "ipaJa": "[d͡zɯᵝ]～[zɯᵝ]",
+              "shReading": {
+                "term": "坐",
+                "spelling": "zu",
+                "ipa": "zu",
+                "note": ""
+              },
+              "audioFile": "audio/kana/zu.mp3"
+            },
+            {
+              "hira": "ぜ",
+              "kata": "ゼ",
+              "romaji": "ze",
+              "example": "才",
+              "phrase": "人才的「才」",
+              "kind": "adjust",
+              "status": "近音需调整",
+              "description": "借才的 ze 类声音，把后面的元音调整到え。念せ与ぜ时，先保持舌头位置差不多，注意起音是否有浊音的感觉。",
+              "tip": "沪语的 e 可能稍开；日语只要稳定地接上え。不要把ぜ读成英语字母 Z 的完整名字。",
+              "ipaJa": "[d͡ze̞]～[ze̞]",
+              "shReading": {
+                "term": "才",
+                "spelling": "ze",
+                "ipa": "ze",
+                "note": "元音可稍开。"
+              },
+              "audioFile": "audio/kana/ze.mp3"
+            },
+            {
+              "hira": "ぞ",
+              "kata": "ゾ",
+              "romaji": "zo",
+              "example": "茶",
+              "phrase": "吃茶、茶杯的「茶」",
+              "kind": "close",
+              "status": "借近音",
+              "description": "沪语茶的 zo 是很顺手的助记。日语ぞ用浊 z／dz 的起音，接上お的元音。和そ来回念几遍，体会有没有浊起音。",
+              "tip": "茶请念上海话，不是普通话 chá。日语的 o 元音和沪语习惯可能略有不同，以录音为准。",
+              "ipaJa": "[d͡zo̞]～[zo̞]",
+              "shReading": {
+                "term": "茶",
+                "spelling": "zo",
+                "ipa": "zo",
+                "note": ""
+              },
+              "audioFile": "audio/kana/zo.mp3"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "ざ",
+              "じ",
+              "ず",
+              "ぜ",
+              "ぞ"
+            ],
+            "cue": "柴 · 棋 · 坐（改 u） · 才（改 e） · 茶",
+            "description": "慢慢听し・じ和す・ず。一个假名一个拍子，别把じ念成两个独立音。",
+            "audioFile": "audio/rows/za-row.mp3"
+          }
+        },
+        {
+          "id": "da-row",
+          "name": "だ行",
+          "latin": "da / ji (di) / zu (du) / de / do",
+          "heading": "带和大，另外两个熟面孔",
+          "intro": "た、て、と的浊音是だ、で、ど。可是现代标准日语里，ち加点得到的ぢ通常与じ同音，つ加点得到的づ通常与ず同音。它们不是英语 di、du，也不需要另外发出 d 的名字。",
+          "sounds": [
+            {
+              "hira": "だ",
+              "kata": "ダ",
+              "romaji": "da",
+              "example": "大",
+              "phrase": "交大、不大中的「大」（da 字音）",
+              "kind": "close",
+              "status": "借浊声母",
+              "description": "侬已经熟悉上海话带（ta）和大（da）的区别。日语た和だ也有类似的清浊差别。舌尖、舌前部短暂抵住上牙后方，再放开接 a。",
+              "tip": "沪语大还常读 du；此处仅借 da。日语 d 不必像普通话送气 t 那样往外喷气。",
+              "ipaJa": "[da]",
+              "shReading": {
+                "term": "大",
+                "spelling": "da",
+                "ipa": "da",
+                "note": "取交大、不大的 da 字音，另有 du。"
+              },
+              "audioFile": "audio/kana/da.mp3"
+            },
+            {
+              "hira": "ぢ",
+              "kata": "ヂ",
+              "romaji": "di",
+              "example": "同 じ",
+              "phrase": "读 ji；字形由ち加两点得到",
+              "kind": "focus",
+              "status": "与じ同音",
+              "description": "看起来像ち加了两点，现代标准日语中却通常和じ同音。从前一行的じ直接沿用发音即可；单独认字不必学一套新的声音。",
+              "tip": "常见例子是鼻血（はなぢ）：はな＋ち，后一部分变成ぢ；一般表示 ji 的时候多写じ。别把它读成日语的 di（ディ）。",
+              "ipaJa": "[d͡ʑi]～[ʑi]",
+              "shReading": null,
+              "audioFile": "audio/kana/ji.mp3",
+              "romanLabel": "ji（di）",
+              "chartExample": "同 じ",
+              "audioLabel": "ぢ（与じ同音）"
+            },
+            {
+              "hira": "づ",
+              "kata": "ヅ",
+              "romaji": "du",
+              "example": "同 ず",
+              "phrase": "读 zu；字形由つ加两点得到",
+              "kind": "focus",
+              "status": "与ず同音",
+              "description": "现代标准日语里，づ和ず通常是一样的音。写的时候要分清两个假名，练习读音时可以先把它们当作同一个声音来学。",
+              "tip": "例：手作り（てづくり）、続く（つづく）。有些方言仍区别四つ仮名；这里学现代标准语，不把づ念成ドゥ。",
+              "ipaJa": "[d͡zɯᵝ]～[zɯᵝ]",
+              "shReading": null,
+              "audioFile": "audio/kana/zu.mp3",
+              "romanLabel": "zu（du）",
+              "chartExample": "同 ず",
+              "audioLabel": "づ（与ず同音）"
+            },
+            {
+              "hira": "で",
+              "kata": "デ",
+              "romaji": "de",
+              "example": "袋",
+              "phrase": "袋子的「袋」",
+              "kind": "close",
+              "status": "借近音",
+              "description": "上海话袋读 de。这个音给了我们日语で的好线索：舌尖挡一下，再接え。对照念て、で，尽量只改变起音的清浊。",
+              "tip": "沪语 d 在某些人的发音里会带气声，日语で不用再加 h。不要先发 d 的名字再念 e。",
+              "ipaJa": "[de̞]",
+              "shReading": {
+                "term": "袋",
+                "spelling": "de",
+                "ipa": "de",
+                "note": "取市区 de 类读法。"
+              },
+              "audioFile": "audio/kana/de.mp3"
+            },
+            {
+              "hira": "ど",
+              "kata": "ド",
+              "romaji": "do",
+              "example": "大（da）的 d ＋ お",
+              "phrase": "单独练 do",
+              "kind": "focus",
+              "status": "单独练 d+o",
+              "description": "先用だ的 d 起音，把 a 换成お。念得像一个完整的短音，不是 d 和 o 两个拍子。",
+              "tip": "沪语豆、头读 deu 一类，后面的韵母不是标准的日语お；度也常读 du。不要因为汉字普通话是 dou/du 就直接把它们写成ド。",
+              "ipaJa": "[do̞]",
+              "shReading": null,
+              "audioFile": "audio/kana/do.mp3",
+              "chartExample": "d＋お"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "だ",
+              "ぢ",
+              "づ",
+              "で",
+              "ど"
+            ],
+            "cue": "大（da） · 同じ · 同ず · 袋 · d＋お",
+            "description": "听整行时特别留意第二、三格：这里沿用じ和ず的读音，字形仍是ぢ、づ。",
+            "audioFile": "audio/rows/da-row.mp3"
+          }
+        },
+        {
+          "id": "ba-row",
+          "name": "ば行",
+          "latin": "ba / bi / bu / be / bo",
+          "heading": "双唇发浊音，借排、皮、婆",
+          "intro": "は行加两点以后就不再用 h 或 f 的起音，而是用 b。嘴唇合一下又分开，元音仍沿用前四课学过的五个元音。比一比后面的ぱ行，注意清浊。",
+          "sounds": [
+            {
+              "hira": "ば",
+              "kata": "バ",
+              "romaji": "ba",
+              "example": "排",
+              "phrase": "排队的「排」",
+              "kind": "close",
+              "status": "借浊声母",
+              "description": "先把双唇合拢，再轻轻放开，接 a。沪语排的 ba 可以帮侬找到 b 的感觉。拿爸爸的清音 p 与排的浊音 b 比较，日语ぱ、ば也靠这样的区别。",
+              "tip": "は是 h 起音，ば已经变成双唇塞音 b；不是把は多用一点力或者多吹一点气。",
+              "ipaJa": "[ba]",
+              "shReading": {
+                "term": "排",
+                "spelling": "ba",
+                "ipa": "ba",
+                "note": ""
+              },
+              "audioFile": "audio/kana/ba.mp3"
+            },
+            {
+              "hira": "び",
+              "kata": "ビ",
+              "romaji": "bi",
+              "example": "皮",
+              "phrase": "皮鞋的「皮」",
+              "kind": "close",
+              "status": "借近音",
+              "description": "先念上海话皮的 bi，再听日语び。嘴唇开开合合的动作要短，后面接清楚的い。和ぴ比一比，b 的声音比较有浊音的感觉。",
+              "tip": "不要用普通话 bi 来替代。普通话拼音 b 与沪语拼音 b 在这里不是一个发音概念。",
+              "ipaJa": "[bi]",
+              "shReading": {
+                "term": "皮",
+                "spelling": "bi",
+                "ipa": "bi",
+                "note": ""
+              },
+              "audioFile": "audio/kana/bi.mp3"
+            },
+            {
+              "hira": "ぶ",
+              "kata": "ブ",
+              "romaji": "bu",
+              "example": "婆",
+              "phrase": "婆婆的「婆」",
+              "kind": "adjust",
+              "status": "借 b、改 u",
+              "description": "沪语婆婆的 bu 可以帮忙记ぶ。先合一下嘴唇，再发日语う，唇形比典型沪语 u 稍松。ぶ只占一拍。",
+              "tip": "布是清音 pu，记ぷ更合适；婆、布在上海话里就有这种起音差别。不要把ぶ误读成ふ。",
+              "ipaJa": "[bɯᵝ]",
+              "shReading": {
+                "term": "婆",
+                "spelling": "bu",
+                "ipa": "bu",
+                "note": ""
+              },
+              "audioFile": "audio/kana/bu.mp3"
+            },
+            {
+              "hira": "べ",
+              "kata": "ベ",
+              "romaji": "be",
+              "example": "陪",
+              "phrase": "陪人家的「陪」",
+              "kind": "close",
+              "status": "借近音",
+              "description": "沪语陪读 be 类，可以直接用 b 的双唇动作找べ，再把元音对准日语え。べ和ぺ的区别在起音，不在 e。",
+              "tip": "两点是浊点，不是表示重读或长音。べ还是一拍，不能故意拖长补偿。",
+              "ipaJa": "[be̞]",
+              "shReading": {
+                "term": "陪",
+                "spelling": "be",
+                "ipa": "be",
+                "note": "元音可稍开。"
+              },
+              "audioFile": "audio/kana/be.mp3"
+            },
+            {
+              "hira": "ぼ",
+              "kata": "ボ",
+              "romaji": "bo",
+              "example": "爬的 bo 字音",
+              "phrase": "只借所示读法",
+              "kind": "adjust",
+              "status": "限定 bo",
+              "description": "字表也收沪语爬的 bo 读法；若侬平时用的是 ba，就不要硬把那个音当ぼ。保留 b 的嘴唇动作，换成お就能独立练好ぼ。",
+              "tip": "这里不给爬的所有用法规定同一个读音。听ぼ和ば，再比较ぼ和ぽ。",
+              "ipaJa": "[bo̞]",
+              "shReading": {
+                "term": "爬",
+                "spelling": "bo",
+                "ipa": "bo",
+                "note": "另有 ba 字音；不指定全体上海人使用 bo。"
+              },
+              "audioFile": "audio/kana/bo.mp3",
+              "chartExample": "爬（bo）"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "ば",
+              "び",
+              "ぶ",
+              "べ",
+              "ぼ"
+            ],
+            "cue": "排 · 皮 · 婆（改 u） · 陪 · 爬（bo）",
+            "description": "先练ば、び、ぶ；再听べ和ぼ。沪语词首的实际浊音跟日语未必完全相同。",
+            "audioFile": "audio/rows/ba-row.mp3"
+          }
+        },
+        {
+          "id": "pa-row",
+          "name": "ぱ行",
+          "latin": "pa / pi / pu / pe / po",
+          "heading": "小圆圈不是把浊音念一半",
+          "intro": "半浊音这个名字是日语假名的传统叫法。实际发音都是清 p 起头。侬讲爸爸、比、布、杯时已经做过很多次相似的双唇动作；现在把后面的元音换成日语即可。",
+          "sounds": [
+            {
+              "hira": "ぱ",
+              "kata": "パ",
+              "romaji": "pa",
+              "example": "爸",
+              "phrase": "爸爸的「爸」",
+              "kind": "close",
+              "status": "借清 p",
+              "description": "双唇合拢，迅速张开接 a，不带 b 那样的浊起音。上海话爸爸的 pa 是很实用的提示。摸着喉咙，先念ぱ，再念ば，体会开头的区别。",
+              "tip": "小圆圈叫半浊点，但ぱ不是“半个浊音”，它是清音 p。日语 p 的送气程度会随环境变化，不必刻意喷一大口气。",
+              "ipaJa": "[pa]",
+              "shReading": {
+                "term": "爸",
+                "spelling": "pa",
+                "ipa": "pa",
+                "note": "取爸爸的 pa 读法。"
+              },
+              "audioFile": "audio/kana/pa.mp3"
+            },
+            {
+              "hira": "ぴ",
+              "kata": "ピ",
+              "romaji": "pi",
+              "example": "比",
+              "phrase": "比赛的「比」",
+              "kind": "close",
+              "status": "借近音",
+              "description": "拿上海话比（pi）和皮（bi）做个对照。前者的清 p 更接近日语ぴ，后者用来记び。嘴唇挡一下放开，再念一个 i。",
+              "tip": "沪语拼音 p 不是普通话 p 的简单对应；这里看实际起音，别靠拼写猜。",
+              "ipaJa": "[pi]",
+              "shReading": {
+                "term": "比",
+                "spelling": "pi",
+                "ipa": "pi",
+                "note": ""
+              },
+              "audioFile": "audio/kana/pi.mp3"
+            },
+            {
+              "hira": "ぷ",
+              "kata": "プ",
+              "romaji": "pu",
+              "example": "布",
+              "phrase": "一块布的「布」",
+              "kind": "adjust",
+              "status": "借 p、改 u",
+              "description": "借沪语布（pu）的清 p，接上日语う。把唇形放松，念ぷ和ぶ时保持后面的元音一样，再专心体会起音的清浊。",
+              "tip": "ぷ不是プー；听到它本身只有一拍。长音符号的用法放在下一课讲。",
+              "ipaJa": "[pɯᵝ]",
+              "shReading": {
+                "term": "布",
+                "spelling": "pu",
+                "ipa": "pu",
+                "note": ""
+              },
+              "audioFile": "audio/kana/pu.mp3"
+            },
+            {
+              "hira": "ぺ",
+              "kata": "ペ",
+              "romaji": "pe",
+              "example": "杯",
+              "phrase": "茶杯的「杯」",
+              "kind": "close",
+              "status": "借近音",
+              "description": "上海话杯读 pe，可以借这个声音找到ぺ。嘴唇先紧贴一下，放开以后接上え。念「陪／杯」再听べ、ぺ，留意浊 b 和清 p。",
+              "tip": "杯不是普通话 bēi 的双元音。在日语ぺ中，后面的え保持单一稳定的元音。",
+              "ipaJa": "[pe̞]",
+              "shReading": {
+                "term": "杯",
+                "spelling": "pe",
+                "ipa": "pe",
+                "note": "元音可稍开。"
+              },
+              "audioFile": "audio/kana/pe.mp3"
+            },
+            {
+              "hira": "ぽ",
+              "kata": "ポ",
+              "romaji": "po",
+              "example": "巴（po 字音）",
+              "phrase": "若侬念 pa，就独立练 po",
+              "kind": "adjust",
+              "status": "限定 po",
+              "description": "巴在上海市区字表中有 pa 和 po 等读法，只借 po 的那一种。也可以拿爸的 p，直接接第一课的お，不必勉强找一个整字。",
+              "tip": "不要把包（pau，较开的 ɔ 类元音）直接等同于ぽ。小圆圈只管开头的 p，不改变后面的 o。",
+              "ipaJa": "[po̞]",
+              "shReading": {
+                "term": "巴",
+                "spelling": "po",
+                "ipa": "po",
+                "note": "仅限 po 字音；另有 pa。"
+              },
+              "audioFile": "audio/kana/po.mp3"
+            }
+          ],
+          "drill": {
+            "sequence": [
+              "ぱ",
+              "ぴ",
+              "ぷ",
+              "ぺ",
+              "ぽ"
+            ],
+            "cue": "爸 · 比 · 布（改 u） · 杯 · 巴（po）",
+            "description": "ぱ、ば交替念，ぴ、び交替念，再练ぷ、ぶ。起音不同，后面的元音和拍数一致。",
+            "audioFile": "audio/rows/pa-row.mp3"
+          }
+        }
+      ],
+      "voiceContrast": {
+        "title": "先听一下，清浊到底差在哪",
+        "lead": "把手指轻轻放在喉咙前面，交替念下面一组。元音本身都会让声带振动，所以重点是起音；也可以用手掌感受气流。实际说话不是每个浊音都从头到尾明显振动，不要把这个小动作当成唯一判定标准。",
+        "groups": [
+          {
+            "title": "舌背：k 与 g",
+            "cue": "价（ka）和茄（ga）的感觉",
+            "items": [
+              {
+                "kana": "か",
+                "path": "audio/kana/ka.mp3",
+                "label": "清音"
+              },
+              {
+                "kana": "が",
+                "path": "audio/kana/ga.mp3",
+                "label": "浊音"
+              }
+            ]
+          },
+          {
+            "title": "舌尖：t 与 d",
+            "cue": "带（ta）与大（da）",
+            "items": [
+              {
+                "kana": "た",
+                "path": "audio/kana/ta.mp3",
+                "label": "清音"
+              },
+              {
+                "kana": "だ",
+                "path": "audio/kana/da.mp3",
+                "label": "浊音"
+              }
+            ]
+          },
+          {
+            "title": "舌面：sh 与 j",
+            "cue": "沪语西的清起音，棋的浊起音",
+            "items": [
+              {
+                "kana": "し",
+                "path": "audio/kana/shi.mp3",
+                "label": "清音"
+              },
+              {
+                "kana": "じ",
+                "path": "audio/kana/ji.mp3",
+                "label": "浊音"
+              }
+            ]
+          },
+          {
+            "title": "双唇：h、b、p",
+            "cue": "は靠 h；ば与ぱ要把双唇合一下",
+            "items": [
+              {
+                "kana": "は",
+                "path": "audio/kana/ha.mp3",
+                "label": "清音 h"
+              },
+              {
+                "kana": "ば",
+                "path": "audio/kana/ba.mp3",
+                "label": "浊音 b"
+              },
+              {
+                "kana": "ぱ",
+                "path": "audio/kana/pa.mp3",
+                "label": "清音 p"
+              }
+            ]
+          }
+        ]
+      },
+      "shanghai": [
+        {
+          "word": "茄",
+          "kana": "ガ",
+          "meaning": "茄",
+          "shReading": {
+            "term": "茄",
+            "spelling": "ga",
+            "ipa": "ɡa",
+            "note": "限定 ga 读法。"
+          },
+          "note": "限 ga 读法；不把所有茄字读法混在一起。"
+        },
+        {
+          "word": "棋",
+          "kana": "ジ",
+          "meaning": "棋",
+          "shReading": {
+            "term": "棋",
+            "spelling": "ji",
+            "ipa": "d͡ʑi",
+            "note": ""
+          },
+          "note": "借舌面浊起音；不要用ギ。"
+        },
+        {
+          "word": "坐",
+          "kana": "ズ",
+          "meaning": "坐",
+          "shReading": {
+            "term": "坐",
+            "spelling": "zu",
+            "ipa": "zu",
+            "note": ""
+          },
+          "note": "找浊 z；日语う的唇形要调整。"
+        },
+        {
+          "word": "茶杯",
+          "kana": "ゾペ",
+          "meaning": "茶杯",
+          "shReading": {
+            "term": "茶杯",
+            "spelling": "zo-pe",
+            "ipa": "zo pe",
+            "note": ""
+          },
+          "note": "先是茶的浊起音，后是杯的清 p。"
+        },
+        {
+          "word": "排队",
+          "kana": "バデ",
+          "meaning": "排队",
+          "shReading": {
+            "term": "排队",
+            "spelling": "ba-de",
+            "ipa": "ba de",
+            "note": ""
+          },
+          "note": "两个沪语音的起点都可以借；日语元音以录音为准。"
+        },
+        {
+          "word": "大",
+          "kana": "ダ",
+          "meaning": "大",
+          "shReading": {
+            "term": "大",
+            "spelling": "da",
+            "ipa": "da",
+            "note": ""
+          },
+          "note": "只取 da 字音，大另有 du 读法。"
+        },
+        {
+          "word": "皮",
+          "kana": "ビ",
+          "meaning": "皮",
+          "shReading": {
+            "term": "皮",
+            "spelling": "bi",
+            "ipa": "bi",
+            "note": ""
+          },
+          "note": "和「比」的清 p 比一比。"
+        },
+        {
+          "word": "比",
+          "kana": "ピ",
+          "meaning": "比",
+          "shReading": {
+            "term": "比",
+            "spelling": "pi",
+            "ipa": "pi",
+            "note": ""
+          },
+          "note": "沪语原本是清 p；日语ぴ也是清 p。"
+        },
+        {
+          "word": "爸爸",
+          "kana": "パパ",
+          "meaning": "爸爸",
+          "shReading": {
+            "term": "爸爸",
+            "spelling": "pa-pa",
+            "ipa": "pa pa",
+            "note": ""
+          },
+          "note": "这里是清 p，不用ババ。"
+        },
+        {
+          "word": "婆婆",
+          "kana": "ブブ",
+          "meaning": "婆婆",
+          "shReading": {
+            "term": "婆婆",
+            "spelling": "bu-bu",
+            "ipa": "bu bu",
+            "note": ""
+          },
+          "note": "借浊 b，日语う口型稍作调整。"
+        },
+        {
+          "word": "布",
+          "kana": "プ",
+          "meaning": "布",
+          "shReading": {
+            "term": "布",
+            "spelling": "pu",
+            "ipa": "pu",
+            "note": ""
+          },
+          "note": "布与婆起音的清浊不同；另外调整う。"
+        },
+        {
+          "word": "陪",
+          "kana": "ベ",
+          "meaning": "陪",
+          "shReading": {
+            "term": "陪",
+            "spelling": "be",
+            "ipa": "be",
+            "note": ""
+          },
+          "note": "和杯的 pe 相比，陪的声母是浊 b。"
+        }
+      ],
+      "japanese": [
+        {
+          "id": "kagi",
+          "kana": "かぎ",
+          "kanji": "鍵",
+          "meaning": "钥匙",
+          "mnemonic": "价（ka）・g＋衣",
+          "accent": [
+            2
+          ],
+          "accentNote": "末拍高；接が时下降。",
+          "audioFile": "audio/words/kagi.mp3"
+        },
+        {
+          "id": "kage",
+          "kana": "かげ",
+          "kanji": "影",
+          "meaning": "影子",
+          "mnemonic": "价（ka）・g＋爱",
+          "accent": [
+            1
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/kage.mp3"
+        },
+        {
+          "id": "gin",
+          "kana": "ぎん",
+          "kanji": "銀",
+          "meaning": "银",
+          "mnemonic": "g＋衣・鼻音（词尾）",
+          "accent": [
+            1
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/gin.mp3"
+        },
+        {
+          "id": "zaseki",
+          "kana": "ざせき",
+          "kanji": "座席",
+          "meaning": "座位",
+          "mnemonic": "柴（za）・三（se）・ki",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/zaseki.mp3"
+        },
+        {
+          "id": "mizu",
+          "kana": "みず",
+          "kanji": "水",
+          "meaning": "水",
+          "mnemonic": "米・坐（改 u）",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/mizu.mp3"
+        },
+        {
+          "id": "kaze",
+          "kana": "かぜ",
+          "kanji": "風",
+          "meaning": "风",
+          "mnemonic": "价（ka）・才",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/kaze.mp3"
+        },
+        {
+          "id": "jishin",
+          "kana": "じしん",
+          "kanji": "地震",
+          "meaning": "地震",
+          "mnemonic": "棋・西・鼻音（词尾）",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/jishin.mp3"
+        },
+        {
+          "id": "dare",
+          "kana": "だれ",
+          "kanji": "誰",
+          "meaning": "谁",
+          "mnemonic": "大（da）・来（轻弹舌尖）",
+          "accent": [
+            1
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/dare.mp3"
+        },
+        {
+          "id": "ude",
+          "kana": "うで",
+          "kanji": "腕",
+          "meaning": "手臂",
+          "mnemonic": "乌（改 u）・袋",
+          "accent": [
+            2
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/ude.mp3"
+        },
+        {
+          "id": "hanadi",
+          "kana": "はなぢ",
+          "kanji": "鼻血",
+          "meaning": "鼻血",
+          "mnemonic": "蟹（轻 h）・奶・棋",
+          "accent": [
+            0
+          ],
+          "accentNote": "写ぢ，现代标准语的读音和じ一样。",
+          "audioFile": "audio/words/hanadi.mp3"
+        },
+        {
+          "id": "tedukuri",
+          "kana": "てづくり",
+          "kanji": "手作り",
+          "meaning": "手工制作",
+          "mnemonic": "对（te）・坐（改 u）・哥*・里（轻弹）",
+          "accent": [
+            2
+          ],
+          "accentNote": "手＋作り，中间写づ；读 zu。",
+          "audioFile": "audio/words/tedukuri.mp3"
+        },
+        {
+          "id": "ban",
+          "kana": "ばん",
+          "kanji": "晩",
+          "meaning": "晚上",
+          "mnemonic": "排（ba）・鼻音（词尾）",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/ban.mp3"
+        },
+        {
+          "id": "hebi",
+          "kana": "へび",
+          "kanji": "蛇",
+          "meaning": "蛇",
+          "mnemonic": "海・皮",
+          "accent": [
+            1
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/hebi.mp3"
+        },
+        {
+          "id": "buta",
+          "kana": "ぶた",
+          "kanji": "豚",
+          "meaning": "猪",
+          "mnemonic": "婆（改 u）・带（ta）",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/buta.mp3"
+        },
+        {
+          "id": "nabe",
+          "kana": "なべ",
+          "kanji": "鍋",
+          "meaning": "锅",
+          "mnemonic": "奶・陪",
+          "accent": [
+            1
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/nabe.mp3"
+        },
+        {
+          "id": "boku",
+          "kana": "ぼく",
+          "kanji": "僕",
+          "meaning": "我（常见于男性的自称）",
+          "mnemonic": "b＋お・哥*",
+          "accent": [
+            1
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/boku.mp3"
+        },
+        {
+          "id": "pan",
+          "kana": "パン",
+          "kanji": "パン",
+          "meaning": "面包",
+          "mnemonic": "爸・鼻音（词尾）",
+          "accent": [
+            1
+          ],
+          "accentNote": "写片假名；在下一课再练鼻音占一拍。",
+          "audioFile": "audio/words/pan.mp3"
+        },
+        {
+          "id": "piza",
+          "kana": "ピザ",
+          "kanji": "ピザ",
+          "meaning": "披萨",
+          "mnemonic": "比・柴（za）",
+          "accent": [
+            1
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/piza.mp3"
+        },
+        {
+          "id": "basu",
+          "kana": "バス",
+          "kanji": "バス",
+          "meaning": "公共汽车",
+          "mnemonic": "排（ba）・苏*",
+          "accent": [
+            1
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/basu.mp3"
+        },
+        {
+          "id": "posuto",
+          "kana": "ポスト",
+          "kanji": "ポスト",
+          "meaning": "邮筒；信箱",
+          "mnemonic": "p＋お・苏*・到（改 o）",
+          "accent": [
+            1
+          ],
+          "accentNote": "这里指邮筒。",
+          "audioFile": "audio/words/posuto.mp3"
+        }
+      ],
+      "wordLead": "假名上的记号放进真正的词里，就能看出用途。下面的听读例词都不需要先学促音或长音；片假名也多了几个常见的外来词。先读，再点录音，最后看日语的高低音。",
+      "wordPronNote": "じ／ぢ、ず／づ在现代标准语中通常成对同音；所以听得出声音，不代表只凭发音就能判断写哪个字。例如「鼻血」写はなぢ，「手作り」写てづくり。表中的高低音为东京式基本词调，淡色が用来解释下降点。",
+      "sourceNote": "本课的假名录音来自 FUN Japanese Learning（Kana Sounds 数据集），词汇录音来自 Tofugu 与 WaniKani、WEB JAPANESE BOOKS 的《Minimum Japanese》。所有录音存放在本站；授权及署名见仓库 audio/NOTICE.txt。",
+      "quiz": [
+        {
+          "prompt": "か右上角加上两个小点以后是什么？",
+          "options": [
+            "が",
+            "ぱ",
+            "げ",
+            "ぎ"
+          ],
+          "answer": "が",
+          "explanation": "两点是浊点：か → が。"
+        },
+        {
+          "prompt": "会讲上海话的侬，用哪个词的起音记日语じ更合适？",
+          "options": [
+            "棋",
+            "鸡",
+            "字",
+            "年"
+          ],
+          "answer": "棋",
+          "explanation": "棋的 ji 是舌面浊起音；鸡接近ち，字的 zy 不是完整的じ。"
+        },
+        {
+          "prompt": "听一听这个音，选对假名。",
+          "options": [
+            "か",
+            "が",
+            "た",
+            "だ"
+          ],
+          "answer": "が",
+          "explanation": "录音是が，舌背浊起音 g＋a。",
+          "audioFile": "audio/kana/ga.mp3"
+        },
+        {
+          "prompt": "ぢ在现代标准日语里，通常与哪个假名同音？",
+          "options": [
+            "ち",
+            "じ",
+            "で",
+            "つ"
+          ],
+          "answer": "じ",
+          "explanation": "ぢ、じ通常同音；区别主要在拼写。"
+        },
+        {
+          "prompt": "「手作り」的假名怎么写？",
+          "options": [
+            "てずくり",
+            "てづくり",
+            "てつくり",
+            "でづくり"
+          ],
+          "answer": "てづくり",
+          "explanation": "手（て）＋作り（つくり），组合后写づ，读 zu。"
+        },
+        {
+          "prompt": "听录音，选出正确的假名。",
+          "options": [
+            "び",
+            "ひ",
+            "ぴ",
+            "じ"
+          ],
+          "answer": "ぴ",
+          "explanation": "听到的是清 p 加 i，即ぴ。",
+          "audioFile": "audio/kana/pi.mp3"
+        },
+        {
+          "prompt": "ぱ行的半浊音实际是哪一种起音？",
+          "options": [
+            "浊音 b",
+            "清音 p",
+            "鼻音 m",
+            "浊擦音 z"
+          ],
+          "answer": "清音 p",
+          "explanation": "「半浊点」只是记号的名称，ぱ行实际是清音 p。"
+        },
+        {
+          "prompt": "沪语「比、皮」两个音分别可以帮助记哪组假名？",
+          "options": [
+            "ビ、ピ",
+            "ピ、ビ",
+            "ヒ、ピ",
+            "ピ、ジ"
+          ],
+          "answer": "ピ、ビ",
+          "explanation": "比是清 p，皮是浊 b；两者后面都有 i。"
+        },
+        {
+          "prompt": "在浊点、半浊点加好之后，单个ば占几拍？",
+          "options": [
+            "半拍",
+            "一拍",
+            "两拍",
+            "三拍"
+          ],
+          "answer": "一拍",
+          "explanation": "两小点不另占时间，只改变辅音。"
+        },
+        {
+          "prompt": "下面这个真人录音是哪一个词？",
+          "options": [
+            "みず（水）",
+            "みす",
+            "みし",
+            "みじ"
+          ],
+          "answer": "みず（水）",
+          "explanation": "みず是水，最后是ず，不是す。",
+          "audioFile": "audio/words/mizu.mp3"
+        },
+        {
+          "prompt": "「かぎ（鍵）」是2型。词末接示意助词が时怎样念？",
+          "options": [
+            "か高・ぎ低・が低",
+            "か低・ぎ高・が低",
+            "か低・ぎ高・が高"
+          ],
+          "answer": "か低・ぎ高・が低",
+          "explanation": "二拍词的2型是尾高，词内上升，在后面的助词处下降。"
+        },
+        {
+          "prompt": "ど的近音应怎样练习？",
+          "options": [
+            "把沪语豆的deu原样念过去",
+            "学普通话du",
+            "用だ的d起音，接日语お"
+          ],
+          "answer": "用だ的d起音，接日语お",
+          "explanation": "找不到完全对应的沪语整字也没关系，我们已经会d与お，可以直接组合。"
+        }
+      ]
+    },
+    "06": {
+      "title": "小っ和一根横线",
+      "subtitle": "促音・长音・拨音的节拍",
+      "metaLabel": "3 种特殊拍子",
+      "headline": "声音可以停一停、拉一拉，拍子可不能丢。",
+      "lead": "基本假名和带点假名认得差不多了，侬有没有发现：日语里一个很小的っ、一根横线ー，就能把意思改掉？这课先不背新的一大张表，而是练听觉和节奏。找张桌子，手指轻轻敲拍：有时一格是声音，有时一格是准备下个辅音，有时是上一个元音的继续，也可能是一拍鼻音。",
+      "introTitle": "还是三个熟悉的小动作",
+      "introNotes": [
+        {
+          "title": "一、っ：下一拍的辅音提前准备",
+          "body": "小っ不是大つ，不自己念 tsu。接か、た、ぱ等塞音时先把口腔堵住并保持一拍，再放开；接さ、し等擦音时则要把摩擦声延长。并不是所有促音都是无声的停顿。"
+        },
+        {
+          "title": "二、长音：同一个元音占两拍",
+          "body": "长音不是念得更响、音调更高，而是延长元音。片假名通常写ー；平假名按词的拼写多添一个元音，如あ、い、う等。要把那一拍补足，但不必再发一个新的辅音。"
+        },
+        {
+          "title": "三、ん：有自己的鼻音一拍",
+          "body": "第四课已学过ん的位置会变。它不是把前面的元音简单拉长，也不一定是舌尖 n。这课把ん和っ、长音放一起练：比如さか、さっか、さんか，字数只差一格，嘴巴里的动作却完全不同。",
+          "wide": true
+        }
+      ],
+      "rows": [],
+      "chartTitle": "先拍着桌子数三组声音",
+      "chartLead": "每个方格代表日语的一拍（モーラ）。格子的宽度相同，是为了帮初学者数节奏，不是把真人录音强制切成完全等长的片段。",
+      "rhythm": {
+        "overview": [
+          {
+            "id": "saka",
+            "hint": "两拍：さ后直接接か。"
+          },
+          {
+            "id": "sakka",
+            "hint": "三拍：中间提前做か的辅音闭塞。"
+          },
+          {
+            "id": "sanka",
+            "hint": "三拍：中间保持舌背鼻音，再接か。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "sokuon",
+            "name": "促音",
+            "title": "小小的っ，也要留一拍",
+            "lead": "先念おと（声音），再念おっと（丈夫）。后者不是把お念长，不是在词后面加つ，而是在第二拍开始准备下一次 t 的动作，嘴巴短暂保持住，在第三拍释放。注意听整词，别把っ读成一个独立的 tsu。",
+            "groups": [
+              {
+                "title": "先听最明显的一组：音／夫",
+                "note": "从お到と，普通词直接进入下一个辅音；おっと要延长 t 前的闭塞。边听边敲二拍与三拍。",
+                "items": [
+                  {
+                    "id": "oto",
+                    "hint": "お・と，两拍"
+                  },
+                  {
+                    "id": "otto",
+                    "hint": "お・っ・と，三拍"
+                  }
+                ]
+              },
+              {
+                "title": "换不同的辅音试试",
+                "note": "か、た、ぱ行的促音，先准备后面那个辅音的闭塞：舌背、舌尖或双唇。し前的促音则延长摩擦声，并不是闭嘴一拍。",
+                "items": [
+                  {
+                    "id": "gakki",
+                    "hint": "が・っ・き：舌背闭塞（k）。"
+                  },
+                  {
+                    "id": "kitte",
+                    "hint": "き・っ・て：舌尖附近闭塞（t）。"
+                  },
+                  {
+                    "id": "zasshi",
+                    "hint": "ざ・っ・し：保持し的摩擦声。"
+                  },
+                  {
+                    "id": "kippu",
+                    "hint": "き・っ・ぷ：双唇闭塞（p）。"
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "title": "借上海话的入声感觉，但不要原样照搬",
+                "body": "念上海话「八」「搭」「格」时，末尾常有一个短促的收住动作。可以用它提醒自己，发日语っ时也要有准备和收住的动作。不过沪语的入声尾 q（常为喉塞式收尾）属于本音节；日语词中的促音要独立占一拍，舌头和嘴唇还要按后续音的位置准备。"
+              },
+              {
+                "title": "して和しって并不只是音量不同",
+                "body": "小っ的大小会改变词的拼写与意义。日语促音通常出现在词中；感叹词末尾也可写っ表示突然收住，那是另外的用法。入门先掌握词中促音，不要把任何短音都随便写成っ。"
+              }
+            ]
+          },
+          {
+            "id": "long-vowels",
+            "name": "长音",
+            "title": "一根横线，把元音再留一拍",
+            "lead": "侬可以用手指敲两下，嘴巴保持同一个元音。比如ビール里的ビー：开始念 bi 后，不要再合一次嘴唇发 b，后面的一拍是 i 的继续。日语里长音和短音常会区分词的意思。",
+            "groups": [
+              {
+                "title": "ゆき vs ゆうき：少一拍，意思不一样",
+                "note": "两词的基本词调也不同。先只听第一段ゆ的长度，再听整词并看高低音图。ゆう通常读作长 u；要使用日语う的唇形。",
+                "items": [
+                  {
+                    "id": "yuki",
+                    "hint": "ゆ・き，雪。"
+                  },
+                  {
+                    "id": "yuuki",
+                    "hint": "ゆ・う・き，勇气。"
+                  }
+                ]
+              },
+              {
+                "title": "平假名的长音怎样写？",
+                "note": "下面展示 a、i、u、e、o 的延长方法。实际词的拼写要一个一个记，不能见到相邻元音就一概判断为长音。",
+                "items": [
+                  {
+                    "id": "obaasan",
+                    "hint": "お・ば・あ・さ・ん：a 延长，五拍。"
+                  },
+                  {
+                    "id": "kiiro",
+                    "hint": "き・い・ろ：i 延长，三拍。"
+                  },
+                  {
+                    "id": "oneesan",
+                    "hint": "お・ね・え・さ・ん：e 延长，五拍。"
+                  },
+                  {
+                    "id": "sensei",
+                    "hint": "せ・ん・せ・い：せい通常为长 e。"
+                  },
+                  {
+                    "id": "otousan",
+                    "hint": "お・と・う・さ・ん：とう通常为长 o。"
+                  }
+                ]
+              },
+              {
+                "title": "片假名的ー不自己发音",
+                "note": "看ー前面的假名，重复的是它的元音，而不是任何固定的 a。横线有一拍，有时词里不止一根。",
+                "items": [
+                  {
+                    "id": "biiru",
+                    "hint": "ビ・ー・ル：i 延长。"
+                  },
+                  {
+                    "id": "koohii",
+                    "hint": "コ・ー・ヒ・ー：o、i 两处延长。"
+                  },
+                  {
+                    "id": "suupaa",
+                    "hint": "ス・ー・パ・ー：u、a 两处延长。"
+                  }
+                ]
+              }
+            ],
+            "rules": [
+              {
+                "vowel": "a",
+                "spell": "あ",
+                "example": "おばあさん",
+                "sound": "ばあ ≈ baa"
+              },
+              {
+                "vowel": "i",
+                "spell": "い",
+                "example": "きいろ",
+                "sound": "きい ≈ kii"
+              },
+              {
+                "vowel": "u",
+                "spell": "う",
+                "example": "ゆうき",
+                "sound": "ゆう ≈ yuu"
+              },
+              {
+                "vowel": "e",
+                "spell": "い ／ え",
+                "example": "せんせい ／ おねえさん",
+                "sound": "せい・ねえ ≈ see・nee"
+              },
+              {
+                "vowel": "o",
+                "spell": "う ／ お",
+                "example": "おとうさん ／ おおきい",
+                "sound": "とう・おお ≈ too・oo"
+              }
+            ],
+            "notes": [
+              {
+                "title": "为什么せんせい的末尾不是普通话 ei？",
+                "body": "日语不少汉语来源的词，え段后面写い，实际经常念长 e，例如せんせい、がくせい。お段后写う也常为长 o，例如おとうさん、がっこう。正式、仔细地念时也可能听见两个元音的变化；另外如「おおきい」「おねえさん」的长音保留お或え的拼写。"
+              },
+              {
+                "title": "什么时候不能机械照这个表？",
+                "body": "两个元音相邻未必就是同一长元音。例如「あお（青）」的 a 和 o 是两个不同元音；动词「おもう（思う）」的末尾う也不能只根据写法机械判成长 o。先认字，遇到新词跟可靠的整词录音。"
+              },
+              {
+                "title": "沪语近音只是找元音",
+                "body": "用上海话爱、衣、乌找发音位置，之后保持住调整好的日语元音一拍。上海话平日说话的音节长短不能直接决定日语长短音，不靠增加音量或提高音高来制造长音。"
+              }
+            ]
+          },
+          {
+            "id": "nasal-rhythm",
+            "name": "拨音复习",
+            "title": "ん和っ都多一拍，却不是一回事",
+            "lead": "回忆第四课：ん是鼻音的一拍。比较さっか和さんか，两者都是三拍，而且作家与参加的东京式基本词调都是0型。差别就在中间：小っ延长后面的辅音，ん则发鼻音。接不同声音时，鼻音的位置会跟着变。",
+            "groups": [
+              {
+                "title": "同样三拍，中间听出区别",
+                "note": "さんか中的ん在か前，舌背靠后保持鼻音；さっか的第二拍是k的闭塞，鼻子不需要发那个声音。",
+                "items": [
+                  {
+                    "id": "sakka",
+                    "hint": "第二拍是准备后面的 k。"
+                  },
+                  {
+                    "id": "sanka",
+                    "hint": "第二拍是 [ŋ] 类鼻音。"
+                  }
+                ]
+              },
+              {
+                "title": "回忆两个不同位置的ん",
+                "note": "ほ・ん・も・の中，ん在ま行前用双唇鼻音；き・ん・こ中，ん在か行前用舌背鼻音。它们都有独立的一拍，却不是一个固定的 n。",
+                "items": [
+                  {
+                    "id": "honmono",
+                    "hint": "ほんもの：双唇鼻音，四拍。"
+                  },
+                  {
+                    "id": "kinko",
+                    "hint": "きんこ：舌背鼻音，三拍。"
+                  }
+                ]
+              },
+              {
+                "title": "混在一起也照样能数清楚",
+                "note": "けっこん有促音与拨音，がっこう有促音与长音，せんせい有拨音与长音。看清楚每一个方格以后，听真人整词，再让自己的四拍节奏连起来。",
+                "items": [
+                  {
+                    "id": "kekkon",
+                    "hint": "け・っ・こ・ん，共四拍。"
+                  },
+                  {
+                    "id": "gakkou",
+                    "hint": "が・っ・こ・う，共四拍。"
+                  },
+                  {
+                    "id": "sensei",
+                    "hint": "せ・ん・せ・い，共四拍。"
+                  },
+                  {
+                    "id": "shinkansen",
+                    "hint": "し・ん・か・ん・せ・ん，共六拍。"
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "title": "为什么沪语的「侬」不等于日语の・ん？",
+                "body": "沪语侬的鼻韵尾在一个沪语音节里，不能因为用片假名约写ノン，就硬给沪语加一拍。反过来，日语ん是一个独立的节拍。这里借的是鼻音动作，不是把两套语言的节奏规定成一样。"
+              }
+            ]
+          }
+        ]
+      },
+      "shanghai": [
+        {
+          "word": "八",
+          "kana": "パッ",
+          "meaning": "八",
+          "shReading": {
+            "term": "八",
+            "spelling": "paq",
+            "ipa": "paʔ",
+            "note": ""
+          },
+          "note": "近音提示：小っ仅用来提示沪语入声末尾短收；不是叫侬把「八」念成日语两拍。"
+        },
+        {
+          "word": "搭",
+          "kana": "タッ",
+          "meaning": "搭",
+          "shReading": {
+            "term": "搭",
+            "spelling": "taq",
+            "ipa": "taʔ",
+            "note": ""
+          },
+          "note": "近音提示：收住的感觉可帮助理解促音，但搭的 q 与日语た行前的促音并非同一个音。"
+        },
+        {
+          "word": "格",
+          "kana": "カッ",
+          "meaning": "格",
+          "shReading": {
+            "term": "格",
+            "spelling": "kaq",
+            "ipa": "kaʔ",
+            "note": ""
+          },
+          "note": "近音提示：实际沪语是一个音节；日语词中的っ会预备后面的辅音。"
+        },
+        {
+          "word": "白",
+          "kana": "バッ",
+          "meaning": "白",
+          "shReading": {
+            "term": "白",
+            "spelling": "baq",
+            "ipa": "baʔ",
+            "note": ""
+          },
+          "note": "近音提示：借浊 b 和短收尾来记；片假名只是粗略提示。"
+        },
+        {
+          "word": "一",
+          "kana": "イッ",
+          "meaning": "一",
+          "shReading": {
+            "term": "一",
+            "spelling": "iq",
+            "ipa": "iʔ",
+            "note": ""
+          },
+          "note": "近音提示：上海话的一在这里仍为一个音节；不要额外念出つ。"
+        },
+        {
+          "word": "吃",
+          "kana": "チッ",
+          "meaning": "吃",
+          "shReading": {
+            "term": "吃",
+            "spelling": "chiq",
+            "ipa": "tɕʰiʔ",
+            "note": ""
+          },
+          "note": "近音提示：日语チ不需要那么强的送气，有些沪语口音的元音和起音也不同；只借短收动作。"
+        },
+        {
+          "word": "姆妈",
+          "kana": "ンマ",
+          "meaning": "姆妈",
+          "shReading": {
+            "term": "姆妈",
+            "spelling": "m-ma",
+            "ipa": "m̩ ma",
+            "note": ""
+          },
+          "note": "近音提示：这里只用ンマ提醒闭双唇的鼻音动作；沪语姆本身是成音节鼻音，不是日语的む。"
+        },
+        {
+          "word": "侬",
+          "kana": "ノン",
+          "meaning": "侬",
+          "shReading": {
+            "term": "侬",
+            "spelling": "non",
+            "ipa": "noŋ",
+            "note": ""
+          },
+          "note": "近音提示：作为近音标记尚可；沪语仍是一个音节，日语ノ・ン却是两拍。"
+        }
+      ],
+      "wordLead": "这回看到小っ、ん或长音符号，先在心里数拍，然后读整词。听录音比较，不要为了追求完全一样的拍长而把自然发音念得机械。表格里的淡色が仍是高低音的示意。",
+      "wordPronNote": "这里的音高图表示抽象的词调位置。小っ的闭塞阶段不一定有声，不能要求它本身发出某个音高；长音的高低可能在同一个持续元音内部变化。词中的い、う有时会清化变弱，那和促音、长音不是一回事。",
+      "sourceNote": "本课的听读均为 Tofugu 与 WaniKani、WEB JAPANESE BOOKS 的《Minimum Japanese》等公开授权真人录音。部分词沿用前几课录音；本课示意的拍子是读音教学辅助，不是实际录音的音长测量。授权及署名见仓库 audio/NOTICE.txt。",
+      "japanese": [
+        {
+          "id": "saka",
+          "kana": "さか",
+          "kanji": "坂",
+          "meaning": "坡、斜坡",
+          "mnemonic": "啥・价（ka）",
+          "accent": [
+            2
+          ],
+          "accentNote": "此处采用常见的尾高2型，另有1型记录。",
+          "audioFile": "audio/words/saka.mp3"
+        },
+        {
+          "id": "sakka",
+          "kana": "さっか",
+          "kanji": "作家",
+          "meaning": "作家",
+          "mnemonic": "啥・k 的闭塞一拍・价（ka）",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/sakka.mp3"
+        },
+        {
+          "id": "sanka",
+          "kana": "さんか",
+          "kanji": "参加",
+          "meaning": "参加",
+          "mnemonic": "啥・鼻音（舌背）・价（ka）",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/sanka.mp3"
+        },
+        {
+          "id": "oto",
+          "kana": "おと",
+          "kanji": "音",
+          "meaning": "声音",
+          "mnemonic": "瓜去 k・到（改 o）",
+          "accent": [
+            2
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/oto.mp3"
+        },
+        {
+          "id": "otto",
+          "kana": "おっと",
+          "kanji": "夫",
+          "meaning": "丈夫",
+          "mnemonic": "お・t 的闭塞一拍・と",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/otto.mp3"
+        },
+        {
+          "id": "gakki",
+          "kana": "がっき",
+          "kanji": "楽器",
+          "meaning": "乐器",
+          "mnemonic": "茄（ga）・k 的闭塞一拍・ki",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/gakki.mp3"
+        },
+        {
+          "id": "kitte",
+          "kana": "きって",
+          "kanji": "切手",
+          "meaning": "邮票",
+          "mnemonic": "ki・t 的闭塞一拍・对（te）",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/kitte.mp3"
+        },
+        {
+          "id": "zasshi",
+          "kana": "ざっし",
+          "kanji": "雑誌",
+          "meaning": "杂志",
+          "mnemonic": "柴（za）・延长し的摩擦・西",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/zasshi.mp3"
+        },
+        {
+          "id": "kippu",
+          "kana": "きっぷ",
+          "kanji": "切符",
+          "meaning": "车票、票",
+          "mnemonic": "ki・p 的闭塞一拍・布*",
+          "accent": [
+            0
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/kippu.mp3"
+        },
+        {
+          "id": "yuki",
+          "kana": "ゆき",
+          "kanji": "雪",
+          "meaning": "雪",
+          "mnemonic": "yu・ki",
+          "accent": [
+            2
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/yuki.mp3"
+        },
+        {
+          "id": "yuuki",
+          "kana": "ゆうき",
+          "kanji": "勇気",
+          "meaning": "勇气",
+          "mnemonic": "yu（多留一拍 u）・ki",
+          "accent": [
+            1
+          ],
+          "accentNote": "同一个持续的长 u 内可以有音高变化。",
+          "audioFile": "audio/words/yuuki.mp3",
+          "longMora": [
+            1
+          ]
+        },
+        {
+          "id": "obaasan",
+          "kana": "おばあさん",
+          "kanji": "お婆さん",
+          "meaning": "奶奶、老奶奶",
+          "mnemonic": "お・ba（延长 a）・さ・ん",
+          "accent": [
+            2
+          ],
+          "accentNote": "お・ば・あ・さ・ん，共五拍。",
+          "audioFile": "audio/words/obaasan.mp3",
+          "longMora": [
+            2
+          ]
+        },
+        {
+          "id": "kiiro",
+          "kana": "きいろ",
+          "kanji": "黄色",
+          "meaning": "黄色",
+          "mnemonic": "ki（延长 i）・老（轻弹舌尖、改 o）",
+          "accent": [
+            0
+          ],
+          "accentNote": "き・い・ろ，共三拍。",
+          "audioFile": "audio/words/kiiro.mp3",
+          "longMora": [
+            1
+          ]
+        },
+        {
+          "id": "oneesan",
+          "kana": "おねえさん",
+          "kanji": "お姉さん",
+          "meaning": "姐姐；对年轻女性的称呼",
+          "mnemonic": "お・内（延长 e）・さ・ん",
+          "accent": [
+            2
+          ],
+          "accentNote": "",
+          "audioFile": "audio/words/oneesan.mp3",
+          "longMora": [
+            2
+          ]
+        },
+        {
+          "id": "sensei",
+          "kana": "せんせい",
+          "kanji": "先生",
+          "meaning": "老师",
+          "mnemonic": "三（se）・鼻音・せ（延长 e）",
+          "accent": [
+            3
+          ],
+          "accentNote": "せ・ん・せ・い，末尾通常为长 e。",
+          "audioFile": "audio/words/sensei.mp3",
+          "longMora": [
+            3
+          ]
+        },
+        {
+          "id": "otousan",
+          "kana": "おとうさん",
+          "kanji": "お父さん",
+          "meaning": "爸爸",
+          "mnemonic": "お・と（延长 o）・さ・ん",
+          "accent": [
+            2
+          ],
+          "accentNote": "とう通常读长 o。",
+          "audioFile": "audio/words/otousan.mp3",
+          "longMora": [
+            2
+          ]
+        },
+        {
+          "id": "biiru",
+          "kana": "ビール",
+          "kanji": "ビール",
+          "meaning": "啤酒",
+          "mnemonic": "皮（延长 i）・路（轻弹、改 u）",
+          "accent": [
+            1
+          ],
+          "accentNote": "ビ・ー・ル，三拍。",
+          "audioFile": "audio/words/biiru.mp3",
+          "longMora": [
+            1
+          ]
+        },
+        {
+          "id": "koohii",
+          "kana": "コーヒー",
+          "kanji": "コーヒー",
+          "meaning": "咖啡",
+          "mnemonic": "瓜（延长 o）・hi（延长 i）",
+          "accent": [
+            3
+          ],
+          "accentNote": "两根ー，各占一拍。",
+          "audioFile": "audio/words/koohii.mp3",
+          "longMora": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "suupaa",
+          "kana": "スーパー",
+          "kanji": "スーパー",
+          "meaning": "超市",
+          "mnemonic": "苏*（延长 u）・爸（延长 a）",
+          "accent": [
+            1
+          ],
+          "accentNote": "两根ー，共四拍。",
+          "audioFile": "audio/words/suupaa.mp3",
+          "longMora": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "honmono",
+          "kana": "ほんもの",
+          "kanji": "本物",
+          "meaning": "真品、真的东西",
+          "mnemonic": "ほ・闭唇鼻音・も・の",
+          "accent": [
+            0
+          ],
+          "accentNote": "复习第四课的ん。",
+          "audioFile": "audio/words/honmono.mp3"
+        },
+        {
+          "id": "kinko",
+          "kana": "きんこ",
+          "kanji": "金庫",
+          "meaning": "保险箱",
+          "mnemonic": "ki・舌背鼻音・瓜",
+          "accent": [
+            1
+          ],
+          "accentNote": "复习第四课的ん。",
+          "audioFile": "audio/words/kinko.mp3"
+        },
+        {
+          "id": "kekkon",
+          "kana": "けっこん",
+          "kanji": "結婚",
+          "meaning": "结婚",
+          "mnemonic": "盖・k 的闭塞一拍・瓜・鼻音（词尾）",
+          "accent": [
+            0
+          ],
+          "accentNote": "促音与拨音分别占一拍。",
+          "audioFile": "audio/words/kekkon.mp3"
+        },
+        {
+          "id": "gakkou",
+          "kana": "がっこう",
+          "kanji": "学校",
+          "meaning": "学校",
+          "mnemonic": "茄・k 的闭塞一拍・こ（延长 o）",
+          "accent": [
+            0
+          ],
+          "accentNote": "促音加长音，共四拍。",
+          "audioFile": "audio/words/gakkou.mp3",
+          "longMora": [
+            3
+          ]
+        },
+        {
+          "id": "shinkansen",
+          "kana": "しんかんせん",
+          "kanji": "新幹線",
+          "meaning": "新干线",
+          "mnemonic": "し・鼻音・か・鼻音・せ・鼻音",
+          "accent": [
+            3
+          ],
+          "accentNote": "三个ん都占一拍，位置可变化。",
+          "audioFile": "audio/words/shinkansen.mp3"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "「さっか（作家）」占几拍？",
+          "options": [
+            "两拍",
+            "三拍",
+            "四拍"
+          ],
+          "answer": "三拍",
+          "explanation": "さ・っ・か，每格一拍。小っ不是另念つ。"
+        },
+        {
+          "prompt": "听真人录音，选择对应的词。",
+          "options": [
+            "さか（坂）",
+            "さっか（作家）",
+            "さんか（参加）"
+          ],
+          "answer": "さんか（参加）",
+          "explanation": "这里中间听得到鼻音，さんか；不是辅音闭塞。",
+          "audioFile": "audio/words/sanka.mp3"
+        },
+        {
+          "prompt": "听一听，录音是哪一个？",
+          "options": [
+            "おと（音）",
+            "おっと（夫）",
+            "おおと"
+          ],
+          "answer": "おっと（夫）",
+          "explanation": "中间的t闭塞有促音的一拍，念お・っ・と。",
+          "audioFile": "audio/words/otto.mp3"
+        },
+        {
+          "prompt": "「ざっし（雑誌）」里的小っ要怎么发？",
+          "options": [
+            "单独念成つ",
+            "强行闭住喉咙一拍",
+            "在し前延长摩擦声"
+          ],
+          "answer": "在し前延长摩擦声",
+          "explanation": "接擦音的促音会保持摩擦，而不是所有情况都完全无声。"
+        },
+        {
+          "prompt": "上海话「八」的 paq 和日语词中的ぱっ有什么关系？",
+          "options": [
+            "完全一样，都占两拍",
+            "只能借短收动作，沪语的入声尾属于本音节",
+            "沪语八应该把末尾念成tsu"
+          ],
+          "answer": "只能借短收动作，沪语的入声尾属于本音节",
+          "explanation": "入声尾不是日语促音独立的一拍；日语还需要准备后续辅音。"
+        },
+        {
+          "prompt": "听录音，选正确的拼写。",
+          "options": [
+            "ゆき（雪）",
+            "ゆうき（勇気）",
+            "ゆっき"
+          ],
+          "answer": "ゆうき（勇気）",
+          "explanation": "ゆう的u比ゆ多占一拍，ゆ・う・き。",
+          "audioFile": "audio/words/yuuki.mp3"
+        },
+        {
+          "prompt": "「せんせい」的末尾せい一般怎样读？",
+          "options": [
+            "接日语的长e",
+            "长i",
+            "把せ读两次"
+          ],
+          "answer": "接日语的长e",
+          "explanation": "常用读法是一个持续的e，占せ・い两个拍子。"
+        },
+        {
+          "prompt": "尾巴的「ー」怎样念？",
+          "options": [
+            "固定念a",
+            "延长前一个元音一拍",
+            "没有声音也不占拍"
+          ],
+          "answer": "延长前一个元音一拍",
+          "explanation": "ビール中延长i，コーヒー中分别延长o与i。"
+        },
+        {
+          "prompt": "「けっこん（結婚）」一共几拍？",
+          "options": [
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": "4",
+          "explanation": "け・っ・こ・ん，促音和拨音都各占一拍。"
+        },
+        {
+          "prompt": "「がっこう（学校）」里面两个特殊拍分别是哪两个？",
+          "options": [
+            "っ和う（长o）",
+            "っ和ん",
+            "が和こ"
+          ],
+          "answer": "っ和う（长o）",
+          "explanation": "が・っ・こ・う：中间是促音，最后的う延长こ的o。"
+        },
+        {
+          "prompt": "「きんこ（金庫）」的ん该怎么发？",
+          "options": [
+            "像普通话恩，多加一个元音",
+            "提前做か行的舌背鼻音位置，留一拍",
+            "跟着き把元音拉长"
+          ],
+          "answer": "提前做か行的舌背鼻音位置，留一拍",
+          "explanation": "か行前的ん常是舌背鼻音，仍然作为独立的一拍。"
+        },
+        {
+          "prompt": "「コーヒー」有几拍？",
+          "options": [
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "4",
+          "explanation": "コ・ー・ヒ・ー，两根横线各占一拍。"
+        }
+      ]
     }
   },
-  "edition": "发音校订版",
+  "edition": "真人录音版 · 六课",
   "toneGuide": {
     "examples": [
       {

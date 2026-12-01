@@ -340,3 +340,50 @@ main{padding:0 44px;min-width:0}
 .reading-extras{margin:12px 0 0}
 .recording-pending{font-size:12px;color:var(--muted)}
 @media(max-width:650px){.recording-controls{align-items:flex-end}.context-reading{text-align:right;max-width:112px}}
+
+/* Lessons 05–06: recorded clear/voiced comparisons and mora counting. */
+.voice-grid,.rhythm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.voice-card,.rhythm-card{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:16px;min-width:0}
+.voice-card h3,.rhythm-group h3,.rhythm-rules h3{font:700 18px/1.45 var(--serif);color:var(--ink);margin:0 0 7px}
+.voice-card>p,.rhythm-card>p{font-size:14px;color:var(--muted);line-height:1.65;margin:0 0 12px}
+.voice-items{display:flex;gap:8px}
+.voice-item{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:5px;padding:10px 5px 8px;background:#f6f2e9;border:1px solid #e6dfd2;border-radius:6px}
+.voice-item>strong{font:650 36px/1.15 var(--kana);color:var(--accent-dark)}
+.voice-item>span{font-size:13px;color:#50594f;font-weight:650}
+.voice-item .listen{padding:5px 12px;justify-content:center;min-height:38px}
+.rhythm-grid.overview{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rhythm-group{margin:25px 0 0}
+.rhythm-group h3{font-size:20px}
+.rhythm-group>.section-lead{margin-bottom:12px}
+.rhythm-card-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-bottom:13px}
+.rhythm-word{font:700 25px/1.35 var(--kana);color:var(--accent-dark);letter-spacing:.03em}
+.rhythm-kanji{font-size:14px;font-weight:600;margin-left:6px}
+.rhythm-meaning{font-size:14px;color:var(--muted);display:block;margin-top:2px}
+.rhythm-card-head .listen{min-height:38px;flex-shrink:0}
+.beat-cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-bottom:5px}
+.beat-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:76px;border-radius:5px;padding:5px 1px;border:1px solid #e2dcd0;background:#f3efe5;color:#424b42}
+.beat-cell>strong{font:700 clamp(20px,3vw,30px)/1.2 var(--kana);letter-spacing:0}
+.beat-index{font-size:11px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.beat-action{font-size:11px;line-height:1.5;font-weight:600}
+.beat-total{display:block;text-align:right;font-weight:700;font-size:13px;color:#555d54;margin:4px 0}
+.beat-cell.stop,.beat-legend .stop{background:#f3e4dd;border-color:#e1bcb1;color:#833b31}
+.beat-cell.nasal,.beat-legend .nasal{background:var(--green-pale);border-color:#b4cabc;color:#335d46}
+.beat-cell.length,.beat-legend .length{background:var(--gold-pale);border-color:#e1d1a8;color:#76591f}
+.beat-legend{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.beat-legend>span{border:1px solid #dfdbd2;background:#f3efe5;border-radius:5px;font-size:12px;font-weight:650;padding:4px 8px}
+.rhythm-card>p{margin:8px 0 0;min-height:1.4em}
+.rhythm-callout{padding:11px 14px;background:var(--accent-pale);border-radius:7px;border:1px solid #e4c9c0;font-size:15px;color:#69403a;margin:14px 0 0}
+.rhythm-rules{margin:25px 0 0}
+.rhythm-rule-table{border-collapse:collapse;width:100%;min-width:440px;text-align:left;background:var(--white)}
+.rhythm-rule-table td,.rhythm-rule-table th{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rhythm-rule-table thead th{font-size:13px;background:#eeeae1;color:#555d54}
+.rhythm-rule-table tbody th{font:700 19px/1.4 var(--sans);color:var(--accent-dark)}
+.rhythm-rule-table td{font-size:15px}
+.rhythm-notes{margin:18px 0 0}
+.quiz-listen{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px;border-radius:7px;border:1px solid #e3d9c9;background:#f4f0e7;margin:-3px 0 14px}
+.quiz-listen>span{font-size:13px;color:var(--muted)}
+.chart-cell .roman{white-space:nowrap}
+@media(max-width:1050px){.rhythm-grid.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.rhythm-grid.overview .rhythm-card:last-child{grid-column:1/-1}}
+@media(max-width:640px){.voice-grid,.rhythm-grid,.rhythm-grid.overview{grid-template-columns:1fr}.rhythm-grid.overview .rhythm-card:last-child{grid-column:auto}.rhythm-card,.voice-card{padding:13px}.beat-cell>strong{font-size:25px}.rhythm-rule-table td,.rhythm-rule-table th{padding:9px}.voice-item .listen{min-height:40px}}
+@media(max-width:380px){.beat-action{font-size:10px}.beat-cell{min-height:68px}.beat-cells{gap:3px}}
+@media print{.rhythm-card,.voice-card{break-inside:avoid}.quiz-listen{display:none}}

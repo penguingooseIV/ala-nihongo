@@ -9,7 +9,7 @@ lesson text or website code. No claim of endorsement is made.
 Per-file attribution, source, original checksum, editing notes, and output
 checksum: audio/manifest.json.
 
-1. Kana and the first ten row drills (audio/kana/, audio/rows/ except nasal-words):
+1. Basic kana and the first ten row drills (the earlier kana files and basic row drills):
    Copyright Tae Kim, Guide to Learning Japanese — Hiragana.
    Original teaching recordings: basic_sounds.zip
    https://guidetojapanese.org/learn/grammar/hiragana
@@ -82,3 +82,36 @@ The published course deliberately has no device speech-synthesis fallback.
 九九（くく） and 秋刀魚（さんま） remain as supplementary reading items until
 suitable, redistributable recordings can be obtained. The main listening
 practice uses 茎（くき） and 本物（ほんもの）, respectively.
+
+
+6. Lesson 05 voiced / semi-voiced kana and five new row drills:
+   FUN Japanese Learning, Japanese teaching recordings.
+   Distributed by Arsalan Anwari as Kana Sounds (dataset) and Kana Trainer.
+   Original course: https://funjapaneselearning.com/katakana-course-3/
+   Distribution: https://huggingface.co/datasets/arsalan-anwari/kana-sounds
+   Data and per-recording source files:
+   https://github.com/arsalan-anwari/kana-trainer/tree/HEAD/data/audio
+   Licence (recordings, as declared by the distribution): CC BY 4.0.
+   https://creativecommons.org/licenses/by/4.0/
+   Changes: individual recordings renamed only, 23 unique clips;
+   ぢ and づ reuse the recordings of じ and ず in the modern standard
+   pronunciation. Rows join intact recordings with pauses and matched gain,
+   MP3 encoding. The links and original Git blob checksums of each clip
+   are recorded in manifest.json.
+
+7. Lesson 05–06 loanwords from Minimum Japanese:
+   Minimum Japanese sound files (c) 2019 webjapanese.com.
+   Speaker: AIRI; encoding: Kota Aramaki (from original MP3 metadata).
+   Source: https://webjapanese.com/archives/6539
+   Publisher's shared original archive: MJ_Alfa_v10.zip, version 1.0.
+   https://drive.google.com/drive/folders/1vE18hz5Qeg2oMR7C7EAmQk7-MA7G77SH
+   Archive readme and embedded audio metadata expressly state the
+   Creative Commons Attribution 4.0 International License:
+   https://creativecommons.org/licenses/by/4.0/
+   Changes: retain entire naturally spoken word; trim surrounding silence,
+   adjust gain, mono MP3 encode. No synthesis, pitch or speed changes.
+
+All other new vocabulary recordings in Lessons 05–06 are unchanged
+WaniKani / Tofugu native speech files (see section 2). The mora tiles represent
+phonological counting and the type of articulation, not measured acoustic
+durations; they do not modify the natural speech recording.

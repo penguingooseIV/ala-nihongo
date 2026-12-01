@@ -95,9 +95,13 @@
           : '<div class="lesson-link planned">' + body + '</div>';
       }).join('') + '</div>';
 
-    var items = [{id:'intro', name:current === '01' ? '认识假名' : '本课导读'}, {id:'tones',name:'日语的高低音'}, {id:'chart', name:'本课假名'}];
+    var items = [{id:'intro', name:current === '01' ? '认识假名' : '本课导读'}, {id:'tones',name:'日语的高低音'}, {id:'chart', name:chapter.rhythm ? '三组声音数拍' : '本课假名'}];
+    if (chapter.voiceContrast) items.push({id:'voice-contrast', name:'清浊对照听读'});
     chapter.rows.forEach(function (r) { items.push({id:r.id, name:r.name + '：' + r.heading}); });
     if (extra) items.push({id:extra.id, name:extra.name + '：' + extra.heading});
+    if (chapter.rhythm) chapter.rhythm.sections.forEach(function(r) {
+      items.push({id:r.id, name:r.name + '：' + r.title});
+    });
     items = items.concat([{id:'shanghai',name:'拼读上海话'},{id:'japanese',name:'拼读日语词'},{id:'practice',name:'来试试'}]);
     document.getElementById('section-nav').innerHTML = items.map(function (i) {
       return '<a href="#' + esc(i.id) + '">' + esc(i.name) + '</a>';
@@ -107,7 +111,7 @@
     return '<section class="hero" id="intro"><div class="lesson-chip">第 ' + esc(Number(current)) + ' 课</div>' +
       '<h1>' + esc(chapter.title) + '</h1><p class="hero-subtitle" lang="ja">' + esc(chapter.subtitle) + '</p>' +
       '<p class="hero-headline">' + esc(chapter.headline) + '</p><p class="hero-lead">' + esc(chapter.lead) +
-      '</p><div class="hero-meta"><span class="meta-chip">' + soundCount + ' 个新假名</span><span class="meta-chip">初学者</span><span class="meta-chip">沪语近音 · 日语发音</span><span class="meta-chip reviewed">真人录音版</span></div></section>';
+      '</p><div class="hero-meta"><span class="meta-chip">' + esc(chapter.metaLabel || (soundCount + ' 个新假名')) + '</span><span class="meta-chip">初学者</span><span class="meta-chip">沪语近音 · 日语发音</span><span class="meta-chip reviewed">真人录音版</span></div></section>';
   }
   function renderIntro() {
     if (chapter.introNotes) {
@@ -129,20 +133,21 @@
       '</div><p class="tone-foot"><b>看淡色的が：</b>它只是用来展示接助词后的高度，并不是词的一部分。顔⓪、家②单念都可以是低高；只有接助词时才容易区别。句子语气和个别词的调型也会变化。</p></div></section>';
   }
   function renderChart() {
-    return '<section class="lesson-section" id="chart"><h2>今天的五十音图</h2><p class="section-lead">' + esc(chapter.chartLead || (chapter.rows.length + ' 行，' + soundCount + ' 个声音。点击表里的假名，可以跳到对应的发音讲解。')) + '</p>' +
+    return '<section class="lesson-section" id="chart"><h2>' + esc(chapter.chartTitle || '今天的五十音图') + '</h2><p class="section-lead">' + esc(chapter.chartLead || (chapter.rows.length + ' 行，' + soundCount + ' 个声音。点击表里的假名，可以跳到对应的发音讲解。')) + '</p>' +
       '<div class="chart-wrap"><div class="chart-top"><span class="chart-heading">假名 / 罗马音 / 沪语例字</span><div class="mode-switch" role="group" aria-label="选择假名显示方式">' +
       '<button type="button" data-mode="both" class="active" aria-pressed="true">两种都看</button><button type="button" data-mode="hira" aria-pressed="false">平假名</button><button type="button" data-mode="kata" aria-pressed="false">片假名</button></div></div>' +
       '<div id="chart-grid" class="chart-grid"></div><div class="chart-caption"><span class="bullet" aria-hidden="true"></span><span>' + esc(chapter.chartHint || '近音仅作参考，请仔细区别沪语和日语发音。') + '</span></div></div></section>';
   }
   function renderChartCells() {
     var chartGrid = document.getElementById('chart-grid');
+    if (!chartGrid) return;
     function chartCell(s, classes) {
       if (!s) return '<div class="chart-cell chart-empty' + classes + '" aria-hidden="true"></div>';
       var kana = mode === 'both' ? '<span class="hira">' + esc(s.hira) + '</span><span class="kata">' + esc(s.kata) + '</span>'
         : '<span class="only">' + esc(mode === 'hira' ? s.hira : s.kata) + '</span>';
       return '<button type="button" class="chart-cell' + classes + (s.kind === 'focus' ? ' focus' : '') +
-        '" data-jump="sound-' + esc(s.romaji) + '" aria-label="学习 ' + esc(s.hira + '、' + s.kata + '，' + s.romaji) +
-        '"><span class="pair" lang="ja">' + kana + '</span><span class="roman">' + esc(s.romaji) +
+        '" data-jump="sound-' + esc(s.romaji) + '" aria-label="学习 ' + esc(s.hira + '、' + s.kata + '，' + (s.romanLabel || s.romaji)) +
+        '"><span class="pair" lang="ja">' + kana + '</span><span class="roman">' + esc(s.romanLabel || s.romaji) +
         '</span><span class="example">' + esc(s.chartExample || (s.kind === 'focus' ? '重点练习' : s.example)) + '</span></button>';
     }
     var out = '<div class="chart-corner"></div>' + ['あ','い','う','え','お'].map(function (v) {
@@ -162,9 +167,9 @@
   function renderSound(s) {
     return '<article class="sound-card ' + esc(s.kind) + '" id="sound-' + esc(s.romaji) + '">' +
       '<div class="sound-head"><div class="sound-pair"><span class="hira" lang="ja">' + esc(s.hira) + '</span><span class="kata" lang="ja">' +
-      esc(s.kata) + '</span><span class="roman">' + esc(s.romaji) + '</span></div><span class="status ' + esc(s.kind) + '">' +
+      esc(s.kata) + '</span><span class="roman">' + esc(s.romanLabel || s.romaji) + '</span></div><span class="status ' + esc(s.kind) + '">' +
       esc(s.status) + '</span></div><div class="example-line"><div class="example-text"><strong>' + esc(s.example) +
-      '</strong><span class="example-phrase">' + esc(s.phrase) + '</span></div>' + recordedButton(s.audioFile, s.hira === 'ん' ? 'ほん（词中的ん）' : (s.hira === 'を' ? 'を（与お同音）' : s.hira), s.listenCaption || '听录音') + '</div>' +
+      '</strong><span class="example-phrase">' + esc(s.phrase) + '</span></div>' + recordedButton(s.audioFile, s.audioLabel || (s.hira === 'ん' ? 'ほん（词中的ん）' : (s.hira === 'を' ? 'を（与お同音）' : s.hira)), s.listenCaption || '听录音') + '</div>' +
       '<div class="sound-check"><div class="jp-sound"><span class="pron-label">日语参考音值</span> <span class="ipa">' + esc(s.ipaJa) + '</span></div>' +
       shReading(s.shReading,false) + '</div><p class="lesson-paragraph">' +
       esc(s.description) + '</p><div class="tip"><strong>留个心：</strong>' + esc(s.tip) + '</div></article>';
@@ -185,8 +190,67 @@
       esc(r.drill.sequence.join('　')) + '</p><p class="drill-cue">' + esc(r.drill.cue) + '</p><p class="drill-desc">' + esc(r.drill.description) +
       '</p><p class="recording-note">每个' + (r.nasalExamples ? '词' : '假名') + '的原始录音之间留有停顿，可以跟着念。</p></div>' + recordedButton(r.drill.audioFile,r.drill.sequence.join('、'), r.nasalExamples ? '听五个词' : '整行跟读', '逐个播放真人／教材录音，中间有停顿') + '</div></section>';
   }
+  function renderVoiceContrast() {
+    var c = chapter.voiceContrast;
+    if (!c) return '';
+    return '<section class="lesson-section" id="voice-contrast"><h2>' + esc(c.title) +
+      '</h2><p class="section-lead">' + esc(c.lead) + '</p><div class="voice-grid">' +
+      c.groups.map(function(g) {
+        return '<div class="voice-card"><h3>' + esc(g.title) + '</h3><p>' + esc(g.cue) + '</p><div class="voice-items">' +
+          g.items.map(function(i) {
+            return '<div class="voice-item"><strong lang="ja">' + esc(i.kana) + '</strong><span>' + esc(i.label) +
+              '</span>' + recordedButton(i.path, i.kana + '（清浊对照）', '听') + '</div>';
+          }).join('') + '</div></div>';
+      }).join('') + '</div></section>';
+  }
+  // The mora cells illustrate counting and the type of action, not waveform
+  // measurements; a geminate or long vowel is never synthesized by the site.
+  function renderBeatCells(w) {
+    var units = splitMora(w.kana), longMora = w.longMora || [];
+    var kinds = units.map(function(k,i) {
+      if (/[っッ]/.test(k)) return ['stop','辅音'];
+      if (/[んン]/.test(k)) return ['nasal','鼻音'];
+      if (k === 'ー' || longMora.indexOf(i) >= 0) return ['length','延长'];
+      return ['ordinary','出声'];
+    });
+    return '<div class="beat-cells" role="img" aria-label="' + esc(units.join('・') + '，共' + units.length + '拍') + '">' +
+      units.map(function(k,i) {
+        return '<span class="beat-cell ' + kinds[i][0] + '"><span class="beat-index">' + (i+1) +
+          '</span><strong lang="ja">' + esc(k) + '</strong><span class="beat-action">' + kinds[i][1] + '</span></span>';
+      }).join('') + '</div><span class="beat-total">' + units.length + ' 拍</span>';
+  }
+  function renderRhythmExample(item) {
+    var w = chapter.japanese.find(function(v) { return v.id === item.id; });
+    if (!w) return '';
+    return '<article class="rhythm-card"><div class="rhythm-card-head"><div><strong lang="ja" class="rhythm-word">' +
+      esc(w.kana) + '</strong><span class="rhythm-kanji" lang="ja">' + esc(w.kanji === w.kana ? '' : w.kanji) +
+      '</span><span class="rhythm-meaning">' + esc(w.meaning) + '</span></div>' +
+      recordedButton(w.audioFile, w.kana + '（' + w.kanji + '）节拍练习', '听整词') +
+      '</div>' + renderBeatCells(w) + '<p>' + esc(item.hint || '') + '</p></article>';
+  }
+  function renderRhythmOverview() {
+    return '<section class="lesson-section" id="chart"><h2>' + esc(chapter.chartTitle) +
+      '</h2><p class="section-lead">' + esc(chapter.chartLead) +
+      '</p><div class="beat-legend"><span class="ordinary">普通拍</span><span class="stop">促音 / 延长辅音</span><span class="nasal">拨音 / 鼻音</span><span class="length">长音 / 延长元音</span></div>' +
+      '<div class="rhythm-grid overview">' + chapter.rhythm.overview.map(renderRhythmExample).join('') +
+      '</div><p class="rhythm-callout">さか、さっか、さんか念成两拍、三拍、三拍：不是看字写得大不大，而是每一格都要数到。对照听时，自己用手敲拍就好。</p></section>';
+  }
+  function renderRhythmSection(r) {
+    var rules = r.rules ? '<div class="rhythm-rules"><h3>长音拼写小抄</h3><div class="table-wrap"><table class="rhythm-rule-table"><thead><tr><th scope="col">元音</th><th scope="col">常添的假名</th><th scope="col">例词</th><th scope="col">发音提示</th></tr></thead><tbody>' +
+      r.rules.map(function(row) { return '<tr><th scope="row">' + esc(row.vowel) + '</th><td lang="ja">' + esc(row.spell) +
+        '</td><td lang="ja">' + esc(row.example) + '</td><td>' + esc(row.sound) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>' : '';
+    return '<section class="lesson-section" id="' + esc(r.id) + '"><div class="row-title"><h2>' + esc(r.title) +
+      '</h2><span class="row-roman">' + esc(r.name) + '</span></div><p class="section-lead">' + esc(r.lead) + '</p>' +
+      r.groups.map(function(g) { return '<div class="rhythm-group"><h3>' + esc(g.title) + '</h3><p class="section-lead">' +
+        esc(g.note) + '</p><div class="rhythm-grid">' + g.items.map(renderRhythmExample).join('') + '</div></div>'; }).join('') +
+      rules + '<div class="intro-notes rhythm-notes">' + r.notes.map(function(n) {
+        return '<div class="note-card"><div class="mini-title">' + esc(n.title) + '</div><p>' + esc(n.body) + '</p></div>';
+      }).join('') + '</div></section>';
+  }
   function renderShanghai() {
-    return '<section class="lesson-section" id="shanghai"><h2>试试看：用假名拼上海话</h2><p class="section-lead">片假名旁的「≈」表示借音，不是标准沪语转写。每张卡列出沪语拼音、参考音值和需要调整的发音动作。侬可以按自己的上海话口音来体会。</p>' +
+    return '<section class="lesson-section" id="shanghai"><h2>试试看：用假名拼上海话</h2><p class="section-lead">片假名旁的「≈」表示借音，不是标准沪语转写。每张卡列出沪语拼音、参考音值和需要调整的发音动作。侬可以按自己的上海话口音来体会。' +
+      (chapter.rhythm ? ' 本课片假名中的小ッ、ン只作为短收音和鼻音动作的提醒，不代表沪语要按日语拍数来念。' : '') + '</p>' +
       '<div class="play-top"><span class="eyebrow" style="margin:0">沪语拼读卡</span><button type="button" id="flash-toggle" class="outline-button" aria-pressed="false">遮住注音，练一遍</button></div><div class="flash-grid" id="flash-grid"></div></section>';
   }
   function renderFlash() {
@@ -209,24 +273,29 @@
         return '<span lang="ja">' + esc(w.kana + '（' + w.kanji + '）') + '</span>：' + esc(w.meaning) + '；高低音 ' +
           esc((w.accent || []).join('／')) + ' 型；沪语近音：' + esc(w.mnemonic) + '。' + esc(w.accentNote || '') + ' 暂未找到合适的公开录音，可先自己拼读。';
       }).join('　') + '</div>' : '';
-    return '<section class="lesson-section" id="japanese"><h2>反过来念真的日语</h2><p class="section-lead">每个词的假名、词义以及东京式高低音分别列出。图中的淡色が是示意接助词时的音高；沪语提示只借单个音，不是整词翻译。带 * 的沪语例字要改用日语う的口型。</p>' +
-      '<div class="word-pron-note"><strong>听上去少了一个音？</strong> 日语的い、う在清音之间、某些词尾会轻到几乎听不见，例如くつ、した、あした、ひと。这不是另加促音，也不是少了一拍。高低音图表示基本词调，不是实际声波。' +
-      (chapter.japanese.some(function(w){return !!w.audioContext;}) ? '　遇到「はし」「はな」这样的同音词，可以加助词听差别。点「听例句」，留意开头那个词和助词的高低。' : '') +
+    return '<section class="lesson-section" id="japanese"><h2>反过来念真的日语</h2><p class="section-lead">' +
+      esc(chapter.wordLead || '每个词的假名、词义以及东京式高低音分别列出。图中的淡色が是示意接助词时的音高；沪语提示只借单个音，不是整词翻译。带 * 的沪语例字要改用日语う的口型。') + '</p>' +
+      '<div class="word-pron-note">' + (chapter.wordPronNote ? '<strong>留个心：</strong> ' + esc(chapter.wordPronNote) :
+      '<strong>听上去少了一个音？</strong> 日语的い、う在清音之间、某些词尾会轻到几乎听不见，例如くつ、した、あした、ひと。这不是另加促音，也不是少了一拍。高低音图表示基本词调，不是实际声波。' +
+      (chapter.japanese.some(function(w){return !!w.audioContext;}) ? '　遇到「はし」「はな」这样的同音词，可以加助词听差别。点「听例句」，留意开头那个词和助词的高低。' : '')) +
       '</div><div class="table-wrap"><table class="word-table"><thead><tr><th scope="col">日语／东京式高低音</th><th scope="col">意思</th><th scope="col">沪语近音提示</th><th scope="col">真人录音</th></tr></thead><tbody>' +
       chapter.japanese.map(function (w) {
         var context = w.audioContext;
         return '<tr><td class="word-reading"><span class="reading" lang="ja">' + esc(w.kana) + '</span><span class="kanji" lang="ja">' + esc(w.kanji) + '</span><div class="word-accents">' +
-          (w.accent || []).map(function(n,i){return pitchGraph(w.kana,n,!(w.accentLabels && w.accentLabels[i] === '时间副词'),w.accentLabels && w.accentLabels[i]);}).join('') +
+          (w.accent || []).map(function(n,i){return pitchGraph(w.kana,n,w.graphFollowing !== false && !(w.accentLabels && w.accentLabels[i] === '时间副词'),w.accentLabels && w.accentLabels[i]);}).join('') +
           '</div>' + (w.accentNote ? '<span class="accent-note">' + esc(w.accentNote) + '</span>' : '') + '</td><td class="word-meaning">' +
           esc(w.meaning) + '</td><td class="mnemonic">' + esc(w.mnemonic) + '</td><td class="word-listen"><div class="recording-controls">' +
           recordedButton(w.audioFile,w.kana + '（' + w.kanji + '）') +
           (context ? recordedButton(context.audioFile,context.text,'听例句','播放真人原句：' + context.text) + '<span class="context-reading" lang="ja">' + esc(context.text) + '</span>' : '') +
           '</div></td></tr>';
       }).join('') + '</tbody></table></div>' + extraHtml +
-      '<p class="section-lead recording-credit">本课听读均使用已录制的人声或教材音频，直接播放本地文件。不同录音者的音色、语速可能略有差别。录音来自 Tae Kim、Tofugu 与 WaniKani、东京外国语大学、Fukujinzuke 及 Prosodic ABX。授权及署名见仓库 audio/NOTICE.txt。</p></section>';
+      '<p class="section-lead recording-credit">' + esc(chapter.sourceNote || '本课听读均使用已录制的人声或教材音频，直接播放本地文件。不同录音者的音色、语速可能略有差别。录音来自 Tae Kim、Tofugu 与 WaniKani、东京外国语大学、Fukujinzuke 及 Prosodic ABX。授权及署名见仓库 audio/NOTICE.txt。') + '</p></section>';
   }
   function renderPractice() {
-    return '<section class="lesson-section" id="practice"><h2>侬记得多少？</h2><p class="section-lead">' + chapter.quiz.length + ' 道小题，试试今天的新假名。做错也不要紧，答案会说明为什么。</p><div class="quiz-panel" id="quiz-panel" aria-live="polite"></div></section>';
+    return '<section class="lesson-section" id="practice"><h2>侬记得多少？</h2><p class="section-lead">' + chapter.quiz.length + ' 道小题，' +
+      (chapter.rhythm ? '数一数拍子，听出长短音、促音和拨音。' : '试试今天的新假名。') +
+      (chapter.quiz.some(function(q) { return !!q.audioFile; }) ? '听力题可以重复播放真人录音。' : '') +
+      '做错也不要紧，答案会说明为什么。</p><div class="quiz-panel" id="quiz-panel" aria-live="polite"></div></section>';
   }
   function renderQuiz() {
     var panel = document.getElementById('quiz-panel');
@@ -236,7 +305,7 @@
       if (quizScore > best) save('quiz-best-' + current, quizScore);
       panel.innerHTML = '<div class="quiz-result"><p class="eyebrow">练习完成</p><div class="quiz-score">' + quizScore + ' / ' + total +
         '</div><h3>' + (quizScore === total ? '结棍！全对啦。' : '一课一小步，已经很不错。') +
-        '</h3><p>' + (quizScore === total ? '今天的假名又记牢了一点。' : '回到上面的发音卡片，再复习一下容易混淆的几个音。') +
+        '</h3><p>' + (quizScore === total ? (chapter.rhythm ? '今天的特殊拍子又记牢了一点。' : '今天的假名又记牢了一点。') : '回到上面的发音卡片，再复习一下容易混淆的几个音。') +
         '</p><button type="button" class="outline-button" id="quiz-restart">重新练习</button></div>';
       return;
     }
@@ -244,7 +313,8 @@
     var out = '<div class="quiz-top"><span class="quiz-count">第 ' + (quizIndex + 1) + ' / ' + total +
       ' 题</span><div class="quiz-track" role="progressbar" aria-label="练习进度" aria-valuemin="0" aria-valuemax="' + total +
       '" aria-valuenow="' + (quizIndex + (result ? 1 : 0)) + '"><div class="quiz-bar" style="width:' + (100 * (quizIndex + (result ? 1 : 0)) / total) + '%"></div></div></div><h3>' +
-      esc(q.prompt) + '</h3><div class="quiz-options" role="group" aria-label="选择答案">' +
+      esc(q.prompt) + '</h3>' + (q.audioFile ? '<div class="quiz-listen">' + recordedButton(q.audioFile, '第 ' + (quizIndex + 1) + ' 题听力', '听题目录音') + '<span>可以多听几次，再选答案。</span></div>' : '') +
+      '<div class="quiz-options" role="group" aria-label="选择答案">' +
       q.options.map(function (v, i) {
         return '<button type="button" data-choice="' + i + '" class="quiz-option' +
           (result && v === q.answer ? ' correct' : result && v === chosen ? ' incorrect' : '') +
@@ -272,9 +342,13 @@
   }
   document.title = chapter.title + ' · 阿拉の日本語';
   renderNavigation();
-  content.innerHTML = renderHero() + renderIntro() + renderToneGuide() + renderChart() + chapter.rows.map(renderRow).join('') + (extra ? renderRow(extra) : '') +
+  content.innerHTML = renderHero() + renderIntro() + renderToneGuide() +
+    (chapter.rhythm ? renderRhythmOverview() : renderChart()) + renderVoiceContrast() +
+    chapter.rows.map(renderRow).join('') + (extra ? renderRow(extra) : '') +
+    (chapter.rhythm ? chapter.rhythm.sections.map(renderRhythmSection).join('') : '') +
     renderShanghai() + renderJapanese() + renderPractice() + renderFinish();
-  renderChartCells(); renderFlash(); renderQuiz(); renderCompleteButton();
+  if (!chapter.rhythm) renderChartCells();
+  renderFlash(); renderQuiz(); renderCompleteButton();
 
   var toastTimer;
   function toast(message) {
