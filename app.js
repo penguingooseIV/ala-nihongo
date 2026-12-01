@@ -6,7 +6,8 @@
   var requested = new URLSearchParams(window.location.search).get('lesson');
   var current = available.some(function (p) { return p.id === requested; }) ? requested : available[0].id;
   var chapter = book.lessons[current];
-  var soundCount = chapter.rows.reduce(function (n, r) { return n + r.sounds.filter(Boolean).length; }, 0);
+  var extra = chapter.extra || null;
+  var soundCount = chapter.rows.reduce(function (n, r) { return n + r.sounds.filter(Boolean).length; }, 0) + (extra ? extra.sounds.filter(Boolean).length : 0);
   var content = document.getElementById('lesson-content');
   var mode = 'both';
   var quizIndex = 0, quizScore = 0, chosen = null, quizFinished = false;
@@ -43,8 +44,9 @@
           : '<div class="lesson-link planned">' + body + '</div>';
       }).join('') + '</div>';
 
-    var items = [{id:'intro', name:'认识假名'}, {id:'chart', name:'本课假名'}];
+    var items = [{id:'intro', name:current === '01' ? '认识假名' : '本课导读'}, {id:'chart', name:'本课假名'}];
     chapter.rows.forEach(function (r) { items.push({id:r.id, name:r.name + '：' + r.heading}); });
+    if (extra) items.push({id:extra.id, name:extra.name + '：' + extra.heading});
     items = items.concat([{id:'shanghai',name:'拼读上海话'},{id:'japanese',name:'拼读日语词'},{id:'practice',name:'来试试'}]);
     document.getElementById('section-nav').innerHTML = items.map(function (i) {
       return '<a href="#' + esc(i.id) + '">' + esc(i.name) + '</a>';
@@ -57,6 +59,10 @@
       '</p><div class="hero-meta"><span class="meta-chip">' + soundCount + ' 个新假名</span><span class="meta-chip">初学者</span><span class="meta-chip">沪语近音 · 日语发音</span></div></section>';
   }
   function renderIntro() {
+    if (chapter.introNotes) {
+      return '<section class="lesson-section" aria-labelledby="intro-title"><h2 id="intro-title">' + esc(chapter.introTitle || '侬先留意三件事') + '</h2><div class="intro-notes">' +
+        chapter.introNotes.map(function (n) { return '<div class="note-card' + (n.wide ? ' wide' : '') + '"><div class="mini-title">' + esc(n.title) + '</div><p>' + esc(n.body) + '</p></div>'; }).join('') + '</div></section>';
+    }
     return '<section class="lesson-section" aria-labelledby="intro-title"><h2 id="intro-title">侬先晓得三件事</h2><div class="intro-notes">' +
       '<div class="note-card"><div class="mini-title">一、平假名和片假名</div><p>日语的 <span lang="ja">あ</span> 和 <span lang="ja">ア</span> 看起来不一样，读音却相同。平假名常用来书写日语，片假名常用于外来语等。本教材用片假名来给上海话做近音标记。</p></div>' +
       '<div class="note-card"><div class="mini-title">二、一个基本假名，一拍</div><p>今天的十个假名都各占一拍。念 <span lang="ja">あ・い・う・え・お</span> 时，可以一边轻拍桌面一边念。以后再慢慢学习小「っ」、长音和其他特殊读音。</p></div>' +
@@ -64,29 +70,34 @@
       '</div></section>';
   }
   function renderChart() {
-    return '<section class="lesson-section" id="chart"><h2>今天的五十音图</h2><p class="section-lead">' + chapter.rows.length + ' 行，' + soundCount + ' 个声音。点击表里的假名，可以跳到对应的发音讲解。</p>' +
+    return '<section class="lesson-section" id="chart"><h2>今天的五十音图</h2><p class="section-lead">' + esc(chapter.chartLead || (chapter.rows.length + ' 行，' + soundCount + ' 个声音。点击表里的假名，可以跳到对应的发音讲解。')) + '</p>' +
       '<div class="chart-wrap"><div class="chart-top"><span class="chart-heading">假名 / 罗马音 / 沪语例字</span><div class="mode-switch" role="group" aria-label="选择假名显示方式">' +
       '<button type="button" data-mode="both" class="active" aria-pressed="true">两种都看</button><button type="button" data-mode="hira" aria-pressed="false">平假名</button><button type="button" data-mode="kata" aria-pressed="false">片假名</button></div></div>' +
       '<div id="chart-grid" class="chart-grid"></div><div class="chart-caption"><span class="bullet" aria-hidden="true"></span><span>' + esc(chapter.chartHint || '近音仅作参考，请仔细区别沪语和日语发音。') + '</span></div></div></section>';
   }
   function renderChartCells() {
     var chartGrid = document.getElementById('chart-grid');
+    function chartCell(s, classes) {
+      if (!s) return '<div class="chart-cell chart-empty' + classes + '" aria-hidden="true"></div>';
+      var kana = mode === 'both' ? '<span class="hira">' + esc(s.hira) + '</span><span class="kata">' + esc(s.kata) + '</span>'
+        : '<span class="only">' + esc(mode === 'hira' ? s.hira : s.kata) + '</span>';
+      return '<button type="button" class="chart-cell' + classes + (s.kind === 'focus' ? ' focus' : '') +
+        '" data-jump="sound-' + esc(s.romaji) + '" aria-label="学习 ' + esc(s.hira + '、' + s.kata + '，' + s.romaji) +
+        '"><span class="pair" lang="ja">' + kana + '</span><span class="roman">' + esc(s.romaji) +
+        '</span><span class="example">' + esc(s.chartExample || (s.kind === 'focus' ? '重点练习' : s.example)) + '</span></button>';
+    }
     var out = '<div class="chart-corner"></div>' + ['あ','い','う','え','お'].map(function (v) {
       return '<div class="chart-label vowel" lang="ja">' + v + '</div>';
     }).join('');
     chapter.rows.forEach(function (r, i) {
-      var last = i === chapter.rows.length - 1 ? ' last' : '';
+      var last = !extra && i === chapter.rows.length - 1 ? ' last' : '';
       out += '<div class="chart-label' + last + '" lang="ja">' + esc(r.name) + '</div>';
-      out += r.sounds.map(function (s) {
-        if (!s) return '<div class="chart-cell chart-empty' + last + '" aria-hidden="true"></div>';
-        var kana = mode === 'both' ? '<span class="hira">' + esc(s.hira) + '</span><span class="kata">' + esc(s.kata) + '</span>'
-          : '<span class="only">' + esc(mode === 'hira' ? s.hira : s.kata) + '</span>';
-        return '<button type="button" class="chart-cell' + last + (s.kind === 'focus' ? ' focus' : '') +
-          '" data-jump="sound-' + esc(s.romaji) + '" aria-label="学习 ' + esc(s.hira + '、' + s.kata + '，' + s.romaji) +
-          '"><span class="pair" lang="ja">' + kana + '</span><span class="roman">' + esc(s.romaji) +
-          '</span><span class="example">' + esc(s.kind === 'focus' ? '重点练习' : s.example) + '</span></button>';
-      }).join('');
+      out += r.sounds.map(function (s) { return chartCell(s, last); }).join('');
     });
+    if (extra) {
+      out += '<div class="chart-label last chart-extra-label">' + esc(extra.chartLabel || extra.name) + '</div>';
+      out += chartCell(extra.sounds[0], ' last standalone');
+    }
     chartGrid.innerHTML = out;
   }
   function renderSound(s) {
@@ -94,7 +105,7 @@
       '<div class="sound-head"><div class="sound-pair"><span class="hira" lang="ja">' + esc(s.hira) + '</span><span class="kata" lang="ja">' +
       esc(s.kata) + '</span><span class="roman">' + esc(s.romaji) + '</span></div><span class="status ' + esc(s.kind) + '">' +
       esc(s.status) + '</span></div><div class="example-line"><div class="example-text"><strong>' + esc(s.example) +
-      '</strong><span class="example-phrase">' + esc(s.phrase) + '</span></div>' + listenButton(s.hira) + '</div><p class="lesson-paragraph">' +
+      '</strong><span class="example-phrase">' + esc(s.phrase) + '</span></div>' + listenButton(s.listenText || s.hira, s.listenCaption) + '</div><p class="lesson-paragraph">' +
       esc(s.description) + '</p><div class="tip"><strong>留个心：</strong>' + esc(s.tip) + '</div></article>';
   }
   function renderRow(r) {
@@ -122,7 +133,7 @@
     toggle.setAttribute('aria-pressed', String(hideFlash));
   }
   function renderJapanese() {
-    return '<section class="lesson-section" id="japanese"><h2>反过来念真的日语</h2><p class="section-lead">只用今天的假名，已经能读这些日语单词。最右边的沪语汉字有时只是记音的小组合（不一定是一个有意思的沪语词）。</p>' +
+    return '<section class="lesson-section" id="japanese"><h2>反过来念真的日语</h2><p class="section-lead">只用目前已经学过的假名，便能读这些日语单词。最右边的沪语汉字有时只是记音的小组合（不一定是一个有意思的沪语词）。</p>' +
       '<div class="table-wrap"><table class="word-table"><thead><tr><th scope="col">日语</th><th scope="col">意思</th><th scope="col">沪语近音提示</th><th scope="col">朗读</th></tr></thead><tbody>' +
       chapter.japanese.map(function (w) {
         return '<tr><td><span class="reading" lang="ja">' + esc(w.kana) + '</span><span class="kanji" lang="ja">' + esc(w.kanji) + '</span></td><td>' +
@@ -183,7 +194,7 @@
 
   document.title = chapter.title + ' · 阿拉の日本語';
   renderNavigation();
-  content.innerHTML = renderHero() + renderIntro() + renderChart() + chapter.rows.map(renderRow).join('') +
+  content.innerHTML = renderHero() + renderIntro() + renderChart() + chapter.rows.map(renderRow).join('') + (extra ? renderRow(extra) : '') +
     renderShanghai() + renderJapanese() + renderPractice() + renderFinish() + renderSources();
   renderChartCells(); renderFlash(); renderQuiz(); renderCompleteButton();
 

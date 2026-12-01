@@ -243,3 +243,7 @@ main{padding:0 44px;min-width:0}
 @media(min-width:821px){.sidebar-inner{max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin;padding-right:3px}}
 
 .chart-cell.chart-empty{cursor:default;background:#f0ece2}
+.chart-cell.standalone{grid-column:span 5;min-height:76px;flex-direction:row;gap:16px;border-right:0;padding:8px 12px}
+.chart-cell.standalone .pair{flex-direction:row;gap:9px;align-items:baseline}
+.chart-extra-label{font-size:12px}
+@media(max-width:510px){.chart-cell.standalone{min-height:66px;gap:9px}.chart-extra-label{font-size:11px}}
